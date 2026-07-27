@@ -1,0 +1,123 @@
+---
+title: "Lab 4"
+output: html_document
+date: "2023-05-01"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+```{r}
+# Get a frame of data from the CitiBike NYC project using JSON
+library(RCurl)   # For access to Internet data
+library(jsonlite) # For decoding JSON
+library(dplyr)
+```
+
+
+```{r}
+station_link <- 'https://gbfs.citibikenyc.com/gbfs/en/station_status.json' # station_link stores the json link.
+apiOutput <- getURL(station_link) # load json data
+prettify(apiOutput) # It makes the string comfortable to people by using indentation and minify.
+apiData <- fromJSON(apiOutput) # It convert json data to data frame.
+stationStatus <- apiData$data$stations # stationStatus stores station column of apiData
+cols <- c('num_bikes_disabled','num_docks_disabled', 'station_id',
+          'num_ebikes_available', 'num_bikes_available', 'num_docks_available') # select some columns from apiData Data Frame
+stationStatus = stationStatus[,cols] # select some columns and make data frame
+```
+
+
+### 1. Explain what you see if you type in the station_link URL into a browser (in a comment, write what you see)
+
+# When I type the station_link URL into a browser, I see raw JSON data.
+# The JSON file contains real-time status information for CitiBike stations in New York City.
+
+
+### 2. Provide a comment explaining each line of code. 
+
+### 3. Use str( ) to find out the structure of apiOutput and apiData. Report (via a comment) what you found and explain the difference between these two objects. 
+
+```{r}
+str(apiOutput)
+str(apiData)
+
+# apiOutput is string type so we need to convert it to different type.
+# apiData is list type and it was converted so we can know the meaning of data
+
+```
+
+### 4. The apiOutput object can also be examined with a custom function from the jsonlite package called prettify( ). Run this command and explain what you found (in a comment). 
+ 
+```{r}
+
+# prettify(apiOutput)
+# Prettify adds indentation to json type data and minify data.  
+```
+
+### 5. Explain stationStatus (what type of object, what information is available)
+
+```{r}
+str(stationStatus)
+# It is data frame structure and it has data about how many available bikes and docks in each station.
+```
+
+### 6. Generate a histogram of the number of docks available 
+
+```{r}
+
+hist(stationStatus$num_docks_available)
+
+```
+
+### 7. Generate a histogram of the number of bikes available
+
+```{r}
+hist(stationStatus$num_bikes_available)
+```
+
+### 8. How many stations have at least one ebike?
+
+```{r}
+length(unique(stationStatus[stationStatus$num_ebikes_available > 0, "station_id"]))
+```
+ 
+### 9. Explore stations with at least one ebike by create a new dataframe, that only has stations with at least one eBike. 
+```{r}
+new_df <- filter(stationStatus, stationStatus$num_ebikes_available > 0)
+```
+
+### 10. Calculate the mean of ‘num_docks_available’ for this new dataframe. 
+
+```{r}
+mean(new_df$num_docks_available)
+```
+
+### 11. Calculate the mean of ‘num_docks_available’ for for the full ‘stationStatus’ dataframe. In a comment, explain how different are the two means? 
+
+```{r}
+mean(stationStatus$num_docks_available)
+
+# The mean number of docks available is higher in the full stationStatus dataset than in the filtered one (new_df).
+# This suggests that stations with at least one eBike tend to have fewer available docks, possibly because more bikes are in use or docked there.
+
+```
+
+### 12. Create a new attribute, called ‘stationSize’, which is the total number of “slots” available for a bike (that might, or might not, have a bike in it now). Run a histogram on this variable and review the distribution.
+
+```{r}
+stationSize <- stationStatus$num_bikes_available + stationStatus$num_docks_available
+hist(stationSize)
+
+```
+
+### 13. Use the plot( ) command to produce an X-Y scatter plot with the number of occupied docks on the X-axis and the number of available bikes on the Y-axis. Explain the results plot.
+ 
+```{r}
+num_occupied_docks <- stationSize - stationStatus$num_bikes_available
+plot(x = num_occupied_docks, y = stationStatus$num_bikes_available,
+     xlab = "# of occupied docks",
+     ylab = "# of available biks")
+# If there are more occupied docks, there tend to be fewer available bikes.
+```

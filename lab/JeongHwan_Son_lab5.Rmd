@@ -1,0 +1,89 @@
+---
+title: 'lab #5'
+output: html_document
+date: "2023-05-08"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+### 1. Run those two lines of code. What happens? How do you actually “invoke” the plot (i.e., how do you get it to draw in the plot window)? 
+
+```{r}
+library(ggplot2)
+myPlot <- ggplot(economics, aes(x=date)) 
+myPlot <- myPlot + geom_line(aes(y=psavert)) # draw the line chart with X axis: date, y axis psavert
+```
+
+
+
+### 2. Run help("economics") to find out the meaning of the psavert variable. 
+help("economics") # find out the meaning of the built in economics data
+
+### 3. Examine the plot to estimate when the personal savings rate reached its maximum value. Also examine the plot to estimate when the personal savings rate reached its minimum value. 
+
+# The maximum psavert occured between 1975 and 1976
+# The minimum psavert occured between 2005 and 2007
+
+### 4. Use which.max( ) and which.min( ) to verify your guesses from problem 3. 
+
+```{r}
+economics[which.max(economics$psavert), "date"] # we can find out the max value index with which.max funcion
+economics[which.min(economics$psavert), "date"] # we can find out the max value index with which.min funcion
+```
+
+### 5. Change the color of the plot line to green. Hint: Changing a line to a constant color happens in the specification of the geometry. 
+
+```{r}
+ggplot(economics, aes(x = date, y = psavert)) + geom_line(color = 'green') # draw the plot line with date in x axis and psavert in y axis and the color of graph is green.
+```
+
+### 6. Add a title to the plot with the ggtitle("Put title here") sub-command. The title "Personal Savings Rate: 1967-2014" would be a good choice. This is the end of the first breakout session. Please send a chat message to your instructor when you are finished. 
+
+```{r}
+ggplot(economics, aes(x = date, y = psavert)) + geom_line(color = 'green') + ggtitle("Personal Savings Rate: 1967-2014")
+# draw the plot line with date in x axis and psavert in y axis and the color of graph is green and add the tile.
+```
+
+### 7. Add another data series to your plot to show the variable uempmed as a red line. 
+
+```{r}
+ggplot(economics, aes(x = date, y = uempmed)) + geom_line(color = 'red') + ggtitle("Median duration of unemployment:1967-2014")
+# draw the plot line with date in x axis and uempmed in y axis and the color of graph is red and add the tile.
+```
+
+### 8. Change the title of the plot to mention both variables.
+
+```{r}
+ggplot(economics, aes(x = date)) + 
+  geom_line(aes(y = psavert), color = 'green') + 
+  geom_line(aes(y = uempmed), color = 'red') +
+  ggtitle("Personal Savings Rate & Median duration of unemployment : 1967-2014")
+# draw the plot line with date in x axis and psavert, uempmed in y axis and the color of graph is green and red and add the tile.
+```
+### 9. You can modify the axis labels in a ggplot with ylab( ) and xlab( ) subcommands. Change the axis labeling as needed to account for plotting both psavert and uempmed in the same window. 
+ 
+```{r}
+ggplot(economics, aes(x = date)) + 
+  geom_line(aes(y = psavert), color = 'green') + 
+  geom_line(aes(y = uempmed), color = 'red') +
+  ggtitle("Personal Savings Rate & Median duration of unemployment : 1967-2014") +
+  xlab("date: 1967~2014") + 
+  ylab("green: psavert, red:uempmed")
+# draw the plot line with date in x axis and psavert, uempmed in y axis and the color of graph is green and red and add the tile and revise the axis names.
+```
+### 10. Create one last plot, creating a scatter plot, having the unemploy on the x-axis, psavert on the yaxis. Color each point based on the uempmed. 
+
+```{r}
+ggplot(economics, aes(x=unemploy, y = psavert, color = uempmed)) + geom_point()
+# draw the scatter plot with unemployed people in x axis and psavert in y axis and the color of graph is uempmed.
+```
+
+### 11. Interpret what you see in this last graph 
+
+# As the number of unemploed people increases, the median duration of unemployment in weeks tends to increase.
+
+### 12. Make sure your code has nice comments!
+
+

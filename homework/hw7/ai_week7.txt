@@ -1,0 +1,141 @@
+# Intro to Data Science HW 7
+##### Copyright Jeffrey Stanton, Jeffrey Saltz, and Jasmina Tacheva
+
+
+```{r}
+# Enter your name here: Jeong Hwan Son
+```
+
+### Attribution statement: (choose only one and delete the rest)
+
+
+```{r}
+# 2. I did this homework with help from the book and the professor and these Internet sources:
+```
+
+The chapter on **linear models** (“Lining Up Our Models”) introduces **linear predictive modeling** using the tool known as **multiple regression**. The term “multiple regression” has an odd history, dating back to an early scientific observation of a phenomenon called **“regression to the mean.”** These days, multiple regression is just an interesting name for using **linear modeling** to assess the **connection between one or more predictor variables and an outcome variable**. 
+
+
+<br>In this exercise, you will **predict Ozone air levels from three predictors**.
+
+A.	We will be using the **airquality** data set available in R. Copy it into a dataframe called **air** and use the appropriate functions to **summarize the data**. 
+
+
+```{r}
+air <- airquality
+summary(air)
+```
+
+B.	In the analysis that follows, **Ozone** will be considered as the **outcome variable**, and **Solar.R**, **Wind**, and **Temp** as the **predictors**. Add a comment to briefly explain the outcome and predictor variables in the dataframe using **?airquality**.
+
+
+```{r}
+?airquality
+# There are 6 variables and 153 observations in airquality data.
+# All columns have numerical type data.
+# Daily records from May 1, 1973 to September 30, 1973.
+# Ozone is the outcome variable and represents mean ozone concentration in parts per billion
+# Solar.R column means Solar radiation in Langley units.
+# Wind column means average wind speed in miles per hour.
+# Temp column means maximum daily temperature in degrees Fahrenheit.
+```
+
+C.	Inspect the outcome and predictor variables – are there any missing values? Show the code you used to check for that.
+
+
+```{r}
+colSums(is.na(air))
+# There are 37 missing values in Ozone.
+# There are 7 missing values in Solar.R
+```
+
+D.	Use the **na_interpolation()** function from the **imputeTS package** (remember this was used in a previous HW) to fill in the missing values in each of the 4 columns. Make sure there are no more missing values using the commands from Step C.
+
+
+```{r}
+library(imputeTS)
+air <- na_interpolation(air)
+colSums(is.na(air))
+```
+
+E.	Create **3 bivariate scatterplots (X-Y) plots** (using ggplot), for each of the predictors with the outcome. **Hint:** In each case, put **Ozone on the Y-axis**, and a **predictor on the X-axis**. Add a comment to each, describing the plot and explaining whether there appears to be a **linear relationship** between the outcome variable and the respective predictor.
+
+
+```{r}
+library(ggplot2)
+ggplot(data = air, aes(x=Solar.R, y = Ozone)) + geom_point() + 
+  ggtitle("Ozone vs Solar Radiation") +
+  geom_smooth(method="lm")
+# draw scatter plot between Ozone and Solar Radiation
+# This represents that there is weak correlation or no correlation.
+ggplot(data = air, aes(x=Wind, y = Ozone)) + geom_point() + 
+  ggtitle("Ozone vs Wind") +
+  geom_smooth(method="lm")
+# draw scatter plot between Ozone and Wind
+# This graph shows that there is negative correlation.
+ggplot(data = air, aes(x=Temp, y = Ozone)) + 
+  geom_point() + ggtitle("Ozone vs Temp") +
+  geom_smooth(method="lm")
+# draw scaater plot between Ozone and Temp
+# The graph shows that there is positive correlation.
+```
+
+F.	Next, create a **simple regression model** predicting **Ozone based on Wind**, using the **lm( )** command. In a comment, report the **coefficient** (aka **slope** or **beta weight**) of **Wind** in the regression output and, **if it is statistically significant**, **interpret it** with respect to **Ozone**. Report the **adjusted R-squared** of the model and try to explain what it means. 
+
+
+```{r}
+
+lm_wind <- lm(air$Ozone ~ air$Wind)
+summary(lm_wind)
+
+# P value is less than 0.05 so the result is statistically significant.
+# The slope is approximately -4.59, which means that for every 1 unit increase in wind, ozone levels decrease by about 4.59.
+# The adjusted R-squared value is about 0.25, indicating that wind alone explains about 25% of the variation in ozone levels.
+```
+
+G.	Create a **multiple regression model** predicting **Ozone** based on **Solar.R**, **Wind**, and **Temp**.<br> **Make sure to include all three predictors in one model – NOT three different models each with one predictor.**
+
+
+```{r}
+
+lm_multi <- lm(Ozone ~ Solar.R + Wind + Temp, data =air)
+summary(lm_multi)
+```
+
+H.	Report the **adjusted R-Squared** in a comment – how does it compare to the adjusted R-squared from Step F? Is this better or worse? Which of the predictors are **statistically significant** in the model? In a comment, report the coefficient of each predictor that is statistically significant. Do not report the coefficients for predictors that are not significant.
+
+
+```{r}
+# The adjusted R-Squared in this multiple regression model is better, indicating that Ozone levels can be better explained by including Solar.R, Wind and Temp together.
+# Based on the p-values, Wind and Temp are less than 0.05. So, it means that these two variables statistically significant in the model.
+# Specifically, the coefficient for Wind is approximately -2.69, meaning that for each 1 unit increase in Wind, Ozone decreases by about 2.69 units.
+# The coefficient for Temp is approximately 1.53, meaning that for each 1 unit increase in Temp, Ozone increases by about 1.53 units.
+```
+
+I.	Create a one-row data frame like this: 
+
+
+```{r}
+predDF <- data.frame(Solar.R=290, Wind=13, Temp=61)
+```
+
+ and use it with the **predict( )** function to predict the **expected value of Ozone**:
+
+
+```{r}
+predict(lm_multi, predDF)
+```
+
+J.	Create an additional **multiple regression model**, with **Temp** as the **outcome variable**, and the other **3 variables** as the **predictors**. 
+
+Review the quality of the model by commenting on its **adjusted R-Squared**.  
+
+
+```{r}
+lm_multi_new <- lm(Temp ~ Solar.R + Wind + Ozone, data = air)
+summary(lm_multi_new)
+
+# This model has an adjusted R-squared value of 0.403, which is slightly lower than the adjusted R-sqaured of 0.421 in the previous model (where Ozone was the outcome variable).
+# This means that the combination of Solar.R, Wind, and Ozone explains about 40.3% of the variation in temperature.
+# While the model is still statistically significant overall, it is slightly less effective at explaining temperature than the previous model was at explaining ozone.
+```

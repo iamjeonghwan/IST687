@@ -1,0 +1,140 @@
+---
+title: "week7"
+output: html_document
+date: "2025-06-01"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+1. Inspecting the Air Quality Data
+Write an R script that does the following:
+- Copies the built-in airquality dataset to a new variable called air.
+- Prints a summary of the dataset.
+- Calculates and prints the number of missing values in each column using colSums(is.na(air)).
+```{r}
+library(tidyverse)
+air <- airquality
+summary(air)
+colSums(is.na(air))
+```
+2. Imputing Missing Values
+Using the imputeTS package:
+- Replace missing values in the air dataset with interpolated values (use na_interpolation()).
+- Verify that all missing values are removed by printing the column sums of missing values again.
+```{r}
+library(imputeTS)
+air <- na_interpolation(air)
+colSums(is.na(air))
+```
+3. Scatter Plot: Ozone vs. Solar Radiation
+Create a scatter plot with ggplot2 to illustrate the relationship between Solar.R (x-axis) and Ozone (y-axis).
+- Add a linear regression line using geom_smooth(method = "lm").
+- Add appropriate title and axis labels.
+```{r}
+library(ggplot2)
+ggplot(air, aes(x=Solar.R, y = Ozone)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  labs(
+    title = "Scatter Plot: Ozone vs. Solar Radiation",
+    x = "Solar",
+    y = "Ozone")
+  
+```
+4. Scatter Plots: Ozone vs. Wind and Ozone vs. Temp
+Build two additional ggplot2 scatter plots:
+- One for Wind (x-axis) vs. Ozone (y-axis) with a regression line.
+- One for Temp (x-axis) vs. Ozone (y-axis) with a regression line.
+- Include titles that indicate the nature of the relationships you’re visualizing.
+
+```{r}
+library(dplyr)
+p1 <- ggplot(air, aes(x=Wind, y=Ozone)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  labs(
+    title = "Wind (x-axis) vs. Ozone (y-axis)",
+    x = "Wind",
+    y = "Ozone"
+  )
+p2 <- ggplot(air, aes(x=Temp, y=Ozone)) +
+  geom_point() +
+  geom_smooth(method="lm") +
+  labs(
+    title = "Temp (x-axis) vs. Ozone (y-axis)",
+    x = "Temp",
+    y = "Ozone"
+  )
+
+grid.arrange(p1, p2, ncol=2)
+
+```
+5. Simple Linear Regression (Ozone ~ Wind)
+Perform a simple linear regression analysis where Ozone is the response and Wind is the predictor:
+- Fit the model using lm().
+- Print the summary of the model.
+- Identify and explain (in comments) the estimated regression coefficient for Wind and its significance based on the p-value.
+```{r}
+lm_wind <- lm(Ozone ~ Wind, data = air)
+summary(lm_wind)
+```
+6. Multiple Linear Regression (Ozone ~ Solar.R + Wind + Temp)
+Fit a multiple regression model where Ozone is predicted by Solar.R, Wind, and Temp:
+- Use lm() to create the model.
+- Output the summary.
+- In code comments, note which predictor(s) appear to be most statistically significant based on the p-values and what the adjusted R-squared suggests about model performance.
+```{r}
+lm_multi <- lm(Ozone ~ Solar.R + Wind + Temp, data = air)
+summary(lm_multi)
+# 다중회귀 모델이, Ozone의 변동을 약 42% 설명 할 수 있다.
+```
+7. Predicting Ozone Values
+Using the multiple regression model from problem 6, predict the Ozone level for a new observation where:
+- Solar.R = 290, Wind = 13, and Temp = 61.
+- Create a new data frame with these input values.
+- Use the predict() function to output the predicted Ozone value.
+```{r}
+new_observation <- data.frame(Solar.R = 290, Wind = 13, Temp = 61)
+predicted_ozone <- predict(lm_multi, new_observation)
+```
+8. Multiple Regression with a Different Target Variable
+Fit another multiple linear regression model to predict Temp using Solar.R, Wind, and Ozone:
+- Fit the model using lm().
+- Display the model summary.
+- Compare (in comments) the adjusted R-squared value of this model with that from the model predicting Ozone in problem 6. Explain what this indicates about the relative difficulty of predicting these variables.
+
+```{r}
+lm_multi2 <- lm(Temp ~ Solar.R + Wind + Ozone, data = air)
+summary(lm_multi2)
+```
+
+9. Residual Analysis
+For the multiple regression model from problem 6:
+- Create a residual diagnostic plot (residuals vs. fitted values) using either base R plotting functions or ggplot2.
+- In comments, briefly explain what the residual plot indicates regarding the model’s fit and any potential issues (e.g., heteroscedasticity or non-linearity).
+```{r}
+residuals_df <- data.frame(Fitted = fitted(lm_multi), 
+                           Residuals = resid(lm_multi))
+ggplot(residuals_df, aes(x = Fitted, y = Residuals)) +
+  geom_point(color = "blue") +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed")+
+  labs(title = "Residuals vs Fitted",
+       x = "Fitted", 
+       y = "Residuals") +
+  theme_minimal()
+```
+10. Confidence Intervals for Simple Regression Coefficients
+For the simple linear regression model (Ozone ~ Wind) built in problem 5:
+- Calculate the 95% confidence intervals for the model's coefficients using the confint() function.
+- In comments, explain what these confidence intervals tell you about the effect of Wind on Ozone.
+
+📌 Key Insights:
+- Intercept (83.5 to 110.3) → When Wind is zero, the estimated Ozone level falls within this range.
+- Wind Effect (-5.9 to -3.2) → Since the entire confidence interval is negative, we can confidently say that Wind has a negative impact on Ozone levels.
+- What this means: For every 1-unit increase in Wind, Ozone concentration decreases by somewhere between 3.2 to 5.9 units.
+
+```{r}
+confint(lm_wind, level = 0.95)
+```

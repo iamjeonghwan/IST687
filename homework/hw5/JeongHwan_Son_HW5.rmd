@@ -1,0 +1,236 @@
+# Intro to Data Science - HW 5
+##### Copyright Jeffrey Stanton, Jeffrey Saltz, and Jasmina Tacheva
+
+```{r}
+# Enter your name here: Jeong Hwan Son
+```
+
+
+### Attribution statement: (choose only one and delete the rest)
+
+
+```{r}
+# 2. I did this homework with help from the book and the professor and these Internet sources:
+```
+
+**This module:** **Data visualization** is important because many people can make sense of data more easily when it is presented in graphic form. As a data scientist, you will have to present complex data to decision makers in a form that makes the data interpretable for them. From your experience with Excel and other tools, you know that there are a variety of **common data visualizations** (e.g., pie charts). How many of them can you name? <br>
+
+The most powerful tool for data visualization in R is called **ggplot**. Written by computer/data scientist **Hadley Wickham**, this **“graphics grammar”** tool builds visualizations in layers. This method provides immense flexibility, but takes a bit of practice to master.
+
+
+## Step 1: Make a copy of the data
+
+A.	Read the **who** dataset from this URL: https://intro-datascience.s3.us-east-2.amazonaws.com/who.csv <br>
+into a new dataframe called **tb**. 
+
+Your new dataframe, tb, contains a so-called **multivariate time series**: a sequence of measurements on 23 Tuberculosis-related (TB) variables captured repeatedly over time (1980-2013). Familiarize yourself with the nature of the 23 variables by consulting the dataset’s codebook which can be found here: https://intro-datascience.s3.us-east-2.amazonaws.com/TB_data_dictionary_2021-02-06.csv.
+
+
+```{r}
+library(readr)
+tb <- read_csv('https://intro-datascience.s3.us-east-2.amazonaws.com/who.csv')
+```
+
+B.	How often were these measurements taken (in other words, at what frequency were the variables measured)? Put your answer in a comment. 
+
+Every Year
+```{r}
+library(tidyverse)
+tb %>%
+ group_by(year) %>%
+ summarise(count = n())
+```
+
+## Step 2: Clean-up the NAs and create a subset
+
+A.	Let's clean up the iso2 attribute in **tb** 
+
+Hint: use *is.na()* -- well use *! is.na()* 
+
+
+```{r}
+tb %>%
+  filter(!is.na(iso2))
+```
+
+B. Create a subset of **tb** containing **only the records for Canada ("CA" in the iso2 variable)**. Save it in a new dataframe called **tbCan**. Make sure this new df has **29 observations and 23 variables**.
+
+
+```{r}
+tbCan <- tb %>%
+  filter(iso2 == "CA")
+```
+
+C. A simple method for dealing with small amounts of **missing data** in a numeric variable is to **substitute the mean of the variable in place of each missing datum**. <br>
+This expression locates (and reports to the console) all the missing data elements in the variable measuring the **number of positive pulmonary smear tests for male children 0-4 years old** (there are 26 data points missing)
+
+
+```{r}
+tbCan$new_sp_m04[is.na(tbCan$new_sp_m04)]
+```
+
+
+    Error in eval(expr, envir, enclos): object 'tbCan' not found
+    Traceback:
+
+
+
+D.	Write a comment describing how that statement works.
+
+
+```{r}
+# It shows which data points are missing in the new_sp_m04 variable of tbCan.
+# Using these indices, we can substitute the missing values with the variable's average.
+```
+
+E.	Write 4 more statements to check if there is missing data for the number of positive pulmonary smear tests for: **male and female** children 0-14 years old (**new_sp_m014** and **new_sp_f014**), and **male and female citizens 65 years of age and older**, respectively. What does empty output suggest about the number of missing observations?
+
+The output shows the number of missing values for each of the four tb-related variables.
+If the result is 0 or if there is no output, it means there are no missing values for that variable.
+Therefore, an empty or zero result suggests that all observations for that variable are present and complete.
+
+```{r}
+sum(is.na(tbCan[, "new_sp_m014"]))
+sum(is.na(tbCan[, "new_sp_f014"]))
+
+sum(is.na(tbCan[, "new_sp_m65"]))
+sum(is.na(tbCan[, "new_sp_f65"]))
+```
+
+There is an R package called **imputeTS** specifically designed to repair missing values in time series data. We will use this instead of mean substitution.  <br>
+The **na_interpolation()** function in this package takes advantage of a unique characteristic of time series data: **neighboring points in time can be used to “guess” about a missing value in between**.
+
+F.	Install the **imputeTS** package (if needed) and use **na_interpolation( )** on the variable from part C. Don’t forget that you need to save the results back to the **tbCan** dataframe. Also update any attribute discussed in part E (if needed).
+
+
+```{r}
+library(imputeTS)
+tbCan$new_sp_m04  <- na_interpolation(tbCan$new_sp_m04)
+tbCan$new_sp_m014 <- na_interpolation(tbCan$new_sp_m014)
+tbCan$new_sp_f014 <- na_interpolation(tbCan$new_sp_f014)
+tbCan$new_sp_m65  <- na_interpolation(tbCan$new_sp_m65)
+tbCan$new_sp_f65  <- na_interpolation(tbCan$new_sp_f65)
+```
+
+G.	Rerun the code from C and E above to check that all missing data have been fixed. 
+
+
+```{r}
+#C
+tbCan$new_sp_m04[is.na(tbCan$new_sp_m04)] 
+
+#E
+sum(is.na(tbCan[, "new_sp_m014"]))
+sum(is.na(tbCan[, "new_sp_f014"]))
+
+sum(is.na(tbCan[, "new_sp_m65"]))
+sum(is.na(tbCan[, "new_sp_f65"]))
+```
+
+## Step 3: Use ggplot to explore the distribution of each variable
+**Don’t forget to install and library the ggplot2 package.** Then: <br>
+H.	Create a histogram for **new_sp_m014**. Be sure to add a title and briefly describe what the histogram means in a comment.
+
+The histogram shows a right-skewed distribution, meaning that most values for new_sp_m014 are concentrated at the lower and, while a few larger values stretch the distribution toward the right.
+This sugests that in most years, the number of smear-positive TB cases among males aged 0-14 was relatively low, with occasional spikes in some years.
+
+```{r}
+library(ggplot2)
+ggplot(tbCan, aes(x = new_sp_m014)) +
+  geom_histogram() +
+  ggtitle("Histogram of New Smear-Positive TB Cases (Males 0–14)") +
+  xlab("Number of Cases") +
+  ylab("Frequency")
+```
+
+I.	Create histograms (using ggplot) of each of the other three variables from E with ggplot( ). <br>
+Which parameter do you need to adjust to make the other histograms look right?
+
+We need to adjust bins or binwidth.
+I adjusted number of bins to 20 (default 30).
+
+```{r}
+ggplot(tbCan, aes(x = new_sp_f014)) +
+  geom_histogram() +
+  ggtitle("Histogram of New Smear-Positive TB Cases (Females 0–14)") +
+  xlab("Number of Cases") +
+  ylab("Frequency")
+
+ggplot(tbCan, aes(x = new_sp_m65)) +
+  geom_histogram() +
+  ggtitle("Histogram of New Smear-Positive TB Cases (Males 65 and more)") +
+  xlab("Number of Cases") +
+  ylab("Frequency")
+
+ggplot(tbCan, aes(x = new_sp_f65)) +
+  geom_histogram() +
+  ggtitle("Histogram of New Smear-Positive TB Cases (Females 65 and more)") +
+  xlab("Number of Cases") +
+  ylab("Frequency")
+
+ggplot(tbCan, aes(x = new_sp_f014)) +
+  geom_histogram(bins = 20) +
+  ggtitle("Histogram of New Smear-Positive TB Cases (Females 0–14)") +
+  xlab("Number of Cases") +
+  ylab("Frequency")
+
+ggplot(tbCan, aes(x = new_sp_m65)) +
+  geom_histogram(bins = 20) +
+  ggtitle("Histogram of New Smear-Positive TB Cases (Males 65 and more)") +
+  xlab("Number of Cases") +
+  ylab("Frequency")
+
+ggplot(tbCan, aes(x = new_sp_f65)) +
+  geom_histogram(bins = 20) +
+  ggtitle("Histogram of New Smear-Positive TB Cases (Females 65 and more)") +
+  xlab("Number of Cases") +
+  ylab("Frequency")
+
+
+```
+
+## Step 4: Explore how the data changes over time
+J.	These data were collected in a period of several decades (1980-2013). You can thus observe changes over time with the help of a line chart. Create a **line chart**, with **year** on the X-axis and **new_sp_m014** on the Y-axis.
+
+
+```{r}
+ggplot(tbCan, aes(x=year, y =new_sp_m014)) + geom_line()
+```
+
+K.	Next, create similar graphs for each of the other three variables. Change the **color** of the line plots (any color you want).
+
+
+```{r}
+ggplot(tbCan, aes(x=year, y = new_sp_f014)) + geom_line(color="green")
+ggplot(tbCan, aes(x=year, y = new_sp_m65)) + geom_line(color="red")
+ggplot(tbCan, aes(x=year, y = new_sp_f65)) + geom_line(color="blue")
+```
+
+L.	Using vector math, create a new variable by combining the numbers from **new_sp_m014** and **new_sp_f014**. Save the resulting vector as a new variable in the **tbCan** df called **new_sp_combined014**. This new variable represents the number of positive pulmonary smear tests for male AND female children between the ages of 0 and 14 years of age. Do the same for SP **tests among citizens 65 years of age and older** and save the resulting vector in the tbCan variable called **new_sp_combined65**.
+
+
+```{r}
+new_sp_combined014 <- tbCan$new_sp_m014 + tbCan$new_sp_f014
+new_sp_combined65 <- tbCan$new_sp_m65 + tbCan$new_sp_f65
+```
+
+M.	Finally, create a **scatter plot**, showing **new_sp_combined014** on the x axis, **new_sp_combined65** on the y axis, and having the **color and size** of the point represent **year**.
+
+
+```{r}
+ggplot(tbCan, aes(x=new_sp_combined014, 
+                  y = new_sp_combined65,
+                  color = year,
+                  size = year)) + geom_point()
+```
+
+N.	Interpret this visualization – what insight does it provide?
+
+
+```{r}
+# This scatter plot shows a weak positive correlation between TB cases in children (0–14) and seniors (65+) in Canada from 1980 to 2013.
+# When TB cases in children(0-14) reduces, the number of TB cases in senior is also low.
+# Also, as time goes, TB cases in children and senior reduces.
+# But, in the past, in some years, there are some outliers. So, we need to analyze some specific years. 
+# Over time, both groups show a general decline in case numbers, indicating a possible overall reduction in TB incidence.
+```

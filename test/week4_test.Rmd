@@ -1,0 +1,117 @@
+---
+title: "week4"
+output: html_document
+date: "2025-06-01"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+1. Exploring Data Structure
+- Use glimpse() and View() to explore the mtcars dataset.
+- Check the number of rows and columns using dim().
+
+```{r}
+glimpse(mtcars)
+view(mtcars)
+dim(mtcars)
+```
+
+2. Renaming Columns for Better Readability
+- Rename "mpg" to "Miles_per_Gallon" and "hp" to "Horsepower" using rename().
+
+```{r}
+mtcars <- rename(mtcars, Miles_per_Gallon = mpg)
+mtcars <- rename(mtcars, Horsepower = hp)
+
+mtcars <- mtcars %>%
+  rename(Miles_per_Gallon = mpg, Horsepower = hp)
+```
+
+3. Filtering High-Performance Cars
+- Select cars with Horsepower greater than 150 and Miles_per_Gallon greater than 20, storing them in fast_efficient_cars.
+```{r}
+library(tidyverse)
+
+fast_efficient_cars <- mtcars %>%
+  filter(Horsepower > 150, Miles_per_Gallon >20)
+
+```
+
+4. Creating a New Column Based on Weight
+- Add a new column "Car_Category" that classifies cars as "Light" if wt < 3 and "Heavy" otherwise.
+
+```{r}
+mtcars$Car_Category <- if_else(mtcars$wt < 3, "Light", "Heavy")
+```
+5.  Summarizing Horsepower by Cylinders
+- Compute the average horsepower (hp) for each cylinder group (cyl) using group_by() and summarise().
+
+```{r}
+mtcars %>%
+  group_by(cyl) %>%
+  summarise(avg_hp = mean(Horsepower))
+```
+
+6. Sorting Cars by Performance
+- Arrange cars by Miles_per_Gallon in descending order.
+- Then, sort by Horsepower in ascending order.
+
+```{r}
+mtcars %>%
+  arrange(desc(Miles_per_Gallon), Horsepower)
+```
+
+7. Filtering Cars Based on Transmission Type
+- Select only cars with automatic (am == 0) transmission and store them in auto_cars.
+- Count how many cars have automatic transmission.
+
+```{r}
+colnames(mtcars)
+auto_cars <- mtcars %>%
+  filter(am == 0)
+nrow(auto_cars)
+```
+
+8. Visualizing Weight vs Horsepower
+- Use ggplot2 to plot wt on the x-axis and hp on the y-axis with geom_point().
+- Color the points based on the number of cylinders (cyl).
+
+```{r}
+library(ggplot2)
+ggplot(mtcars, aes(x = wt, y = Miles_per_Gallon)) +
+  geom_point(color = mtcars$cyl) +
+  labs(title = "Weight vs Horsepower", x = "Weight (wt)", y = "Miles per Gallon")
+  theme_minimal()
+
+```
+
+9. Categorizing MPG into Levels
+- Create a new column "MPG_Level":
+- "Low" if mpg < 20,
+- "Medium" if 20 ≤ mpg < 30,
+- "High" if mpg ≥ 30.
+- Count how many cars fall into each category.
+
+```{r}
+library(dplyr)
+
+mtcars <- mtcars %>%
+  mutate(MPG_Level = if_else(mpg < 20, "Low", 
+                             if_else(mpg < 30, "Medium", "High")))
+
+table(mtcars$MPG_Level)
+```
+10. Histogram of Miles per Gallon
+- Create a histogram of "mpg" using ggplot2.
+- Adjust bin sizes for better readability.
+
+```{r}
+hist(mtcars$Miles_per_Gallon,
+     main = "Miles Per Gallon Distribution",
+     xlab = "MPG",
+     col = "lightblue",
+     border = "black",
+     breaks = 10) # 데이터를 10개의 구간으로 나눈다
+```

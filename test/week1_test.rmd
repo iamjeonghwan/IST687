@@ -1,0 +1,72 @@
+
+
+1. Define and Print a Variable
+- Assign the value 280 to a variable named x and then print its value.
+```{r}
+x < 280
+print(x)
+```
+
+2. Create Vectors
+- Create two vectors:
+- population: The population (in thousands) of five counties in Central New York, in this order: Cayuga, Cortland, Madison, Onondaga, and Oswego with values 80, 49, 73, 467, 122.
+- colleges: The corresponding number of colleges in each county with values 2, 2, 3, 9, 2.
+
+```{r}
+population <- c(80, 49, 73, 467, 122)
+colleges <- c(2, 2, 3, 9, 2)
+```
+
+3. Find the Length of a Vector
+- Determine the number of elements in the population vector using an appropriate function.
+
+```{r}
+length(population)
+```
+4. Calculate the Mean
+- Calculate the average population from the population vector using a built-in function.
+```{r}
+mean(population)
+```
+5. Calculate the Sum
+- Calculate the total number of colleges from the colleges vector using a built-in function.
+```{r}
+sum(colleges)
+```
+6. Calculate the Average Using Basic Arithmetic
+- Using the sum and the length of the population vector, calculate the average population manually (i.e., use the formula: sum divided by length).
+```{r}
+sum(population) / length(population)
+```
+
+7. Find the Maximum Value
+- Find the maximum number of colleges in any county from the colleges vector.
+```{r}
+max(colleges)
+```
+8. Find the Minimum Value and Range
+- Retrieve the smallest population value from the population vector using an appropriate function and then display the range (minimum to maximum) of the population values.
+```{r}
+min(population)
+range(min(population), max(population))
+```
+9. Vector Arithmetic: Adding a Constant
+- Create a new vector called extraPop where each element is the corresponding element in population plus 50. Then calculate the average of extraPop.
+```{r}
+extraPop <- population + 50
+mean(extraPop)
+```
+10. Subset a Vector by a Condition
+- Create a new vector called bigCounties by extracting only those elements from the population vector that are greater than 120. Then, determine the number of elements in bigCounties.
+```{r}
+bigCounties <- population[population > 120]
+length(bigCounties)
+```
+
+
+
+
+
+
+
+

@@ -1,0 +1,151 @@
+# Introduction to Data Science HW 4
+##### Copyright Jeffrey Stanton, Jeffrey Saltz, and Jasmina Tacheva
+
+
+```{r}
+# Enter your name here: Jeong Hwan Son
+```
+
+### Attribution statement: (choose only one and delete the rest)
+
+
+```{r}
+# 2. I did this homework with help from the book and the professor and these Internet sources:
+```
+
+Reminders of things to practice from previous weeks: <br>
+Descriptive statistics: 	mean( ) max( ) min( )<br>
+Coerce to numeric:		as.numeric( )<br>
+
+## Part 1: Use the Starter Code 
+
+Below, I have provided a starter file to help you. <br>
+
+Each of these lines of code **must be commented** (the comment must that explains what is going on, so that I know you understand the code and results).
+
+
+```{r}
+library(jsonlite) #load library to control json file
+dataset <- url("https://intro-datascience.s3.us-east-2.amazonaws.com/role.json") #store the URL that has json file to "dataset" 
+readlines <- jsonlite::fromJSON(dataset) # read json file and save the data to "readlines"
+df <- readlines$objects$person # store the person data from objects which is object of readlines
+```
+
+A.	Explore the **df** dataframe (e.g., using head() or whatever you think is best).
+
+
+```{r}
+head(df, 5) # view first 5 rows of df
+tail(df, 5) # view last 5 rows of df
+```
+
+B.	Explain the dataset <br>
+o	What is the dataset about? <br>
+o	How many rows are there and what does a row represent?<br>
+o	How many columns and what does each column represent?<br>
+
+
+
+```{r}
+str(df)
+# 1) This dataset contains biographical and official information about U.S. Senators, including their names, birth dates, gender, official websites, Twitter and YouTube accounts, and other profile details.
+nrow(df)
+# 2) There are 100 rows and each row represents a single U.S. Senator, containing their basic information, official website link, and social media account details.
+ncol(df)
+# 3) There are 17 columns and each column provides specific details to help describe the background, identification, or online presence of the senator.
+
+```
+
+C. What does running this line of code do? Explain in a comment:
+
+
+```{r}
+vals <- substr(df$birthday,1,4) # slice first 4 characters from birthday column of df
+```
+
+D. Create a new attribute 'age' - how old the person is 
+**Hint:** You may need to convert it to numeric first.
+
+
+```{r}
+today <- as.Date('2025-04-26') # define today's date
+year_today <- as.numeric(format(today, "%Y")) # extract the year from today's date
+birthday <- as.Date(df$birthday) # convert the birthday column to Date format
+year_birthday <- as.numeric(format(birthday, "%Y")) # extract the year from the birthday
+age <- year_today - year_birthday # calculate the initial age by subtracting birth year from current year
+ifelse (format(today, "%m%d") < format(birthday, "%m%d"),
+  age <- age -1,
+  age) # adjust age by subtracting 1 if the birthday has not occurred yet this year
+```
+
+E. Create a function that reads in the role json dataset, and adds the age attribute to the dataframe, and returns that dataframe
+
+
+```{r}
+cal_birthday <- function(url_link, today_date = Sys.Date()){
+  dataset <- url(url_link) # Load JSON file from the given URL
+  readlines <- fromJSON(dataset) #Read and parse the JSON content
+  df <- readlines$objects$person # Extract the 'person' object as a dataframe
+  birthday <- as.Date(df$birthday) # Convert the birthday column to Date format
+  today <- as.Date(today_date) # Convert today's date to Date format
+  year_today <- as.numeric(format(today, "%Y")) # Extract the current year
+  year_birthday <- as.numeric(format(birthday, "%Y")) # Extract the birth year from the birthday
+  age <- year_today - year_birthday # Calculate the initial age by subtracting birth year from current year
+  age <- ifelse(format(today, "%m%d") < format(birthday, "%m%d"), age - 1, age) # Adjust age by subtracting 1 if the birthday hasn't occurred yet this year
+  df$age <- age # Add the calculated age as a new column in the dataframe
+  return(df) # Return the updated dataframe
+}
+url_link <- "https://intro-datascience.s3.us-east-2.amazonaws.com/role.json"
+
+```
+
+F. Use (call, invoke) the function, and store the results in df
+
+
+```{r}
+df <- cal_birthday(url_link, today_date = "2025-04-26")
+```
+
+## Part 2: Investigate the resulting dataframe 'df'
+
+A.	How many senators are women? 
+
+
+```{r}
+sum(df$gender == "female")
+```
+
+B.	How many senators have a YouTube account?  
+
+
+```{r}
+sum(!is.na(df$youtubeid))
+```
+
+C.	 How many women senators have a YouTube account?
+
+
+```{r}
+sum(df$gender == "female" & !is.na(df$youtubeid))
+```
+
+D.	Create a new dataframe called **youtubeWomen** that only includes women senators who have a YouTube account.   
+
+
+```{r}
+library(tidyverse)
+youtubeWomen <- df %>% 
+  filter(gender == "female" & !is.na(youtubeid))
+```
+
+E.	Make a histogram of the **age** of senators in **youtubeWomen**, and then another for the senetors in **df**. Add a comment describing the shape of the distributions.
+
+
+```{r}
+# age of youtubeWomen
+hist(youtubeWomen$age, main = "Age Distribution of Women Senators with YouTube", xlab = "Age")
+
+# age of df
+hist(df$age, main = "Age Distribution of All Senators", xlab = "Age")
+
+```

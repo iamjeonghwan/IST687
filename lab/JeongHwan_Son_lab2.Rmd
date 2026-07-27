@@ -1,0 +1,190 @@
+---
+title: "lab2"
+author: "JeongHwan Son"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+1. Make a copy of the built-in iris data set like this: myIris <- iris 
+
+```{r}
+myIris <- iris
+```
+
+2. Get an explanation of the contents of the data set with the help function: help("iris") 
+
+```{r}
+help("iris")
+```
+
+
+3. Explore myIris via str and the glimpse functions (note: you need to install and library ‘tidyverse’ to use glimpse). Which do you think is better? Why? 
+
+# In my case, I prefer glimpse. The result is more concise to me.
+```{r}
+library(tidyverse)
+str(myIris)
+glimpse(myIris)
+```
+
+4. Summarize the variables in your copy of the data set 
+```{r}
+summary(myIris)
+```
+
+5. The summary() command provided the mean of each numeric variable. Choose the variable with the highest mean and list its contents to the console. Any variable can be echoed to the console simply by typing its name. Here’s an example that echoes the variable with the lowest mean to the console: myIris$Petal.Width
+```{r}
+a <- mean(myIris$Sepal.Length)
+print(a)
+b <- mean(myIris$Sepal.Width)
+print(b)
+c <- mean(myIris$Petal.Length)
+print(c)
+d <- mean(myIris$Petal.Width)
+print(d)
+max(a, b, c, d)
+# Sepal.Length has highest mean
+```
+ 
+
+6. Now sort that attribute by calling the sort() function and supplying that variable. Remember to choose the variable with the highest mean.
+```{r}
+
+sort(myIris$Sepal.Length)
+
+```
+
+7. Now repeat the previous command, but this time use the order() function, again using the variable with the highest mean. 
+```{r}
+order(myIris$Sepal.Length)
+```
+
+8. Write a comment in your R code explaining the difference between sort() and order(). Be prepared to explain this difference to the class. 
+
+# sort() returns the sorted values themselves.
+# order() returns the index positions that would sort the data.
+
+9. Now use the order command to reorder the whole data frame, store the new dataframe in a variable called ‘sortedDF’ 
+
+```{r}
+sortedDF <- myIris[order(myIris$Sepal.Length), ]
+```
+
+10. Now sort the dataframe using arrange(), which is part of the tidyverse package. This time, sort based the attribute with the lowest mean. Store the new dataframe in a variable called ‘sortedDF1’ 
+
+```{r}
+sortedDF1 <- arrange(myIris, Petal.Width)
+```
+
+11. Finally, use View() to examine your reordered data frames and be prepared to report on the first few rows
+
+```{r}
+view(sortedDF)
+view(sortedDF1)
+```
+
+
+12. What does the following line of code do? 
+```{r}
+myIris[ , 1] # It means first column of myIris
+```
+13. What is the difference (if any) between myIris[ , "Sepal.Length"] and myIris$Sepal.Length 
+
+```{r}
+# There is no difference.
+myIris[ , "Sepal.Length"]
+myIris$Sepal.Length
+```
+ 
+ 
+14. Write the R code that outputs the ‘Sepal.Length’ attribute values, using the select() command. 
+ 
+```{r}
+select(myIris, Sepal.Length)
+```
+
+15. Create a new column called ‘Ave.Length’ in myIris, which, for each row, is the average of Sepal.Length and Petal.Length. 
+ 
+```{r}
+myIris
+mutate(myIris, Ave.Length = (Sepal.Length + Petal.Length)/2)
+```
+
+16. What does the following line of code do: which.min(myIris$Petal.Length) 
+
+```{r}
+# It returns the index of the minimum value in myIris$Petal.Length
+which.min(myIris$Petal.Length)
+```
+
+17. Using the code from the previous step, output the row (iris observation) with the smallest petal length. 
+
+```{r}
+
+myIris[which.min(myIris$Petal.Length), ]
+
+```
+ 
+18. Create a new dataframe, with just the Petal.Length and Petal.Width attributes 
+ 
+```{r}
+select(myIris, Petal.Length, Petal.Width)
+```
+ 
+19. Create a new dataframe, using the slice() function, with only the first three rows in the myIris dataframe. 
+
+```{r}
+slice(myIris, 1:3)
+```
+
+20. Create a new dataframe, which is a subset of myIris, that only includes rows where Petal.Length is less than 1.4, store in shortPetalDF 
+
+```{r}
+shortPetalDF <- myIris[myIris$Petal.Length < 1.4, ]
+```
+21. How many rows are in the shortPetalDF?
+```{r}
+nrow(shortPetalDF)
+```
+22. The homework asks you to create a conditional statement with if and else. 
+
+A conditional statement is part of a larger group of specialized commands that control the “flow” of a program – what command gets run and when. You can get help on if, else, and other control words. 
+
+Add and run these commands: help("if") help("Control") 
+Now add and run your first conditional statement:
+
+```{r}
+help("if")
+help("Control")
+
+# create vector v
+v <- c(2, 4, 5, 1)
+
+# in this vector:
+
+# number 2 has index 1
+# number 4 has index 2
+# number 5 has index 3
+# number 1 has index 4
+
+```
+
+**Use sort()**
+
+```{r}
+sort(v)
+```
+sort() returns the values in vector v in ascending order
+
+
+**Use order()**
+
+```{r}
+order(v)
+```
+order() returns the indexes of the sorted vector v in ascending order 
+
+

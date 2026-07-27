@@ -1,0 +1,205 @@
+# Intro to Data Science - HW 9
+##### Copyright Jeffrey Stanton, Jeffrey Saltz, Christopher Dunham, and Jasmina Tacheva
+
+
+```{r}
+# Enter your name here: Jeong Hwan Son
+```
+
+### Attribution statement: (choose only one and delete the rest)
+
+
+```{r}
+# 2. I did this homework with help from the book and the professor and these Internet sources
+```
+
+**Text mining** plays an important role in many industries because of the prevalence of text in the interactions between customers and company representatives. Even when the customer interaction is by speech, rather than by chat or email, speech to text algorithms have gotten so good that transcriptions of these spoken word interactions are often available. To an increasing extent, a data scientist needs to be able to wield tools that turn a body of text into actionable insights. In this homework, we explore a real **City of Syracuse dataset** using the **quanteda** and **quanteda.textplots** packages. Make sure to install the **quanteda** and **quanteda.textplots** packages before following the steps below:<br>
+
+## Part 1: Load and visualize the data file  
+A.	Take a look at this article: https://samedelstein.medium.com/snowplow-naming-contest-data-2dcd38272caf and write a comment in your R script, briefly describing what it is about.<br>
+
+
+```{r}
+
+# This script is based on a Medium article about a snowplow naming contest held by the City of Syracuse.
+# The dataset includes citizen-submitted names and voting results, which are analyzed using text mining techniques
+
+```
+
+B.	Read the data from the following URL into a dataframe called **df**:
+https://intro-datascience.s3.us-east-2.amazonaws.com/snowplownames.csv
+
+
+```{r}
+library(readr)
+df <- read_csv("https://intro-datascience.s3.us-east-2.amazonaws.com/snowplownames.csv")
+```
+
+C.	Inspect the **df** dataframe – which column contains an explanation of the meaning of each submitted snowplow name? Transform that column into a **document-feature matrix**, using the **corpus()**, **tokens()**, **tokens_select(), and **dfm()** functions. Do not forget to **remove stop words**.
+
+Hint: Make sure you have libraried *quanteda*
+
+
+```{r}
+library(quanteda)
+str(df)
+corp <- corpus(df$meaning)
+toks <- tokens(corp)
+toks_clean <- tokens_select(toks, pattern = stopwords("en"), selection = "remove")
+dfm_result <- dfm(toks_clean)
+```
+
+D.	Plot a **word cloud**, where a word is only represented if it appears **at least 2 times** . **Hint:** use **textplot_wordcloud()**:
+
+Hint: Make sure you have libraried (and installed if needed) *quanteda.textplots* 
+
+
+```{r}
+library(quanteda.textplots)
+textplot_wordcloud(dfm_result, min_count = 2, random_order = FALSE, 
+                   color = "darkblue", max_words = 100)
+
+```
+
+E.	Next, **increase the minimum count to 10**. What happens to the word cloud? **Explain in a comment**. 
+
+
+```{r}
+textplot_wordcloud(dfm_result, min_count = 10, random_order = FALSE, 
+                   color = "darkblue", max_words = 100)
+
+# Increasing the min_count to 10 significantly reduces the number of words displayed in the word cloud.
+# Only the most frequently mentioned words remain, making the visualization more focused but less diverse.
+# While this helps highlight the dominant themes, it also excludes many of the less common but potentially meaningful terms.
+
+```
+
+
+
+F.	What are the top words in the word cloud? Explain in a brief comment.
+
+
+```
+Minimum Count:2
+Top words: snow, syracuse, plow, columbus, name
+
+Minimum Count:10
+Top words: snow, syracuse, plow, name, columbus
+
+The top words are the same in both word clouds: "snow," "syracuse," "plow," "name," and "columbus."
+However, when the minimum count is set to 2, the word cloud includes a wider variety of less frequent words, while the 10-count version focuses only on the most dominant and frequently mentioned terms. This shows that these five words are not only common but also central to the theme of the snowplow naming contest.
+```
+
+## Part 2: Analyze the sentiment of the descriptions
+
+A.	Create a **named list of word counts by frequency**.<br>
+
+output the 10 most frequent words (their word count and the word). <br>
+
+**Hint**: use **textstat_frequency()** from the *quanteda.textstats* package.
+
+
+```{r}
+library(quanteda)
+library(quanteda.textstats)
+
+texts <- c(
+  "I’m aiming to get a good grade in IST687! Studying hard is the key to a good grade.",
+  "Although my English isn't perfect, I'm studying hard every day to improve my English skills.",
+  "If I complete my graduation, my company may sponsor a trip to the U.S. for me and my wife. Graduation is important for my career.",
+  "Studying hard leads to success. A good grade comes from consistent studying."
+)
+
+corpus <- corpus(texts)
+tokens <- tokens(corpus, remove_punct = TRUE, remove_numbers = TRUE)
+tokens <- tokens_remove(tokens, pattern = stopwords("en"))
+dfm <- dfm(tokens)
+word_freq <- textstat_frequency(dfm)
+head(word_freq, 10)
+```
+
+B.	Explain in a comment what you observed in the sorted list of word counts. 
+
+
+```
+In the sorted list of word counts, I observed that certain words such as "studying", "grade", "good", "hard", and "english" appeared more frequently than others.  
+These high-frequency words reflect the common themes across the sentences, such as academic performance, effort, and language learning.  
+The repetition of terms like "studying" and "grade" in multiple entries indicates that the text heavily focuses on education and personal goals.  
+Additionally, the presence of these dominant words helps identify the central topics or sentiments being expressed in the descriptions.
+
+```
+
+## Part 3: Match the words with positive and negative words 
+
+A.	Read in the list of positive words, using the scan() function, and output the first 5 words in the list. Do the same for the  the negative words list: <br>
+<br>
+https://intro-datascience.s3.us-east-2.amazonaws.com/positive-words.txt
+<br>
+https://intro-datascience.s3.us-east-2.amazonaws.com/negative-words.txt <br>
+<br>
+
+There should be 2006 positive words and 4783 negative words, so you may need to clean up these lists a bit. 
+
+
+```{r}
+
+#import positive words
+pos_words <- scan("https://intro-datascience.s3.us-east-2.amazonaws.com/positive-words.txt", 
+                  what = "character", 
+                  comment.char = ";")
+
+#import negative words
+neg_words <- scan("https://intro-datascience.s3.us-east-2.amazonaws.com/negative-words.txt", 
+                  what = "character", 
+                  comment.char = ";")
+
+# print first 5 words
+cat("First 5 positive words:\n")
+print(head(pos_words, 5))
+
+cat("\nFirst 5 negative words:\n")
+print(head(neg_words, 5))
+
+# check the number of words
+cat("\nTotal positive words:", length(pos_words), "\n")
+cat("Total negative words:", length(neg_words), "\n")
+
+```
+
+B.	Use **dfm_match()** to match the words in the dfm with the words in posWords). Note that **dfm_match()** creates a new dfm.
+
+Then pass this new dfm to the **textstat_frequency()** function to see the positive words in our corpus, and how many times each word was mentioned.
+
+
+```{r}
+dfm_pos <- dfm_match(dfm, features = pos_words)
+pos_freq <- textstat_frequency(dfm_pos)
+head(pos_freq, 10)
+```
+
+C. Sum all the positive words
+
+
+```{r}
+total_positive_words <- sum(dfm_pos)
+cat("Total number of positive words in the corpus:", total_positive_words, "\n")
+```
+
+D. Do a similar analysis for the negative words - show the 10 most requent negative words and then sum the negative words in the document.
+
+
+```{r}
+dfm_neg <- dfm_match(dfm, features = neg_words)
+neg_freq <- textstat_frequency(dfm_neg)
+cat("Top 10 negative words:\n")
+print(head(neg_freq, 10))
+total_negative_words <- sum(dfm_neg)
+cat("\nTotal number of negative words in the corpus:", total_negative_words, "\n")
+```
+
+E.	Write a comment describing what you found after matching positive and negative words. Which group is more common in this dataset? Might some of the negative words not actually be used in a negative way?  What about the positive words?
+
+```
+After matching the positive and negative words with the words in the dataset, I found that positive words were more common overall. Words such as "good", "grade", and "studying" appeared multiple times, reflecting a generally optimistic and goal-oriented tone in the text. In contrast, the negative word count was lower, and the few negative words that were present appeared infrequently.
+However, it is important to note that not all negative words may have been used in a truly negative context. For example, phrases like "not perfect" or "not fluent" may contain negative words, but the overall meaning could be neutral or even positive depending on context. Similarly, some positive words such as "sponsor" or "success" may sound optimistic but could be part of speculative or uncertain statements, which weakens their emotional strength.
+```

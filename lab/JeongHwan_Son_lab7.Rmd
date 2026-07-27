@@ -1,0 +1,97 @@
+---
+title: 'Lab #7'
+date: "2023-05-22"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+# install.packages("MASS")
+library(MASS)
+```
+
+
+
+
+### 1. Explore this dataset descrption by doing ?Boston at the command promt 
+?Boston
+
+### 2. The graphic created below fits a best line to a cloud of points.
+```{r}
+library(ggplot2)
+ggplot(data=Boston) + aes(x=rm, y=medv) + geom_point() + geom_smooth(method="lm", se=FALSE) 
+```
+
+#### 2a. Copy and modify the code to produce a plot where “crim” is the x variable instead of “rm.” 
+ 
+
+Explore a transformed version of crim
+```{r}
+ggplot(data=Boston) + 
+  aes(x=sqrt(crim), y=medv) + 
+  geom_point() + 
+  geom_smooth(method="lm", se=FALSE)
+```
+
+### 3. Produce a histogram and descriptive statistics for Boston$crim. Write a comment describing any anomalies or oddities. 
+```{r}
+hist(Boston$crim)
+
+#Most valuesare are between 0 and 10.
+
+ggplot(Boston, aes(x=crim)) +
+  geom_histogram(binwidth = 0.5) +
+  coord_cartesian(xlim = c(0, 10)) +
+  theme_minimal()
+
+#When I zoom in the range, approximately 250 values are between 0 and 0.42
+
+```
+
+
+### 4. Produce a linear model, using the lm( ) function where crim predicts medv. Remember that in R’s formula language, the outcome variable comes first and is separated from the predictors by a tilde, like this: medv ~ crim Try to get in the habit of storing the output object that is produced by lm and other analysis procedures. For example, I often use lmOut <- lm( . . . This is the end of the first breakout session. 
+
+```{r}
+
+head(Boston, 1)
+lmOut <- lm(medv ~ crim, data = Boston)
+
+```
+
+
+### 5. Run a multiple regression where you use rm, crim, and dis (distance to Boston employment centers). Use all three predictors in one model with this formula: medv ~ crim + rm + dis 
+
+```{r}
+lm_multi_out <- lm(medv ~ crim + rm + dis, data = Boston)
+```
+
+
+### 6. Interpret the results of your analysis in a comment. Make sure to mention the pvalue, the adjusted R-squared, the list of significant predictors and the coefficient for each significant predictor. 
+
+```{r}
+summary(lm_multi_out)
+
+# P-value of the model is less than 0.05. So, the model is statistically significant. (p-value < 0.05)
+# crim and rm indepedent variables are statistically significant (p-value < 0.05)
+# Adjusted R-squared value is approximately 0.54, so the variables can explain the variance of medv about 54%.
+
+```
+
+### 7. Create a one-row data frame that contains some plausible values for the predictors. For example, this data frame contains the median values for each predictor: predDF <- data.frame(crim = 0.26, dis=3.2, rm=6.2) 
+
+```{r}
+predDF <- data.frame(crim = 0.26, dis = 3.2, rm = 6.2)
+```
+
+### 8. Use the predict( ) command to predict a new value of medv from the onerow data frame. If you stored the output of your lm model in lmOut, the command would look like this: predict(lmOut, predDF)
+
+```{r}
+predict(lm_multi_out, predDF)
+```
+ 
+
+
+

@@ -1,0 +1,204 @@
+---
+title: 'Lab #6'
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+```{r}
+library(ggplot2)
+library(maps)
+library(ggmap)
+library(mapproj)
+```
+
+
+### 1. Add a comment for each line of code, explaining what that line of code does. 
+
+```{r}
+us <- map_data("state") # load USA state map data 
+
+map <- ggplot(us) 
+# the plot will use USA state map data
+map <- map + aes(x=long, y=lat, group=group) + geom_polygon() 
+# x axis is longitude and y axis is latitude and draw polygon.
+map <- map + expand_limits(x=us$long, y=us$lat)
+# control the limit x range with USA longitude and y range with USA latitude
+map <- map + coord_map() + ggtitle("USA Map")
+# apply map projection to make geographic data look more realistic and write down the title
+map
+# draw the USA state
+```
+
+
+
+### 2. The map you just created fills in the area of each county in black while outlining it with a thin white line. 
+
+```{r}
+# Use the fill= and color= commands inside the call to geom_polygon( ) to reverse the color scheme
+map <- ggplot(us)
+map <- map + aes(x=long, y=lat, group=group) + geom_polygon(color = "white", fill = "black" ) 
+map <- map + expand_limits(x=us$long, y=us$lat)
+map <- map + coord_map() + ggtitle("USA Map")
+map
+```
+
+
+
+### 3. Just as in step 2, the map created below fills in the area of each county in black while outlining it with a thin white line. 
+
+```{r}
+ny_counties <- map_data("county","new york") 
+# It extracts county-level map data for the state of New York
+ggplot(ny_counties) +
+  aes(long,lat, group=group) +
+  geom_polygon(fill = 'black', color = 'white')
+# With county level map data for the state of New York, draw the polygon
+```
+
+
+
+
+
+### 3a.Use the fill= and color= commands inside the call to geom_polygon( ) to reverse the color scheme. 
+```{r}
+ggplot(ny_counties) +
+  aes(long,lat, group=group) +
+  geom_polygon(fill = "white", color = "black")
+```
+ 
+ 
+### 4. Run head(ny_counties) to verify how the county outline data looks. 
+```{r}
+# I can verify the X and Y limit by using min and max function
+head(ny_counties)
+
+min(ny_counties$long)
+max(ny_counties$long)
+
+min(ny_counties$lat)
+max(ny_counties$lat)
+```
+ 
+
+### 5. Make a copy of your code from step 3 and add the following subcommand to your ggplot( ) call (don't forget to put a plus sign after the geom_polygon( ) statement to tell R that you are continuing to build the command): coord_map(projection = "mercator") 
+
+In what way is the map different from the previous map. 
+Be prepared to explain what a Mercator projection is.
+```{r}
+ny_counties <- map_data("county","new york") 
+ggplot(ny_counties) +
+  aes(long,lat, group=group) +
+  geom_polygon() + 
+  coord_map(projection = "mercator") 
+
+# Without coord_map function, the map can be different the map we knew. So, we can coordinate the shape of map by using coord_map function.
+# However those maps look similar in this case.
+
+```
+
+
+
+### 6. Grab a copy of the nyData.csv data set from:
+https://intro-datascience.s3.us-east-2.amazonaws.com/nyData.csv 
+
+Read that data set into R with read_csv(). The next step assumes that you have named the resulting data frame “nyData.” 
+```{r}
+library(readr)
+nyData <- read_csv("https://intro-datascience.s3.us-east-2.amazonaws.com/nyData.csv")
+```
+ 
+
+
+### 7. Next, merge your ny_counties data from the first breakout group with your new nyData data frame, with this code: mergeNY <- merge(ny_counties,nyData, all.x=TRUE,by.x="subregion",by.y="county") 
+
+```{r}
+#head(ny_counties)
+#head(nyData)
+mergeNY <- merge(ny_counties, nyData, all.x=TRUE, by.x="subregion", by.y="county")
+```
+
+### 8. Run head(mergeNY) to verify how the merged data looks. 
+```{r}
+head(mergeNY)
+# The merge works because I can see the long and lat columns in mergeNY which are from ny_counties.
+```
+ 
+
+### 9. Now drive the fill color inside each county by adding the fill aesthetic inside of your geom_polygon( ) subcommand (fill based on the pop2000). 
+```{r}
+ggplot(mergeNY) +
+  geom_polygon(aes(x=long, y= lat, fill = pop2000, group = group), color = "white") +
+  expand_limits(x = mergeNY$long, y = mergeNY$lat) +
+  coord_map()
+```
+ 
+
+### 10. Extra (not required): 
+
+a. Read in the following JSON datasets: 'https://gbfs.citibikenyc.com/gbfs/en/station_information.json' 'https://gbfs.citibikenyc.com/gbfs/en/station_status.json' 
+
+```{r}
+library(RCurl)   # For access to Internet data
+library(jsonlite) # For decoding JSON
+
+station_link <- 'https://gbfs.citibikenyc.com/gbfs/en/station_status.json'
+apiOutput <- getURL(station_link) # Grab the data
+apiData <- fromJSON(apiOutput) # Parse the data
+stationStatus <- apiData$data$stations
+cols <- c('num_bikes_disabled','num_docks_disabled', 'station_id',
+          'num_ebikes_available', 'num_bikes_available', 'num_docks_available')
+stationStatus = stationStatus[,cols]
+
+bikeURL <- 'https://gbfs.citibikenyc.com/gbfs/en/station_information.json'
+
+apiOutput <- getURL(bikeURL) # Grab the data
+apiData <- fromJSON(apiOutput) # Parse the data
+stationInfo <- apiData$data$stations
+stationInfo = stationInfo[,c('station_id','capacity', 'lon', 'lat', 'name')]
+```
+
+
+b. Merge the datasets, based on 'station_id' 
+```{r}
+mergeStation <- merge(stationStatus, stationInfo, by = "station_id")
+```
+
+
+c. Clean the merged dataset to only include useful information For this work, you only need lat, lon and the number of bikes available 
+```{r}
+col <- c("lon", "lat", "num_bikes_available")
+mergeStation<- mergeStation[,col]
+```
+
+
+d. Create a stamen map using 'get_stamenmap()' Have the limits of the map be defined by the lat and lot of the stations 
+```{r}
+
+# I can't use get_stamenmap, stadiamap and get_openstreetmap
+# Please how can I make this code.
+
+```
+ 
+
+e. Show the stations, as points on the map. 
+```{r}
+
+
+```
+
+
+f. Show the number of bikes available as a color
+```{r}
+
+```
+
+
+
+
+
+
+

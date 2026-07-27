@@ -1,0 +1,148 @@
+---
+title: "lab 8"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+# install.packages("caret")
+# install.packages("kernlab")
+library(caret)
+library(kernlab)
+
+data("GermanCredit")
+
+subCredit <- GermanCredit[,1:10]
+str(subCredit)
+```
+
+
+
+### 1. Examine the data structure that str() reveals. Also use the help() command to learn more about the GermanCredit data set. Summarize what you see in a comment. 
+
+```{r}
+str(GermanCredit)
+help(GermanCredit)
+
+# It contains 1000 observation rows and approximately 62 variables
+# Most variables are numerical type except for Class meaning that we need to predict this value using machine learning.
+```
+ 
+
+### 2. Use the createDataPartition() command to generate a list of cases to include in the training data. This command is conveniently provided by caret and allows one to directly control the number of training cases. It also ensures that the training cases are balanced with respect to the outcome variable. Try this: trainList <- createDataPartition(y=subCredit$Class,p=.40,list=FALSE) 
+
+```{r}
+# makes the sampling predictable
+set.seed(111) 
+```
+
+ 
+### 3. Examine the contents of trainList to make sure that it is a list of case numbers. With p=0.40, it should have 400 case numbers in it. 
+```{r}
+trainList <- createDataPartition(y=subCredit$Class, p=.40, list=FALSE)
+str(trainList)
+# It has 400 case numbers in trainList.
+```
+
+### 4. What is trainList? What do the elements in trainList represent? Which attribute is balanced in the trainList dataset? 
+
+```{r}
+library(dplyr)
+
+# Bad 300, Good 700
+subCredit %>%
+  group_by(Class) %>%
+  summarize(n = n())
+
+# Bad 120, Good 280
+subCredit[trainList, ] %>%
+  group_by(Class) %>%
+  summarize(n = n())
+
+# In the subCredit dataset, the Class variable has 300 "Bad" and 700 "Good" cases. In the training set created using subCredit[trainList, ], the Class distribution is also preserved, with 120 "Bad" and 280 "Good" cases. This shows that the class proportions were maintained during the data partitioning process.
+```
+
+### 5. Use trainList and the square brackets notation to create a training data set called “trainSet” from the subCredit data frame. Look at the structure of trainSet to make sure it has all of the same variables as subCredit. The trainSet structure should be a data frame with 400 rows and 10 columns. 
+```{r}
+trainSet <- subCredit[trainList, ]
+str(trainSet)
+```
+
+
+### 6. Use trainList and the square brackets notation to create a testing data set called “testSet” from the subCredit data frame. The testSet structure should be a data frame with 600 rows and 10 columns and should be a completely different set of cases than trainSet.
+
+```{r}
+testSet <- subCredit[-trainList, ]
+str(testSet)
+```
+
+
+### 7. Create and interpret boxplots of the predictor variables in relation to the outcome variable (Class). 
+boxplot(Duration ~ Class, data=trainSet)
+boxplot(Amount ~ Class, data=trainSet)
+
+```{r}
+boxplot(Duration ~ Class, data=trainSet)
+# The "Bad" class tends to have higher Duration values compared to the "Good" class.
+# In the "Good" class, some outliers are observed. This suggests that certain customers have significantly longer or shorter loan durations than the average.
+
+
+boxplot(Amount ~ Class, data=trainSet)
+# The "Bad" class tends to have higher loan amounts on average.
+# In the "Good" class, extremly high loan amounts (above 5000) appear as outliers, indicating that some customers have significantly larger loans than the average.
+```
+
+### 8 create a model for SVM
+
+```{r}
+fit <- train(Class ~., data=trainSet, method = "svmRadial", preProc=c("center", "scale"))
+```
+
+
+### 9. Examine the SVM model output object. 
+```{r}
+varImp(fit)
+```
+
+### 10. Predict the training cases using the predict command 
+```{r}
+predOut <- predict(fit, newdata=testSet)
+```
+
+### 11. Examine the predicted out object with str( ). Then, calculate a confusion matrix using the table function. 
+```{r}
+str(fit)
+confMatrix <- table(predOut, testSet$Class)
+confMatrix
+prop.table(confMatrix)
+
+
+```
+
+### 12. Interpret the confusion matrix and in particular calculate the overall accuracy of the model. The diag( ) command can be applied to the results of the table command you ran in the previous step. You can also use sum( ) to get the total of all four cells. 
+# Error rate: sum of diagonal vs total table
+
+```{r}
+accuracy <- 1 - (sum(confMatrix) - sum(diag(confMatrix))) / sum(confMatrix)
+accuracy
+confusionMatrix(predOut, testSet$Class)$overall["Accuracy"]
+errorRate <- (sum(confMatrix) - sum(diag(confMatrix))) / sum(confMatrix)
+
+## The model has an accuracy of 69.5%, which is relatively decent but has room for improvement.
+## Also, the false good cases which are actually bad cases are a lot. It means that the model frequently misclassifies Bad as Good, suggesting the need for adjustment.
+```
+
+### 13. Check you calculation with confusionMatrix() function in the caret package.
+```{r}
+confMatrix <- confusionMatrix(predOut, testSet$Class)
+confMatrix
+
+# My accuracy which is calculated without confusionMatrix function is same with this result.
+```
+
+
+
+

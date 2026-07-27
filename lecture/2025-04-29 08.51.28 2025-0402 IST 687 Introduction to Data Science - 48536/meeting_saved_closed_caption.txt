@@ -1,0 +1,1761 @@
+[Tin Hoang] 08:00:00
+And then one and then five and four and two would go last.
+
+[Tin Hoang] 08:00:07
+If it is when you, let's say that group Once you get ready to go, whoever in group one just kind of like be ready if you're the one that's going to kick off the presentation, just have your screen open up to whichever slide or page that you have and be ready to take the ball and
+
+[Tin Hoang] 08:00:27
+And click that share button when I kick over to you so that we can go a little bit faster, okay?
+
+[Tin Hoang] 08:00:37
+All right. Let's see here.
+
+[Tin Hoang] 08:00:43
+Maybe another minute. Okay, really quick, just another reminders is that just like do even homeward assignment number two quite a few of you still submitting in only either the markdown file or the output HTML file Please make sure that
+
+[Tin Hoang] 08:01:06
+Form homework three and on, you submit both, right? The markdown file is the source code there would be plenty of situation where I need to load that into RStudio and start running code and potentially give you feedback on what you might have done wrong and what might cause it.
+
+[Tin Hoang] 08:01:26
+Or if there's an error. I can go in and take a look and see where that error might be, right? So if your code has some sort of that could potentially crass knitting of the R markdown then you don't have the output a report to send in
+
+[Tin Hoang] 08:01:46
+That's something that I can use to get out where the air might be and what it might be.
+
+[Tin Hoang] 08:01:53
+Now. The HTML file or output report is super helpful when it comes to grading your assignment because I can just open it up right away without loading without having to load your source code in.
+
+[Tin Hoang] 08:02:07
+And just start the grading process. Just imagine that it would have to just go download, open, download, open, download, open for every single student.
+
+[Tin Hoang] 08:02:16
+It just takes a little bit more times than just having a low of grading and getting it back to a little bit quicker. If you already submitted assignment number three and missing one of the file you can just go into the common era, make a comment, and in that comment you can attach
+
+[Tin Hoang] 08:02:36
+Whichever missing file that you have in there so that i can uh So that I have a record of it.
+
+[Tin Hoang] 08:02:48
+All right. So for today.
+
+[Tin Hoang] 08:02:53
+We will kick off with just the project update And then I'll go into talking about one specific literal feedback on homework assignment number two Really just one area where a number of you got it right, but it's not entirely right because of some of the function. And if you saw my note, my feedback about the use of
+
+[Tin Hoang] 08:03:17
+The function which dot mean And the function which dot max and why there are certain times that you might not get the entire answer for, right?
+
+[Tin Hoang] 08:03:26
+I didn't deduct anybody point for for not getting the entire thing.
+
+[Tin Hoang] 08:03:33
+But it's just a good spot that so many students make mistake on, not necessarily so many views that mean Woodshot Mac.
+
+[Tin Hoang] 08:03:42
+In the case of the wood job mean function, it didn't bring back everything.
+
+[Tin Hoang] 08:03:47
+So it's just one. There's also another thing that's also if you look at I don't know, when you run a NATO report and you create that HTML file.
+
+[Tin Hoang] 08:04:00
+You notice that excuse me when you print a data frame.
+
+[Tin Hoang] 08:04:06
+Improved the entire thing yeah in our markdown, you run it, it shows 10 rows.
+
+[Tin Hoang] 08:04:11
+But when you print it, it prints the entire thing. So there's a thousand record. And if you just view your data frame every other roll, it print out a thousand lines of raw data and it's it's not a good way to format your data set. So in a little bit
+
+[Tin Hoang] 08:04:31
+We're just going to use their different way that you can use it, but the easiest way to use the head or the tail function wrap around your data frame so that it's only show a few rows of data just to show that, hey, here's the data set. Here's a few rows of it for you to see
+
+[Tin Hoang] 08:04:47
+One of you actually convert the data frame into a tipple, which I briefly touched base last week about, hey, it's a better, more modernized way of working with data frame.
+
+[Tin Hoang] 08:04:56
+And if you use a tuple, then it just automatically print only 10 rows of data very easily, very clean.
+
+[Tin Hoang] 08:05:03
+So really pay attention, pay extra attention to that when you work with data frames and when you need to print this data frame out, because you really don't need almost never need to print the entire data set out. You would want to print just a few rows. Maybe you want to show every single columns of the data, but only a few rows just to show that, hey, here's what the data looked like.
+
+[Tin Hoang] 08:05:26
+And what that means for each of the columns, right? A thousand rows of data is really bad already, right? But I have student one time submitted a PDF file that was I forgot, but it was like several hundred megabytes or something like that. It was huge.
+
+[Tin Hoang] 08:05:50
+And she's literally printing out 30 something thousand rolls of record multiple times just because Once you were working on it, it didn't show, right? It's only show 10 rolls of data. But once you print it.
+
+[Tin Hoang] 08:06:02
+So I think it was like 800 or something pages and it took me a long time. I thought there was something wrong with my computer. But then I realized I was like.
+
+[Tin Hoang] 08:06:10
+Almost a thousand pages of PDF that was loading in because the student was just repeatedly printing this file and this data for you But yeah, that's enough of that. Go ahead. And so if you're in group three go ahead and take over and present your proposal for the project.
+
+[Tin Hoang] 08:06:32
+And we'll go. Just write a few notes on that too
+
+[Sandra Roberts] 08:06:38
+Good evening. This is Sandra. I am presenting this evening for group three Do you prefer to have a screen share or are we presenting as in me speaking?
+
+[Sandra Roberts] 08:06:50
+To start off the presentation. Okay, great.
+
+[Tin Hoang] 08:06:51
+No, screen share. Screen share.
+
+[Sandra Roberts] 08:06:56
+Do that and get that started.
+
+[Sandra Roberts] 08:07:02
+I'm going to do what we wrote up as a team.
+
+[Sandra Roberts] 08:07:05
+Whereas a group, then I can speak to the the data sets.
+
+[Sandra Roberts] 08:07:14
+Are you able to see the screen? Here. Okay.
+
+[Tin Hoang] 08:07:17
+Yep.
+
+[Sandra Roberts] 08:07:19
+So we got together on our weekly and we've decided to go with the group project of student habits performance versus their academic performance.
+
+[Sandra Roberts] 08:07:31
+And we're working off the data sets on different criteria within the team and we laid out 12 of them from the Excel spreadsheet that we pulled down from the links of the PowerPoint.
+
+[Sandra Roberts] 08:07:46
+We're… We're looking into the mental health of the student.
+
+[Sandra Roberts] 08:07:51
+And that is the criteria towards their health as well as is there a health effect in their grades.
+
+[Sandra Roberts] 08:07:59
+Another thing that we're moving on to is how their study hours are in comparison Do they work? Do they have sports? And how those sports and activities affect the amount of study hours they can put into their grades.
+
+[Sandra Roberts] 08:08:18
+Or into their study habits. And then moving on to other aspects of the ratio is the sleep hours.
+
+[Sandra Roberts] 08:08:28
+Are you getting two hours of sleep? Are you getting 10 hours of sleep? And how are those hours affecting your grades and getting that criteria in on time.
+
+[Sandra Roberts] 08:08:39
+From there, we moved on to Again, back to the mental health age of… the individual. Are you a young 19 year old? Are you going back to school in your 40s? How is your mental state?
+
+[Sandra Roberts] 08:08:58
+Affected by your age. Are you a female? Are you a male? What are the parental education? Do you come from an educated household? Do you, you know.
+
+[Sandra Roberts] 08:09:10
+Non-educated? Are you… is English or is the data sets within the language You know, your first language And then moving on to that, we're moving into what kind of debt, you know, the negative impact of the academic programs.
+
+[Sandra Roberts] 08:09:34
+So, um. Within the parental guidelines, what kind of education did your parents have?
+
+[Sandra Roberts] 08:09:42
+Parents are maybe in a technical field, not technical field? What kind of levels of education that they received?
+
+[Sandra Roberts] 08:09:48
+So trying to pull those data. What are your eating habits?
+
+[Sandra Roberts] 08:09:54
+If you're eating habits, do you have a good dietary? Are you a junk food junkie? How does your eating habits and affect your grades and how it affects your physical health that affects your mental health.
+
+[Sandra Roberts] 08:10:09
+How does social media play into your social media? Into your grading? Are you spending too much time on TikTok?
+
+[Sandra Roberts] 08:10:18
+Are you a Netflix person watching movies? So different aspects of either social media or television movie watching, how does that correlate with your studies and interrupt your studies or add to your studies?
+
+[Sandra Roberts] 08:10:37
+And that it affects the dopamine and the grades related. As I stated earlier about jobs and sports, how does that affect your mental health? Is your job affecting just your state of mind.
+
+[Sandra Roberts] 08:10:54
+And then…
+
+[Sandra Roberts] 08:10:58
+We have the university's flexible works policies Are some able to work, some not working?
+
+[Sandra Roberts] 08:11:06
+Again. If it's sports work or not working, how does it affects the criteria and then extracurricular So we scaled it down to 10 and then we're going to do the data pool in comparison.
+
+[Sandra Roberts] 08:11:23
+We have over a thousand observations with 15 unique variables, giving it 15,000 values.
+
+[Sandra Roberts] 08:11:30
+Transform from the CSV file that will be calculating the data from.
+
+[Sandra Roberts] 08:11:41
+And that's what I have at this stage.
+
+[Tin Hoang] 08:11:44
+Okay. Okay. Anything else you want to add before I ask a few questions in here?
+
+[Sandra Roberts] 08:11:53
+Not at this time. I don't know if the team wants to jump in at all.
+
+[Tin Hoang] 08:11:56
+All right.
+
+[Sandra Roberts] 08:12:00
+But… This week, it's a presentation from me.
+
+[Sandra Roberts] 08:12:06
+As a group for the group.
+
+[Tin Hoang] 08:12:14
+Okay, so if there's… You don't have anything else to add to it to that, then my first question is um In your title there, it says about versus academic performance what is how is academic performance being measured in here
+
+[Tin Hoang] 08:12:33
+By like uh is it like a continuous variable numerical values or it's like a a student or grade A, B, C, and D, or what is it what is your which one of the variable in your data set here.
+
+[Tin Hoang] 08:12:50
+Can be that would be a predictive variable that we need to work with.
+
+[Sandra Roberts] 08:12:57
+So what's the primary? You're asking what's the main primary we're working off of or So we have age, we have gender We have our study hours per day.
+
+[Sandra Roberts] 08:13:12
+Media hours, Netflix hours.
+
+[Tin Hoang] 08:13:15
+No, I'm not not necessarily like when you have a set of variables like this, it's not necessarily me saying that one variable is primary and one is secondary. And in fact.
+
+[Tin Hoang] 08:13:27
+When we are building predictive models a lot of time we don't want to have that type of bias in our data, right? We want to treat all of the variables the same and just let the model figure it out.
+
+[Tin Hoang] 08:13:38
+Which one is more important than in others? What my question to ask is part of this class in the end, where we are learning about predictive algorithm we're going to learn how to apply these predictive algorithms to make prediction
+
+[Tin Hoang] 08:13:53
+So what are we making prediction upon, right? What is our variable of interest that we want to make prediction on?
+
+[Tin Hoang] 08:14:01
+Let's say that I'm like, I'm interested in making prediction for student grades Whether that grades is on the scale of one to 100.
+
+[Tin Hoang] 08:14:11
+And based on this attribute, the student spent 10 hours a week to study this student doesn't have to have to work you know this student came went to a really good school, et cetera, et cetera. Those are the explanatory variables
+
+[Tin Hoang] 08:14:28
+But the variable of interest that I'd like to make a prediction on is to go and say, based on this attribute A, B, C, and D, I predict that this student going to score about 90.
+
+[Tin Hoang] 08:14:41
+Out of 100, right? The grade of the student would then become variable of interest, my predictive variable right And so which one of yours in here like how do you measure academic performance Is it saying that going to be good, excellent, or bad?
+
+[Tin Hoang] 08:15:00
+So that's what I'm looking for.
+
+[Sandra Roberts] 08:15:02
+Okay. So I think we're trying to measure their mental health And the average of their grades based off of their mental health.
+
+[Sandra Roberts] 08:15:14
+And what are the factors that are affecting their mental health?
+
+[Tin Hoang] 08:15:19
+Wait, so are you measuring mental health or grade of the student? Because I'm confused on that.
+
+[Scott Valladares] 08:15:27
+Sorry, Professor, if I can jump in part of the group with Sandra. So just to give a little clarification uh on the questions we wrote down.
+
+[Scott Valladares] 08:15:37
+About 10 questions, more or less, that we… are just we're discussing as a group we plan to shorten those out So we're going to each one work on one question.
+
+[Tin Hoang] 08:15:39
+Yeah.
+
+[Tin Hoang] 08:15:45
+Yeah. Yes.
+
+[Scott Valladares] 08:15:47
+Dave, if I understand your question correctly, for example. We plan to look at the student's grade So there's a column within the data set called grades. So we're going to be using that as a measure.
+
+[Tin Hoang] 08:15:55
+Yeah.
+
+[Tin Hoang] 08:16:00
+Yep.
+
+[Scott Valladares] 08:16:03
+So for example, social media and Netflix, I think that was one of the questions that we had on there. So we're going to look at how social media and Netflix would affect a student's grade Versus somebody who's not on social media and Netflix. There's this thought process where right like if you're
+
+[Tin Hoang] 08:16:04
+Okay.
+
+[Tin Hoang] 08:16:11
+Yeah.
+
+[Tin Hoang] 08:16:15
+Okay.
+
+[Scott Valladares] 08:16:22
+On social media and you're you know streaming, maybe your grades should not be as good as somebody else's who's studying more.
+
+[Tin Hoang] 08:16:32
+Yeah.
+
+[Scott Valladares] 08:16:32
+Right. So we plan to look at stuff like that. And regarding to the mental health, we wanted to see how the mental health would affect your grade like it's Or does your grade have an impact on your mental health or is it vice versa, right? Does your mental health have an impact on your grade?
+
+[Tin Hoang] 08:16:48
+Okay.
+
+[Scott Valladares] 08:16:48
+So if your mental health is good. Is that affecting your grade or is your grade not good because of your mental health?
+
+[Tin Hoang] 08:16:56
+Okay, okay. Now that makes more sense with me if you're trying to find that balance.
+
+[Tin Hoang] 08:17:03
+Yeah. So in your great attribute, I'm sorry that the screen is a little small for me to see. What is under the gray columns on your data set? Any way that you can zoom that out a little bit?
+
+[Sandra Roberts] 08:17:04
+Thank you, Scott.
+
+[Tin Hoang] 08:17:16
+To see what Yeah, what is the grade In here, like exams If… Okay, exam school. Okay. Okay. Then that could be a variable of interest, right? So that continuum variable that we can apply our prediction on For that. Yeah. Okay.
+
+[Scott Valladares] 08:17:23
+It sounds cool. Transport, yeah.
+
+[Tin Hoang] 08:17:39
+And mental health rating is just also kind of like in a numerical values in a scale of maybe one to 10 or something.
+
+[Scott Valladares] 08:17:48
+Exactly. Yeah, it's on a scale.
+
+[Tin Hoang] 08:17:49
+Or, okay. Okay. Yeah. Yeah. And then, and then, so then that is that is good, right? I think this will be a good data set to work on a lot of time Some of these data set that we will go out there in the beginning when we look at it, it looked pretty good. It's great data set for exploratory data analysis.
+
+[Tin Hoang] 08:18:10
+But then it doesn't have that one variable that we're looking for to be able to make prediction upon And so I just want to make sure that we we have that at least one area that we can look at.
+
+[Tin Hoang] 08:18:24
+And where did you find this data set?
+
+[Sandra Roberts] 08:18:29
+That was out of a cabal. Chicago, yes.
+
+[Scott Valladares] 08:18:29
+I'm…
+
+[David Eister] 08:18:32
+Kaggle, kegel.
+
+[Tin Hoang] 08:18:34
+Okay. Okay. Yeah, that's good. Good, good. Yep. Awesome. Yeah. No, that's look like uh that would be a look like that would be a good data set to work on And a thousand observation Not technically a still a pretty small data set, but it should still be good enough for
+
+[Sandra Roberts] 08:18:38
+From one of your links.
+
+[Tin Hoang] 08:18:58
+For this project. So, yeah.
+
+[Tin Hoang] 08:19:03
+Okay.
+
+[Tin Hoang] 08:19:08
+Okay, sounds good. Thank you for sharing. Yep.
+
+[Sandra Roberts] 08:19:10
+Thank you.
+
+[Tin Hoang] 08:19:14
+Thank you. Thank you. All right. So let's move on to group one. So if you're ready to go please take over and share yeah
+
+[Tin Hoang] 08:19:41
+Group 1. Would Michael, Daryl?
+
+[Tin Hoang] 08:19:46
+Robert and Gion.
+
+[Bobby Nitto] 08:19:50
+Sorry, sorry. I had it in my head. I'm working on it right now.
+
+[Darrell Collison] 08:19:51
+Oh.
+
+[Darrell Collison] 08:19:57
+Yeah, we thought we were group two.
+
+[Bobby Nitto] 08:19:59
+Yeah, we're group one. We've had it labeled as group two the whole time.
+
+[Tin Hoang] 08:20:05
+Oh, you did?
+
+[Bobby Nitto] 08:20:06
+Okay. Yeah. Okay. Well, I'm ready. We're perfectly, perfectly ready. Let me pull up the…
+
+[Bobby Nitto] 08:20:18
+Was that just me, guys, Michael, Daryl?
+
+[Darrell Collison] 08:20:21
+I thought the same, but we can go.
+
+[Michael Suder] 08:20:24
+Not the same too.
+
+[Tin Hoang] 08:20:25
+Okay. I have my spreadsheet open up so I'm wondering if I… use a different group number on the wall
+
+[Bobby Nitto] 08:20:26
+All right.
+
+[Michael Suder] 08:20:35
+No, I just checked the wall. We are on group one.
+
+[Bobby Nitto] 08:20:35
+I…
+
+[Michael Suder] 08:20:38
+I was like, wait, who's group one? So that's our fault.
+
+[Michael Suder] 08:20:43
+We will…
+
+[Bobby Nitto] 08:20:43
+Nope, we're ready. Okay, so our project our proposal We want to look at the 2020 US general election as it was kind of a touchstone for a lot of reasons, mostly the corona pandemic.
+
+[Tin Hoang] 08:20:44
+Yeah.
+
+[Bobby Nitto] 08:20:59
+And basically how it impacted all of our lives. And we found articles that academics have suggested that those changes have like affected their in their ability to predict the outcome of the elections.
+
+[Bobby Nitto] 08:21:15
+And as compared to previous elections. So we don't know how It's changed, but leading up to the election, there were quite a few predictions obviously used using polling data.
+
+[Bobby Nitto] 08:21:30
+And what we're interested to find out is if the data sets that we've found tell the same story.
+
+[Bobby Nitto] 08:21:36
+And that's basically what what changed during that time and um We're going to talk about what our kind of hypothesis is at the moment and you know kind of dive into a couple of data sets that we've identified so far.
+
+[Tin Hoang] 08:21:56
+Bobby, I'm sorry, but are you are you sharing your screen at all?
+
+[Bobby Nitto] 08:22:02
+Can you guys see or no?
+
+[Darrell Collison] 08:22:05
+Yes, I can.
+
+[Michael Suder] 08:22:06
+Okay.
+
+[Bobby Nitto] 08:22:09
+I'm on a slide for proposal. I'm sharing through… through a browser.
+
+[Tin Hoang] 08:22:15
+Okay, okay.
+
+[Tin Hoang] 08:22:20
+I'm not sure why I can't see it.
+
+[Tin Hoang] 08:22:29
+I don't know where that screen went. I don't see it at all.
+
+[Bobby Nitto] 08:22:34
+You want me to just restart?
+
+[Tin Hoang] 08:22:34
+Interesting. Yeah, can you restart that really quick? Yeah, get that.
+
+[Tin Hoang] 08:22:42
+Yeah. Yeah. Yes, now I can see it. Okay.
+
+[Bobby Nitto] 08:22:47
+Okay, cool. So this is the proposal slide I was just talking through.
+
+[Tin Hoang] 08:22:48
+Yeah, yeah. Okay.
+
+[Bobby Nitto] 08:22:54
+Did you have any questions on that?
+
+[Tin Hoang] 08:22:59
+So when you are saying that you're trying to figure out how it impacts the election process. Yeah.
+
+[Tin Hoang] 08:23:07
+Or it's a process or in terms of What's that?
+
+[Bobby Nitto] 08:23:08
+Not the election process. No. Let's go into the hypothesis before. Sorry.
+
+[Tin Hoang] 08:23:15
+Yeah.
+
+[Michael Suder] 08:23:16
+All right, so I'll jump in on this one. Our initial analysis of the data we went through two different data sets, one from MIT, one from Kaggle to kind of go through not just the Actual results of the election by county for the last five election cycles from 2000 to 2020.
+
+[Michael Suder] 08:23:33
+We also were able to pull together different aspects of socioeconomic data, geography data, age.
+
+[Michael Suder] 08:23:40
+Income, mortgages, federal assistance, etc. Then based on those historical voting trends.
+
+[Michael Suder] 08:23:46
+We believe that there has been a shift that occurred for that 2020 election cycle. So we're going to be digging into those aspects, put together different models for each section predict what was going to happen.
+
+[Michael Suder] 08:23:58
+Use those models to put a 2020 together or 2020 election together based on our findings.
+
+[Michael Suder] 08:24:04
+To determine was there a shift in voter trends based on Or I guess building patterns, not so much voting trends but voting patterns Based on that information we've pulled together.
+
+[Michael Suder] 08:24:14
+Our objective is basically to say something did change, therefore it did affect the or the outcome of the election, not so much the outcome itself Because at the end of the day.
+
+[Michael Suder] 08:24:27
+No model's perfect. We know that things can shift. But our objective is really to determine what has changed in those voting demographics And how much of an effect they had when essentially determining the outcome per county per state for that electoral
+
+[Michael Suder] 08:24:42
+Outcome.
+
+[Tin Hoang] 08:24:46
+So when you're talking about establishing a baseline what what are we looking at?
+
+[Michael Suder] 08:24:55
+So we would like to put together the models that would essentially accurately predict see how predictable this is. So go through 2000 does 2000 affect 2004 2004, back to 2008. 2008 effect 2012, and so on and so forth. So if we can say from a standpoint that from 2000 to 2012 or 2016, this is a predictable data set.
+
+[Michael Suder] 08:25:17
+This information that we're giving has been consistent we can say that if we take the same model predict 2020 And it says, this is going to happen.
+
+[Bobby Nitto] 08:25:25
+Something different. Right.
+
+[Michael Suder] 08:25:26
+And then the actual result are variably different. We can say that there was a true voting shift versus hey, we think something happened. We know Corona happened. We know that was something that did change something, but did it actually change the voting patterns?
+
+[Michael Suder] 08:25:41
+Versus saying, hey, this was a monumental thing. It changed up we want to say from a statistical perspective.
+
+[Michael Suder] 08:25:47
+If this data was previously able to be predictive, it's now no longer predictive.
+
+[Michael Suder] 08:25:51
+And if those changes, what is the new normal going forward as we are trying to predict or predict elections going into 2024, 2028, et cetera?
+
+[Tin Hoang] 08:25:59
+Yeah. Okay. And so I think you were just kind of like flashing the data set a little bit in there
+
+[Bobby Nitto] 08:26:06
+Oh, I did. Yeah, I pulled up the metadata real quick. This is from one of the data sets we have too.
+
+[Tin Hoang] 08:26:10
+Yeah. Yeah.
+
+[Bobby Nitto] 08:26:12
+We're going to actually be joining on another, I don't want to go into too much detail on what we're actually going to do, but we need additional data to fill in some of the gaps that we have in this data set.
+
+[Bobby Nitto] 08:26:24
+County FIPS is an example but um That's the metadata for our primary data set from Kaggle, which is 2020 or 2000 to 2020.
+
+[Bobby Nitto] 08:26:36
+By year.
+
+[Tin Hoang] 08:26:39
+Okay. Okay.
+
+[Tin Hoang] 08:26:44
+I probably need to maybe when we go are in a, to save time right when i meet with you in a breakout, we can discuss about this a little bit more.
+
+[Tin Hoang] 08:26:56
+One of the reason being is that this is… So a data center like this, again, I'm not saying that we can't use one election to predict what happened to the next one. But if you think about you're looking at one election which is
+
+[Tin Hoang] 08:27:15
+One sample point, right? Or even if you go back to 10 election. Now you have 10 sample points trying to predict One. So like the data point itself might be a little bit lower. You know what I mean?
+
+[Tin Hoang] 08:27:30
+So there's a little bit more on the comparing trend of changes over times, right?
+
+[Tin Hoang] 08:27:38
+Of changes to say yes or no on one election. You know what I mean? So it depends on how the data being structure Maybe when we meet in a little bit, one way in a breakout we can maybe see that a little bit more and see. But this could also be one of the example that I've mentioned before where
+
+[Bobby Nitto] 08:27:42
+Number.
+
+[Tin Hoang] 08:27:58
+It's awesome. It's great for doing for exploratory data analysis and making comparison between historical trend and current trend And all of that, right? But when it comes to making a prediction then I'm saying that, yep, based on the data i'm seeing
+
+[Tin Hoang] 08:28:18
+Based on this measurement of the 20.
+
+[Tin Hoang] 08:28:25
+Election. And now I'm seeing you now i'm seeing A, B, C, D, so like attribute A, B, C, and D.
+
+[Tin Hoang] 08:28:32
+Look very similar to that. Now I'm already coming to a conclusion i'm saying that You know, I think that this election gonna go to this person versus that other person. So essentially, you might be, I'm wondering if you might
+
+[Bobby Nitto] 08:28:45
+To clarify, though, I don't know if you, we're not trying to predict a future election.
+
+[Tin Hoang] 08:28:51
+Yeah.
+
+[Bobby Nitto] 08:28:51
+We're trying to see if the models that we create from the historical data can predict 2020 with any confidence.
+
+[Darrell Collison] 08:28:53
+Actually.
+
+[Darrell Collison] 08:28:59
+Can I just add a bit to that? So I guess one of the major things that we're also hoping to do It's just compared model accuracy So for instance, in one of the major data sets that we had, it had the
+
+[Darrell Collison] 08:29:18
+Census and survey data from 2020 through from 2000 through 2020. And we just wanted to train our model And use that to determine what was the model accuracy from Primarily the data from 2000 to 2016 and just from some of the initial analysis that we've done, let's say, for instance, it's just about
+
+[Darrell Collison] 08:29:40
+90% accurate. We just wanted to see if there's been any type of significant shift in the model predictability for the 2020 election.
+
+[Tin Hoang] 08:29:43
+Yep.
+
+[Tin Hoang] 08:29:48
+Okay, okay. Okay, okay, okay. Thank you for that explanation.
+
+[Bobby Nitto] 08:29:57
+Okay. And just… keep going. The last update we had was a Kanban update, basically what we've accomplished since Well, since the last, we've had two team meetings, identified two data sets. We have our sources where I think we're going to talk more in the breakout session.
+
+[Bobby Nitto] 08:30:13
+Set up a Teams channel for collaboration. We've each done some level analysis and come together with a shared R code base working through Teams right now. And I think we're also going to end up working through GitHub as well, but still just kind of ironing out how we're going to do that.
+
+[Bobby Nitto] 08:30:27
+The plans for the next update. We know that we have a gap in the state PO field that we're going to be joining on the second MIT data set.
+
+[Bobby Nitto] 08:30:37
+We're also going to be continuing to look for any missing data, data with errors, and any conversation, obviously.
+
+[Bobby Nitto] 08:30:43
+Professor we have with you that will result in additional research.
+
+[Tin Hoang] 08:30:46
+Yeah.
+
+[Bobby Nitto] 08:30:49
+And then kind of just some standard exploratory analysis, analyzing descriptive statistics around the different variables that we have.
+
+[Bobby Nitto] 08:30:59
+And continue to refine our hypothesis as we need.
+
+[Tin Hoang] 08:31:00
+Yeah.
+
+[Tin Hoang] 08:31:06
+Cool. Okay. Yeah. Thank you.
+
+[Bobby Nitto] 08:31:08
+Thanks.
+
+[Tin Hoang] 08:31:12
+All right. We'll pass it over to group number five.
+
+[Berkley Hughes] 08:31:21
+See if I can get this up.
+
+[Tin Hoang] 08:31:23
+So yeah, yeah. Berkeley.
+
+[Andrew Matejcik] 08:31:24
+I would say, Berkeley, I got the proposal. I'll put it up.
+
+[Berkley Hughes] 08:31:29
+Okay, you got it.
+
+[Andrew Matejcik] 08:31:33
+Let me share.
+
+[Andrew Matejcik] 08:31:41
+You guys see it? Perfect. So yeah, this is our project proposal So the data set we are using is we got it from Kaggle. It essentially looks at student performance and attendance and other variables within that, but that's our kind of main
+
+[Bobby Nitto] 08:31:44
+Yep, ye
+
+[Andrew Matejcik] 08:32:07
+Focus on this. How attendance or specific courses go from there.
+
+[Andrew Matejcik] 08:32:14
+Characteristics of the data set. There's 12,156 unique variables. The main groups of data are overall attendance.
+
+[Andrew Matejcik] 08:32:23
+Student IDs, attendance date. Class date, the subject and find and find the student's attendance if they were late, absent, present, the student's great performance and also another variable of teacher-parent communication.
+
+[Andrew Matejcik] 08:32:40
+We thought that was kind of interesting. And then here's our kind of possible analysis. We've kind of thought about We're really going to kind of focus on the attendance aspect of it and see how that If based on attendance, we can predict any other variables within
+
+[Andrew Matejcik] 08:32:57
+The data set. So some examples we have are, does attendants have a positive or negative correlation to students do students grades indicate whether they attend class and succeed?
+
+[Andrew Matejcik] 08:33:08
+Is there a correlation between grades and courses taken along with their attendance in that situation?
+
+[Andrew Matejcik] 08:33:16
+Do different courses based on attendance, have different success rates. And the total amount of classes have an impact on attendance. So if a student is taking multiple classes, do they Does that have an impact and they don't show up, does that impact their grades and
+
+[Andrew Matejcik] 08:33:34
+So on. But yeah, that was kind of me just blitzing through it there. But yeah.
+
+[Andrew Matejcik] 08:33:41
+That's kind of what we have.
+
+[Tin Hoang] 08:33:41
+Can you go back really quick? On the page with, yeah, number three, slide number three maybe So slide number three, where you show some attributes on the data set, are those the only attribute on the data set or there are more?
+
+[Andrew Matejcik] 08:34:00
+So there are more. It's actually technically here, I can pull up the Kaggle page if I can.
+
+[Andrew Matejcik] 08:34:08
+There we go. So here is the Kaggle page. It's actually got multiple different CSVs within it.
+
+[Andrew Matejcik] 08:34:15
+So within those, there are different variables as well. So we're going to have to try and combine some of them into a master file and kind of go from there and use that for our predictive sets.
+
+[Tin Hoang] 08:34:16
+Yeah.
+
+[Tin Hoang] 08:34:27
+Okay. Okay. So my, again, my… A couple of questions that I have for this one probably going to be very similar to alpha.
+
+[Tin Hoang] 08:34:38
+Presentation today from group three, right? If you're looking at student grade or performance, what's the measurement of that? And how do we go about using that, right? So some of the attributes that I asked for that attribute like you show a few right away like student id probably is useless in terms of making any prediction right
+
+[Andrew Matejcik] 08:34:41
+Yeah. Mm-hmm.
+
+[Andrew Matejcik] 08:34:56
+Yeah, yeah, yeah. Mm-hmm.
+
+[Tin Hoang] 08:34:58
+And so there have got to be other stuff that we can use to measure. Yeah, like stuff like number of classes a student take. You're right. Like sometimes maybe you take like four classes at the same time.
+
+[Tin Hoang] 08:35:08
+That could impact your workload and so impact your overall grade, right? Or depends on the subject that they go or the And things like that. So yeah.
+
+[Berkley Hughes] 08:35:19
+So in terms of like the actual metric for like the prediction, there's two main ones that we have that we can kind of choose from.
+
+[Berkley Hughes] 08:35:27
+One of them was just exam score, and that's just a number like whatever you got on the exam.
+
+[Tin Hoang] 08:35:29
+Mm-hmm. Mm-hmm.
+
+[Berkley Hughes] 08:35:33
+And then there is another one that is the actual grade and it's a letter like AA minus B.
+
+[Tin Hoang] 08:35:34
+Yeah.
+
+[Berkley Hughes] 08:35:38
+That we can use to actually predict stuff.
+
+[Tin Hoang] 08:35:40
+Yeah. Yeah, that would also be fine as well. Instead of like the numerical grade, like the ABC. Yeah. Okay.
+
+[Tin Hoang] 08:35:52
+Sounds good. Yeah, thank you. Thank you for sharing. All right, go to our next group.
+
+[Tin Hoang] 08:36:00
+Be ready to share if you're ready to share
+
+[Jessica Kott] 08:36:11
+I think group four sex is that that's us, right?
+
+[Tin Hoang] 08:36:19
+Say that again. And this will be for, let's see here.
+
+[Tin Hoang] 08:36:26
+Yeah, Natalie, Aaron, Jessica, and Dylan. Okay.
+
+[Jessica Kott] 08:36:34
+Okay. Are you able to See my screen? Okay.
+
+[Tin Hoang] 08:36:37
+Yeah. Yes.
+
+[Jessica Kott] 08:36:39
+So for our project, we have selected two data sets. We have a US crime data set and the US minimum wage by state data set, and we're going to be exploring the relationship between crime and a federal minimum wage.
+
+[Jessica Kott] 08:36:58
+And trying to predict whether you can the number of murders and manslaughters are predictable in a state based on minimum wage.
+
+[Jessica Kott] 08:37:10
+Our data sets are from the department, US Department of Labor, we have the minimum wage data, which is from 1968 to 2017.
+
+[Jessica Kott] 08:37:21
+And we have a… From here, we can use the CPI and the federal minimum wage.
+
+[Jessica Kott] 08:37:31
+Variables to compare. With our US crime data set, which focuses on murder, manslaughter um types of crimes per year per state.
+
+[Jessica Kott] 08:37:47
+And we have, so, so far We have our Kanban board that we've been using that's been going well.
+
+[Jessica Kott] 08:37:56
+This is like an example of it. A screenshot of it. This has been helpful. We're also picked our data sets already focused. We had a team meeting already to discuss which variables from our data sets are going to be relevant.
+
+[Jessica Kott] 08:38:15
+For our models. And discussing how we're going to break up the work and and get everything done in an orderly fashion so that's That's what we've got going so far.
+
+[Jessica Kott] 08:38:30
+If anyone else from the team. Wants to jump in.
+
+[Tin Hoang] 08:38:34
+Yeah.
+
+[Tin Hoang] 08:38:41
+Yeah. Okay, no. Nothing else to add, yeah?
+
+[Tin Hoang] 08:38:46
+Okay, so this could be a good data set to look at some trend trend and prediction as well. But definitely I kind of look forward into some of the attribute each of the data set that you have there.
+
+[Tin Hoang] 08:39:03
+And what's your plan on in terms of of joining them.
+
+[Tin Hoang] 08:39:09
+And kind of like your objective on how you can be able to utilize one data set versus another, right?
+
+[Tin Hoang] 08:39:16
+Because if we were just simply looking at the total number of murders my state.
+
+[Tin Hoang] 08:39:25
+Maybe even by year or by state, and the other one only have the minimum wage for that stage.
+
+[Tin Hoang] 08:39:33
+Then you might be limited to so many additional factors that that might be right so it almost got like one using like a single linear regression model, like a simple linear regression model at that point. And there's not a whole lot more
+
+[Tin Hoang] 08:39:53
+What you can try to experiment. Yeah, this definitely be the one that I'd like to see more on the data set and what's your plan on joining them to see that it would be a good fit?
+
+[Aaron Lawhorne] 08:40:06
+Hey, Professor, this is Aaron. In addition to the federal minimum wage, there's also state minimum wage.
+
+[Tin Hoang] 08:40:09
+Yeah.
+
+[Aaron Lawhorne] 08:40:15
+And then there's the state minimum wage at 20, $20. So we can see the buying power of minimum wage.
+
+[Tin Hoang] 08:40:23
+Yeah.
+
+[Aaron Lawhorne] 08:40:25
+There's also the CPI. So we wanted to look at the buying power In addition to the raw numbers and see if any one of those things If a change in minimum wage would affect a change in the homicide rate as well.
+
+[Tin Hoang] 08:40:44
+Yeah. Cool. Yep. Thank you.
+
+[Tin Hoang] 08:40:52
+All right. Yep. Thanks for sharing, guys. Last but not least, let's go to a group with Edgar, Tristan, Corey, and Jessica.
+
+[Tristan Morlock] 08:41:05
+Yes, I will share my screen.
+
+[Tristan Morlock] 08:41:11
+Is that working all right? Yes. Okay. Awesome. So just as our project proposal um We're just going to go through some basic kind of information. So data set intro, directions, and we'll take any questions.
+
+[Tin Hoang] 08:41:15
+Yep.
+
+[Tristan Morlock] 08:41:25
+So basic information for the data set. It's pharmaceutical sales data. So it's time series oriented data It covers in varying different kinds of granularity from daily, hourly, monthly, and weekly data.
+
+[Tristan Morlock] 08:41:37
+It covers a couple of different varieties of pharmaceuticals that I'll show in the next slide.
+
+[Tristan Morlock] 08:41:42
+Basically, it looks at the date and time of the sale and also the volume of sale in that specific level of granularity.
+
+[Tristan Morlock] 08:41:51
+So moving forward. So the main kind of types that it covers, so it categorizes these based on um based on a categorization system from… The name of the organization is… The anatomical therapeutical chemical categories. So it's just a like, I'd imagine it's just a um
+
+[Tristan Morlock] 08:42:16
+Formalized method of drug categorization. So things like anti-inflammatories and anti Humetic products, analgesics, antipyretics, and I mean, the actual specifics aren't too important but Basically, over time, you can look at how these sales data is affected at varying different levels of granularity. So the data set covers, as the previous slide shows, it covers over the course of six years.
+
+[Tristan Morlock] 08:42:42
+So you can have the opportunity to see a lot of seasonality potentially, whether that's from a monthly, annually.
+
+[Tristan Morlock] 08:42:49
+That kind of thing. So getting into that. So for our project direction, so we obviously going to do your basic levels of preparation, cleaning, fixing as necessary.
+
+[Tristan Morlock] 08:42:57
+The data set is currently organized into four different sets depending on the granularity of the data.
+
+[Tristan Morlock] 08:43:04
+And so, like I mentioned previously, we were thinking about looking at the seasonality and sales data, trying to find some kind of pattern there using techniques, things like random walk, random walk or drift that are kind of specialized toward time series sets of data.
+
+[Tristan Morlock] 08:43:16
+And then you can also do your more traditional styles of analysis, like your varying kinds of regression and stuff but Time series data kind of lets you use some different techniques that you can't really use with every other kind of data.
+
+[Tin Hoang] 08:43:24
+Yeah.
+
+[Tristan Morlock] 08:43:28
+And that's where we're at. Any questions?
+
+[Tin Hoang] 08:43:29
+Yeah.
+
+[Tin Hoang] 08:43:34
+Yeah, no, actually that would be an interesting data set to look at and a lot or kind of like, like you said, like you already have that thing planned on something that we can apply. Well, in this class, we don't learn too much about time series prediction, but you can totally do that as well. Yeah, you can totally use it. Yeah, we'll be
+
+[Tristan Morlock] 08:43:51
+Okay. Sure.
+
+[Tin Hoang] 08:43:54
+Yeah, yeah, yeah, yeah. Yeah. Is this just like for the US market only or it's like a or data set.
+
+[Tristan Morlock] 08:43:57
+Cool.
+
+[Tristan Morlock] 08:44:02
+So… It is… Yes.
+
+[Jessica Chalker] 08:44:03
+Yeah, so it looks like it's US and it's all like over the counter drugs. It's nothing like prescription.
+
+[Jessica Chalker] 08:44:11
+Technically nothing prescription in the US.
+
+[Tin Hoang] 08:44:12
+Yeah. Yeah. Yeah. Very cool. Very cool.
+
+[Tristan Morlock] 08:44:13
+Yes.
+
+[Tin Hoang] 08:44:18
+Yeah, no, thank you. Thank you for sharing, you guys so this is I think this is the first time the first time that one group decided to do something with like drug sale like this like pharmaceutical data.
+
+[Tin Hoang] 08:44:32
+But really, my first feedback is that With the data set that you've all kind of like looked at or potentially I already chose are very interesting.
+
+[Tin Hoang] 08:44:48
+Most of them are new. There was just a number there that said that period classes keep on we do over and over at the quarters and now we've seen that i haven't seen that being used anymore a couple data sets that was very popular in the past. People are not really using it anymore so
+
+[Tin Hoang] 08:45:05
+Not just to prove that there's just so many more data sets that you can find out there for your analysis and and practice and do some work done. So very interesting. I've seen a similar student perform a data set before, but it was a very small data set from spain
+
+[Tin Hoang] 08:45:26
+That somebody did back in the day, but the true data set that you show today, I haven't i haven't seen that before. So be very curious to see what that looked like.
+
+[Tin Hoang] 08:45:37
+And for group ones with the election data that we always heard about.
+
+[Tin Hoang] 08:45:43
+And so I'm actually pretty curious to see what you find in there and how they go about looking at some of these
+
+[Tin Hoang] 08:45:53
+Trend to see whether how it aligned with, you know, as they're collecting information about voter for the upcoming election upcoming meaning like the latest one and see they are all aligned to be able to make a prediction so Yeah, sounds good. Thank you. Thank you very much for sharing.
+
+[Tin Hoang] 08:46:13
+As you're moving through this process for project update, the second project update, which happened in week seven, three weeks from today We don't need to do this presentation, although between now and then, hopefully you already get together or being able to kind of like
+
+[Tin Hoang] 08:46:28
+Nail down a bunch of stuff right whether Like earlier, you have 10 different question that you might be interested in answering, but you have narrowed down to maybe three or four.
+
+[Tin Hoang] 08:46:40
+This will be your focus on your analysis, your focus of your project throughout the course.
+
+[Tin Hoang] 08:46:48
+Or maybe you're still on the fence about two different data sets, kind of like what you showed today. Maybe you have a couple of data sets that you're still on the fence about, hopefully by then.
+
+[Tin Hoang] 08:46:57
+You already got uh a decision made we already get some sort of at least bringing data in if there's some issue with the data, we might be able to you might have already have looked at see if there's additional data set somewhere that you can use to bring them in.
+
+[Tin Hoang] 08:47:13
+You might be able to already do a little bit of exploratory data analysis, making a few charts.
+
+[Tin Hoang] 08:47:19
+Up until by week seven as well, right? So that's kind of like what I'm looking for just an update um like a on a quick update a page or two that's submitted into the project update and great from there
+
+[Tin Hoang] 08:47:34
+The very last one is kind of like your grand finale, like show a complete prop almost a complete project, right?
+
+[Tin Hoang] 08:47:40
+At the last week of our course. Okay, cool. Thank you. Thank you for sharing and um So go over to go to So the other part of, so first of all let me Let me show.
+
+[Tin Hoang] 08:48:03
+Something wrong with my… Okay. Let me share my screen real quick.
+
+[Tin Hoang] 08:48:13
+All right. You can see my screen okay yeah Okay, so for the assignment with the Quake data set quite a few, really this is about question G and H, right?
+
+[Tin Hoang] 08:48:31
+I think only a few students only three or four of you actually got it like all correct when it comes to especially question But most students actually use this over here, use the which.max function So if you take a look into this, they actually, because there's only one earthquake that was predicted by that was
+
+[Tin Hoang] 08:48:55
+Recorded by the highest number of stations, which was 132, right? So when you go and find that.
+
+[Tin Hoang] 08:49:02
+By the index of that earthquake, then it returned only one.
+
+[Tin Hoang] 08:49:07
+And the woods.max function would do that. However, in the event if you have multiple records, so multiple earthquakes that would report by 132 station.
+
+[Tin Hoang] 08:49:19
+Then the another way to do it is to use the which function actually. So you need to compare the station to the Mac station first and they find all those indexes And it reported all the matching, all the records as well. So in the event of multiple record that match the criteria.
+
+[Tin Hoang] 08:49:35
+It would return it, right? Or the other way is just use use the ReplyR syntax, then you just do a filters on the station first, station equal max station And then you can select a latitude, longitude. I don't pay attention too much about this, even though here it has a latitude and longitude some of you
+
+[Tin Hoang] 08:49:55
+Reported the entire role of the data. I'm okay with that as well.
+
+[Tin Hoang] 08:50:00
+That's the question I asked for the latitude and the longitude and that's how you you would do that But like I said, in these right over here, the report of When you use a which.max function, because there's only one record
+
+[Tin Hoang] 08:50:14
+It is just the same at you using this using use the which function instead of the which.max But if you were kind of like right here with the minimum number of record When you do that, it just shows that there's only one row of data.
+
+[Tin Hoang] 08:50:32
+Wonder world of the data, one earthquake But there are actually plenty of them.
+
+[Tin Hoang] 08:50:37
+That was reported by by 10 station, right? And so the which.mac function would be that. Or this deploy R syntax would do that for you.
+
+[Tin Hoang] 08:50:50
+I don't believe we covered that in the async material. We talked about the which.mean and which dot max function. So this was a little bit of a a trick to see if you can figure that all out. And if you didn't, there was no reduction in the score at all.
+
+[Tin Hoang] 08:51:06
+But primarily that was like the feedback that most students didn't get quite right.
+
+[Tin Hoang] 08:51:12
+When you use this, what should that mean? Mean function okay So really, that was the only one.
+
+[Tin Hoang] 08:51:23
+So they are part for today. I want to share with you.
+
+[Tin Hoang] 08:51:27
+Is in this week number four, we look at working with data, how do you bring in the first few weeks, we work with creating our oldest set in in our we looked at working with a built-in data set. So like my quake is a data set that available within R for you to look at looked at, right?
+
+[Tin Hoang] 08:51:50
+But at work you're going to be working with maybe a flat files Data come from a flat file. So you can import the file. And to be honest, the easiest way probably When you have a flat file is to use this import button right here.
+
+[Tin Hoang] 08:52:07
+To import that data in. So a lot of times you don't even have to remember this all the word elite underscore.csv and provide the directory where the path the path to a file and the name of the file, you can go in here and then
+
+[Tin Hoang] 08:52:25
+It has an interface. You go and find where your data is and you load it in here. You can even do some pre-process in the beginning, for example, you can adjust a tag column or you can convert bring in
+
+[Tin Hoang] 08:52:38
+An attribute, let's sort of, for example, like the ID attribute set of like numeric, you can convert it to characters Or if you have date data in Excel, want to bring in some time to bring in as text.
+
+[Tin Hoang] 08:52:50
+You can also convert it right off the bat and you can copy that code if you want it to right so This is a part that very easy that help you with bringing your data into RStudio and work with.
+
+[Tin Hoang] 08:53:06
+However. Most of the time when we're at work.
+
+[Tin Hoang] 08:53:13
+We typically don't work with data coming from like a flat file like that, right?
+
+[Tin Hoang] 08:53:18
+And if you have a project that rely on somebody that constantly have to send you a file every week or every month.
+
+[Tin Hoang] 08:53:26
+It might not be a good idea, right? And so a lot of time working with database is very important. And that's a part of that we cover in this And this week, even though in the async, we didn't cover that a whole lot
+
+[Tin Hoang] 08:53:45
+So we want to use that this time to actually talk about how to use R connects to your databases, how to work with it, and how many students in here use SQL?
+
+[Tin Hoang] 08:53:58
+How many students use SQL? Oh, quite a few, quite a few. How many of you have never done any SQL code before?
+
+[Tin Hoang] 08:54:05
+Oh, nothing new. Okay. Also a few. For students who are not on video, I can't see you if you raise your hand at all.
+
+[Tin Hoang] 08:54:15
+Anybody has taken the Was it 659? That's kind of like the first intro to databases like course here at Syracuse. Okay, that would be a good one. There are one or two other courses that you can learn as well.
+
+[Tin Hoang] 08:54:33
+But SQL. So whenever I have like an intern at work that come and have a chat and talk and they ask about how to start like a like a journey into working with data in data analytics or data science
+
+[Tin Hoang] 08:54:52
+What would be my recommendation and what to learn first, what to learn next?
+
+[Tin Hoang] 08:54:57
+My response has always been make sure that you know SQL. I would recommend that you learn SQL.
+
+[Tin Hoang] 08:55:04
+Before you learn anything else really when it comes to walking with data data I would recommend that. And even if you know how to do some Python or r or any other programming languages when it comes to working with data
+
+[Tin Hoang] 08:55:20
+You want to know SQL as well. And you don't actually have to get to a level of working as a DB, a DB admin or anything advanced level at all. But at the minimum.
+
+[Tin Hoang] 08:55:33
+You would want to get your hand, learn how to use SQL so that you can When you can simply get to work and say.
+
+[Tin Hoang] 08:55:43
+Can you provide me access to that database and this database, right? And you would be comfortable enough to be able to write your own query to extract that data.
+
+[Tin Hoang] 08:55:52
+I'll aggregate data or join data, bring data in from different sources.
+
+[Tin Hoang] 08:55:58
+To work with most of your data at your company probably saw in your one database or another, or whether maybe even in a cloud environment or whatnot but you should probably not very often you work with data being from a flat file passing around.
+
+[Tin Hoang] 08:56:16
+So working with database is very important. So today. Just want to give you a little bit of like a scratch, a crash course in SQL, some very simple query in sql how we work with how we work with making connection to a database once you and then pulling data into R to work with.
+
+[Tin Hoang] 08:56:40
+Okay. For this class.
+
+[Tin Hoang] 08:56:44
+I created just a simple database using MySQL.
+
+[Tin Hoang] 08:56:52
+And store some table that are in here for us to be able to just kind of do this demo on how to work with databases And in here, I loaded the three, there are three, there are four table, but primarily the movie information, the movie rating, the user information. These are the three table about
+
+[Tin Hoang] 08:57:11
+The movie data set, right? What are information about some movie that we have here The users, how old are they?
+
+[Tin Hoang] 08:57:20
+Genders. And when they watch these movies, they give them a rating and data are being stored in this database, right?
+
+[Tin Hoang] 08:57:29
+And so If you want to take a look, it has, for example, here, movie information has all these columns that are available about the data.
+
+[Tin Hoang] 08:57:40
+About this data. Right um so in SQL.
+
+[Tin Hoang] 08:57:47
+To be able to view your data The first is to go to using the select function. So you can go and say select if i want to select everything, all the columns in a database in the table Then I would just say select star
+
+[Tin Hoang] 08:58:05
+And analysts say from which table you have that you are selecting so for example than that, right?
+
+[Tin Hoang] 08:58:15
+And when I do that and I run this code. Now I have information about the information about all these movies, right? So you select everything from a data set by using So really the three things that you want to learn immediately
+
+[Tin Hoang] 08:58:32
+Well, typically normally you learn right away is a three-word. Select from where What are you selecting from which data On which data set or which table and where is when we put all these claws to be able to filter out data.
+
+[Tin Hoang] 08:58:49
+So that will be select everything from the movie information.
+
+[Tin Hoang] 08:58:55
+Now, if I only interested in selecting a few columns on here, I can say select Movies ID, for example And then comma, maybe movie title For example, right?
+
+[Tin Hoang] 08:59:13
+And then maybe say release date. Again, I will still have to say.
+
+[Tin Hoang] 08:59:21
+From yeah movie information.
+
+[Tin Hoang] 08:59:28
+Okay. And he kind of forced me to put in highlight execute And now I have a subset of my data. Cheers.
+
+[Tin Hoang] 08:59:37
+Super easy. Everybody going into SQL in the beginning and say, that's pretty easy, very straightforward, right?
+
+[Tin Hoang] 08:59:45
+Then you can also go and say, I'd like to count to see how many roles of data is in my table so you can go say select And then count.
+
+[Tin Hoang] 08:59:59
+Everything. Count all the roles in my data farm movie information, for example.
+
+[Tin Hoang] 09:00:10
+And highlight. Excute.
+
+[Tin Hoang] 09:00:14
+Okay, so there's 1,682 roles in my movie information data set.
+
+[Tin Hoang] 09:00:21
+You can also count how many users in here. The users, information about users, you can go and say, oh, actually, let's use it from the movie rating, right?
+
+[Tin Hoang] 09:00:35
+So there are in this movie is that storing the data, say this movie and then they just say for the items of each of the movie has a key like a unique ID about the movie and the number of users that was in here. So one users can might have
+
+[Tin Hoang] 09:00:54
+Rated multiple movies. So I can actually go and find out how many How many users?
+
+[Tin Hoang] 09:01:01
+Is in this movie rating data set. So go something like select Cound.
+
+[Tin Hoang] 09:01:09
+Distinct
+
+[Tin Hoang] 09:01:15
+User's ID And from the movie rating data set. So you can do that to count the unique users that are in the 943.
+
+[Tin Hoang] 09:01:32
+Users that is in this movie rating data set, right? So you can filter a row for example let's say that I want to go and say select everything from the movie rating data set where data set where the rating
+
+[Tin Hoang] 09:01:55
+Is larger than four, right? Than it would give me a subset of the data where it's only give me the roles that um that are where the ratings are all four or higher, above four, right? Four or five.
+
+[Tin Hoang] 09:02:19
+That are in here. So that's another way of doing it.
+
+[Tin Hoang] 09:02:22
+You can calculate min and max and average. So it will look like this.
+
+[Tin Hoang] 09:02:31
+Min rating.
+
+[Tin Hoang] 09:02:36
+So you give it a name if you want
+
+[Tin Hoang] 09:02:41
+And you can do multiple things, max rating if you want to ask maps.
+
+[Tin Hoang] 09:02:50
+Rating. From.
+
+[Tin Hoang] 09:02:55
+Movie underscore ratings if you wanted to. Right.
+
+[Tin Hoang] 09:03:03
+And execute. Men reading one max rating five. If you want to do average AVG.
+
+[Tin Hoang] 09:03:16
+Rating as average rating. You can do that too If you want to.
+
+[Tin Hoang] 09:03:23
+So just a way for you to be able to aggregate, work with data writing in SQL syntax.
+
+[Tin Hoang] 09:03:30
+You can find average rating by gender if you wanted to as well.
+
+[Tin Hoang] 09:03:36
+For example, and I actually wrote this code already, and you can do subquery, something called subquery, for example, in this part right over here you see that there are you can get data.
+
+[Tin Hoang] 09:03:50
+He's showing the movie rating and user information, right? So movie rating have the user ID. But if I want to see, hey, by genders How do people rate this movie? What would it look like? Is there a different trend between
+
+[Tin Hoang] 09:04:05
+Maybe men don't give as high of a score as women when they watch the movie, right? Is there a difference between them at all? So we can do some sub query first, in this case, I'm pulling your data. I join the two data sets using the left join function to get all the information. I subset the data and go and say.
+
+[Tin Hoang] 09:04:28
+Give me only the rating above three. I don't need to see everything. That's what gave me a subset of the data.
+
+[Tin Hoang] 09:04:37
+Can I skew that, right? So give me a subset of the data, right? Row name, user ID, And you can see that in this movie rating data set. There's no column called gender but now I have successfully make a join.
+
+[Tin Hoang] 09:04:54
+To bring that gender column in from the user information. And from there on, I can further go group them and calculate the average rating by gender once I have a subset of the day oh When you do an aggregation like this and there's
+
+[Tin Hoang] 09:05:14
+When you want to group by something, I have to specify that I need to group by gender that are in here, right? And that will give me an average rating. You can do a subset and do a calculation to put your data.
+
+[Tin Hoang] 09:05:30
+So, and you see that. When you… if you start taking, say that you're like, I really want to start taking a SQL class.
+
+[Tin Hoang] 09:05:42
+I would highly recommend that you get to your work and your company And just find out who might be a database DB admin in your group that you work with some data ask for access. Maybe I'm not going to give you access to everything that they have maybe just
+
+[Tin Hoang] 09:05:58
+To a selected database or table you can do a ton of practice and get real good at it, get familiar with it. Because believe it or not.
+
+[Tin Hoang] 09:06:08
+Like even in a group that I worked in we have There are like 30 some people in my team I think everybody can write SQL at different level, but everybody can write some SQL code.
+
+[Tin Hoang] 09:06:23
+We have four people that dedicate their job with working with databases.
+
+[Tin Hoang] 09:06:27
+But they don't always have time go and help us write something so for the most of the time we ended up just making sure where the data is and we go in and we write our own free to poor data. So that's just how SQL has been around for a long time. And having a SQL skill is super helpful.
+
+[Tin Hoang] 09:06:48
+For what you do, right? So it's very important. To be able to know that. Now.
+
+[Tin Hoang] 09:06:56
+So this gives you an example, but when you're at work, maybe your data is being saved in like a SQL server. Maybe it's in Teradata.
+
+[Tin Hoang] 09:07:04
+Maybe you have Oracle or all kind of different database management system.
+
+[Tin Hoang] 09:07:10
+Now, so fortunately In R, there are these two packages. Now, if you look at the in the async async Professor Saul talk about the professor our ODDC package. So that was one of the older package that been around for a long time
+
+[Tin Hoang] 09:07:30
+Two of the newer packages that they've created is called a DBI and ODBC, that making walking streamlining a whole lot more when it comes to working and making connection to your database and being able to work directly.
+
+[Tin Hoang] 09:07:46
+I would recommend that you use these two instead of the old RDBC.
+
+[Tin Hoang] 09:07:52
+A few years ago now, there was a project that I worked on that required quite a bit of data writing and polling between R and database using the our ODBC package, I remember at one point, it took like 27 minutes to do a job. And this ODBC
+
+[Tin Hoang] 09:08:11
+When I switched my code and use a different newer version of it.
+
+[Tin Hoang] 09:08:18
+A couple minutes or or like uh or yeah it took like a couple minutes so performance substantially better when using these two, right?
+
+[Tin Hoang] 09:08:29
+The syntax to make connection Very similar. They use this function bb connect And depends on which
+
+[Tin Hoang] 09:08:41
+Database um that you have, there will be different drivers for it. So for example, in this class here's how I make connection to that SQL MySQL database that I have over there. I specify a username And I give it a password
+
+[Tin Hoang] 09:09:00
+I thought like, hey, I want to ping it into this database called IST687SU.
+
+[Tin Hoang] 09:09:06
+And let's make the connection to that database, right? So when I do this.
+
+[Tin Hoang] 09:09:15
+Essentially, I have established a connection. So if you look on my environment over here, now I have an object, I establish an object.
+
+[Tin Hoang] 09:09:25
+Now I can use this connection to be able to pull data out of SQL or push data back into it. If you work with data.
+
+[Tin Hoang] 09:09:35
+It turns out that when you need to write data into a database it's sometimes a lot more annoying. It's a little bit harder to do than it should be But with our interface is writing data into a table Pretty easy.
+
+[Tin Hoang] 09:09:54
+Really it's just one command. Well, there's a few more other annuances that you have to work with depends on whether you want to append data to a table or you want to completely wipe it out and and do it or there will be situation where your dv
+
+[Tin Hoang] 09:10:09
+Database admin saying that, no, you can't have the credential to be able to just delete table out of it. Now you can alter, but you can't delete.
+
+[Tin Hoang] 09:10:18
+Then you got a drop record and then you write something in if you needed to so Yeah, go ahead, Scar.
+
+[Scott Valladares] 09:10:25
+Maybe I didn't hear you. But for the password, I heard you say you have to create a password.
+
+[Scott Valladares] 09:10:31
+The password that you're referring to, is it the Is it the password to connect to the SQL server or is it a specific password that you need to create that would allow that would allow this to link to it.
+
+[Tin Hoang] 09:10:46
+Yeah, great question. This is the password to get to log into that SQL, to the MySQL SQL database.
+
+[Scott Valladares] 09:10:56
+Okay, so it is the MySQL server login password. Okay.
+
+[Tin Hoang] 09:10:59
+Correct. Correct. Yeah, so essentially you're saying that I'd like to make connection to your database Here's my users. Here's my password, right? So when you're at work, for example, they give you access to a database at work and they say.
+
+[Bobby Nitto] 09:11:03
+Are you…
+
+[Tin Hoang] 09:11:15
+You can use your login window login if you wanted to, or if they say, no, here's your login information Here's your username. Here's your password. Don't share it with anybody.
+
+[Tin Hoang] 09:11:25
+And here's how you can log into it, right? So you might already think, hey, it's a pretty bad idea to show my password over here, but there are multiple ways of mechanism to be able to hide those passwords.
+
+[Tin Hoang] 09:11:39
+For example, one way to do it is you can go use the function password, I can go and say sys.set environment i can set a variable in this case, I can go and say, I want to set a variable called ISD687 underscore pass
+
+[Tin Hoang] 09:11:56
+And I say equal, so something like this actually to go and say, I can go something like sys.set environment. And I go and say is SC687.
+
+[Tin Hoang] 09:12:12
+Underscore paths. And then I would then give it that IST 687B.
+
+[Tin Hoang] 09:12:22
+So when I do this and they enter, it saved this My password kind of like a secret password i have And when I pull it off, if I was going to have somebody that work with me sitting at my table
+
+[Tin Hoang] 09:12:35
+Together, they do not know my, they will not see my password, right? They can only see because I'm using this CISNAB get environment to be able to give me back that. They don't see my code.
+
+[Tin Hoang] 09:12:47
+Another way to do it is that within RStudio Connect, they actually, you can also set up a connection and you say that hey, make sure that you ask for user ID and password when they logged in. So there will be a little pop-up. You have to enter in your user ID and you enter in your
+
+[Tin Hoang] 09:13:06
+Password to a database before you can log in. Yeah. Good, Scott.
+
+[Scott Valladares] 09:13:11
+Sorry, just two other quick questions. So I don't, where do you put the server on there or is that the rm that are at MySQL. Is that what your server would be or You don't need to put the server on there.
+
+[Tin Hoang] 09:13:14
+Yeah.
+
+[Tin Hoang] 09:13:25
+No. Yeah. So right here that this is, I need to give it a driver to go and say that I'd like to make connection to this yeah my sql server. Yeah.
+
+[Tin Hoang] 09:13:38
+Yeah, it's right here. Say that again? Yeah, the first one.
+
+[Scott Valladares] 09:13:38
+So that represents. Okay, so that first part represents the server.
+
+[Tin Hoang] 09:13:46
+Correct. Yeah.
+
+[Scott Valladares] 09:13:47
+And then are you able to then just call that vector of con and it will log it in for you or do you still need to Every time. Okay.
+
+[Tin Hoang] 09:13:57
+Correct. Correct. Yeah. Yeah, yeah, correct. Yeah, absolutely right. So I'll show you in a second here, right?
+
+[Tin Hoang] 09:14:05
+So now that you have established a connection to a database in this case, and I'm calling it con right Then I can go in and go and say.
+
+[Tin Hoang] 09:14:19
+Lists, I can go and say, give me, for example, this function db list table connection calm passing it to an instant of your connection as going to say select give me all the table that is available in the connectional data. And you see that it now saying that there are three table four tables in my
+
+[Tin Hoang] 09:14:40
+Connection, one called movie information, movie rating, My Cars, and User Information.
+
+[Tin Hoang] 09:14:46
+So whenever now, now that you have established a connection, whenever you need to work with the table in here, you have to tell us that, hey, here's my connection.
+
+[Tin Hoang] 09:14:55
+Make sure that you go and do this, right? Here's how you get in and pull me your data. So you have to refer to that instant of your connection every single time.
+
+[Tin Hoang] 09:15:07
+Yeah. And so I can also go and say.
+
+[Tin Hoang] 09:15:16
+Oh, one thing really quick for those who are familiar with working with ODBC.
+
+[Tin Hoang] 09:15:22
+And already work with databases. If you've never worked with it before, then you probably don't know this part. But if you're already dead You could actually go into your ODDC and then start setting up this alias for your connection.
+
+[Tin Hoang] 09:15:40
+Once you have that done, you go in here and you say.
+
+[Tin Hoang] 09:15:44
+And you just go and say, and you just pass this the name of that alias that you have set up in your machine.
+
+[Tin Hoang] 09:15:51
+And it will just be able to pull all the credential that you have established in that ODBC in your machine and make that connection in here.
+
+[Tin Hoang] 09:16:01
+Now, I've done that before many times. But I've completely stopped using it. That's why I almost forgot about that.
+
+[Tin Hoang] 09:16:09
+Is because it's fine when you work alone on your machine But let's say that you want to share this code with someone else, your colleague at work they would have to go into their machine and set up the identical
+
+[Tin Hoang] 09:16:24
+Alias to be able to go and ping that connection if you were going to give them the code, right? That's not ideal. That's why I've stopped using it.
+
+[Tin Hoang] 09:16:33
+So it's just a lot better to list out here's my drivers that I wanted to use. Here's my user ID. Here's my information, how I go about connecting it and be a lot easier.
+
+[Tin Hoang] 09:16:43
+But in case you've done something like that, it also possible. I just stopped using that a long time ago.
+
+[Tin Hoang] 09:16:50
+So now I can also go and say. Read data from a tape from my connection with the name of the table as movie rating And once I'm doing that, I'll store that data into an attribute a variable called movie underscore rating and then just print the data out. So I can also do that.
+
+[Tin Hoang] 09:17:11
+And you see that. Yep. It pulls the data from my database. It creates that and it save it in a variable called movie rating. So now I've successfully make connection to a database bring data into here. I don't know if you
+
+[Tin Hoang] 09:17:29
+Realize that With this.
+
+[Tin Hoang] 09:17:33
+It opened up a ton of things that we can do, right?
+
+[Tin Hoang] 09:17:37
+You're not surprised that at work your data might be from one server here. It could be SQL server.
+
+[Tin Hoang] 09:17:45
+You have another set of data that might be interior data. You might have another set of data. It might be an oracle somewhere.
+
+[Tin Hoang] 09:17:51
+And they have these key attributes that you can use and utilize data set.
+
+[Tin Hoang] 09:17:56
+With this, you'll be able to establish connection to every one of those And then pull your data in and make a joint connection, your data within R.
+
+[Tin Hoang] 09:18:05
+Which is super awesome, right? So this is very useful And unfortunately, we didn't cover a whole lot of that in detail, and that's why I want to use this time to really go into some of these for you Now, you can
+
+[Tin Hoang] 09:18:23
+And this will probably be, if you work with this a whole lot, this will probably be the number one function that you want to remember db get query so you would pass in a SQL statement directly into this to be able to pull data back.
+
+[Tin Hoang] 09:18:39
+So in this case, I go and say select star select everything from the movie rating where rating greater or equal to three This is the same SQL statement that I, similar SQL statement that I wrote in the MySQL Server a little bit earlier, right?
+
+[Tin Hoang] 09:18:55
+I can pass this SQL statement directly into this query and get a result back call.
+
+[Tin Hoang] 09:19:02
+Movie underscore rating high by using Nimi get query. Here's my connection Here's the SQL statement query that allows you to execute.
+
+[Tin Hoang] 09:19:12
+And run that. And now I have another set of data.
+
+[Tin Hoang] 09:19:18
+Would the data already be aggregated, right? So you send this directly over to essentially when you do this you send the query over to the SQL server or a database and you access to execute that statement rather than all executing that query, right? So you ask it to execute a statement.
+
+[Tin Hoang] 09:19:41
+But if you were going to work in like an all markdown environment.
+
+[Tin Hoang] 09:19:45
+It's actually pretty cool because you can have a block of SQL code in here too. If you want to set up block of R code. Now, in the event of having a really lengthy SQL query that somebody already wrote for you or you wrote for yourself particularly when it
+
+[Tin Hoang] 09:20:03
+Has something to do with a bunch of these lashes like when you work with regular expression and you ended up with a bunch of slashes.
+
+[Tin Hoang] 09:20:09
+And you put it in here, sometimes it's hard to figure it out where the error might be.
+
+[Tin Hoang] 09:20:17
+Someone from our team about that a few years ago, and we just could not figure out where the error was.
+
+[Tin Hoang] 09:20:23
+But with a code chunk in SQL, you can essentially set up something like this, right?
+
+[Tin Hoang] 09:20:29
+I can actually set do a dropdown and my coach young is of SQL code. So everything within this chunk Or CEO now know that, hey, they're using SQL code instead of R code.
+
+[Tin Hoang] 09:20:44
+So here's a SQL. What is the connection? And I pass it in the same con that I create here, right?
+
+[Tin Hoang] 09:20:51
+And then I can also assign, I say that the output of this query, save it into a save it into a value called mv underscore rating.
+
+[Tin Hoang] 09:21:03
+So that's instant. And then I send in this whole block of SQL code, very similar to the one that I did earlier. And so if I run this.
+
+[Tin Hoang] 09:21:14
+It will take a minute. To pull the data and do a calculation, kind of like earlier, not a minute, but a few seconds like we did a little bit earlier.
+
+[Tin Hoang] 09:21:27
+And see that it has to see that complete it. And now you see that MV and the score rating is available in our environment over here, right?
+
+[Tin Hoang] 09:21:36
+What is this? And then you can go and check my English for reading.
+
+[Tin Hoang] 09:21:47
+In my, and school.
+
+[Tin Hoang] 09:21:52
+What happened with Maya? But you can also view it here.
+
+[Dylan Hotchkiss] 09:21:57
+Mv, not NY.
+
+[Tin Hoang] 09:22:00
+Yeah. Oh, yeah. Mv. So you see that there you see a female 4.4 now 4.37. So you can also see it. There's a little annotate icon that it sit right on the cursor. Yes, I can't really see it.
+
+[Tin Hoang] 09:22:20
+Make this a little bit smaller maybe. Yeah, there you go. Now it's easier to see.
+
+[Tin Hoang] 09:22:27
+So you see that. You can send in a whole block of SQL code like that.
+
+[Tin Hoang] 09:22:34
+If you want to write data. Back into that table, I can also write this. Vv write table maybe right table the connection the name of the table that I want to write my data to, and then the data set I want to write to in this case.
+
+[Tin Hoang] 09:22:50
+I just write the empty data set into my SQL server if I wanted to.
+
+[Tin Hoang] 09:22:56
+And then after you're done working the line of code that's very important if you don't want your baby to yell at you if they'd get mad.
+
+[Tin Hoang] 09:23:04
+Is newly disconnect. You would just terminate and the connection to database. You don't want a situation where, say, you build an application and connect into a database and you just left a ton of stuff open in there. You don't want that, right? So you would also want to
+
+[Tin Hoang] 09:23:21
+And the connection itself. So you do run that and it would close out the um the connection.
+
+[Tin Hoang] 09:23:31
+To the database so that it doesn't work anymore. So that would also be something that you want to do.
+
+[Tin Hoang] 09:23:42
+There is a package called SQLDF. I'm just going to quickly talk about this.
+
+[Tin Hoang] 09:23:49
+But I would highly recommend not using this package at all.
+
+[Tin Hoang] 09:23:54
+This pack is particularly for people that use SQL a whole lot.
+
+[Tin Hoang] 09:23:59
+This package get popular because like oh I don't know how to aggregate data in R.
+
+[Tin Hoang] 09:24:05
+So, but I know exactly how to do it in SQL.
+
+[Tin Hoang] 09:24:08
+This package allows you to go and use the command the function sqldf.
+
+[Tin Hoang] 09:24:15
+And just aggregate the data by using SQL statement inside of it.
+
+[Tin Hoang] 09:24:21
+So, but I don't think i don't think there's actually better way of doing this, which is better way of which by using the plyr syntax, for example, instead of Instead of using account, instead of passing in the entire SQL statement just to be able to aggregate data or subset data, right? You want to pass in this into the SQL engine
+
+[Tin Hoang] 09:24:49
+To be able to pull a large chunk of data in for you or have it send in and do some calculation, some filtering a subset in the beginning, but you don't want once your data already in r you don't want to continue to kind of like use these SQL statement to manipulate, aggregate that data that is already available in your environment.
+
+[Tin Hoang] 09:25:14
+Because I really do think that using the apply R syntax or base r or data.table give you a little bit more versatility when it comes to that.
+
+[Tin Hoang] 09:25:26
+So for example. Um the think that I did a little bit earlier in terms of joining data, right?
+
+[Tin Hoang] 09:25:34
+So I can go and say. Get everything from the user information, right? So remember earlier, we put in movie rating data Now I can go in and say, get user information, maybe get query. Oh, let's see if this still work because did we? Yep. So see that? I say internal error.
+
+[Tin Hoang] 09:25:53
+That is because this con is no longer available.
+
+[Tin Hoang] 09:25:58
+I close it out a little bit earlier. Something corrupted. I've seen this before.
+
+[Tin Hoang] 09:26:02
+But let's just reestablish this connection so that we can pull the data again.
+
+[Tin Hoang] 09:26:12
+So we establish that connection And let's run this.
+
+[Tin Hoang] 09:26:18
+Go ahead again. Pour data from there.
+
+[Tin Hoang] 09:26:23
+And now I can port it, right? Because earlier, I already disconnect my connection. That's why when I try to use it again, it doesn't know where to go but now I'm able to pull in user information out of it. And I can do, remember in this join right here
+
+[Tin Hoang] 09:26:40
+This left turn right here, right within here, I pull data out, I do a left drawing.
+
+[Tin Hoang] 09:26:45
+In R, the equivalent is the left yarn function This is another function that you would want to make it your friend very quickly because when it comes to joining data In R, you want to use that. So I say left join, the movie rating table
+
+[Tin Hoang] 09:27:03
+And the user information table by user ID.
+
+[Tin Hoang] 09:27:08
+Now, there's an older function called the merge function in base r the way it works a little bit, it works, but I would prefer the left join function in vplir. It makes it very easy, particularly when, let's say that they
+
+[Tin Hoang] 09:27:25
+Join the user ID in one data set is coded differently in two different tables. So let's say user ID, maybe you have the one call Just users, right? And without the underscore, just user id it's a lot easier to do. But in this case, I can do a left join between two table
+
+[Tin Hoang] 09:27:44
+Then I can filter the data to make sure that we only select things that are greater than or equal to four And then group by gender and do a summarize of the data so you can also do this.
+
+[Tin Hoang] 09:27:57
+So this is very similar to the other query that we did. And it calculated a lot quicker.
+
+[Tin Hoang] 09:28:05
+So working directly with functionality that are available in r already would be a much better option than using something like this. This was something that was being mentioned in the video.
+
+[Tin Hoang] 09:28:23
+But I also M1 that used this before, just because at the time I was working with SQL quite a bit. I was a lot more familiar with SQL than R, and I was in R and I was having a little bit hard time
+
+[Tin Hoang] 09:28:37
+And at the time I didn't know about a playoff package and I was having a hard time figuring out how to aggregate and subset and there were just so many things going on. And I figured out how to use it in SQL. So I use it for a little while. But the moment I learned about this and I
+
+[Tin Hoang] 09:28:53
+Saw some of the drawback, I never come back and use it again.
+
+[Tin Hoang] 09:28:59
+After that. So just a quick overview of what that is, but that Once you get our data into already it's much easier to use something like DPI.
+
+[Tin Hoang] 09:29:10
+To be able to aggregate your data.
+
+[Tin Hoang] 09:29:16
+There are this other columns that you work with is buying calls and buying rolls right so if you have columns of your data.
+
+[Tin Hoang] 09:29:25
+Let's say that you have six months in this case, for example.
+
+[Tin Hoang] 09:29:29
+Table 1 half. Data from January to June. Table 2 had data from july to december's, then I can do something like this, right?
+
+[Tin Hoang] 09:29:43
+Assuming that I have that. I can bind these two columns and create a new variable called tv and see what that looked like. So binding column Seth simply combined data set, right? If you want to bind role then you can do this bind roll and it
+
+[Tin Hoang] 09:30:02
+I'm mining this same DB at the same time, table, twice.
+
+[Tin Hoang] 09:30:07
+That's why you see two record. But mining, if you bind rows and the name doesn't sync up.
+
+[Tin Hoang] 09:30:13
+Then it's just going to create, it's going to shift and create new columns on your data and it fill in nodes on the part where it has no values. So that would be another one that uh something that you'll work with.
+
+[Tin Hoang] 09:30:30
+A couple, I know we're running out of time, so I'm going to save this wrapper function that I wrote here.
+
+[Tin Hoang] 09:30:37
+Particularly handling how we go about handle NAs in a data set.
+
+[Tin Hoang] 09:30:43
+With just a few lines of code, it can handle all the an issue in a data set in different attribute my group of month. So this is the power of the Depile R package that we talked about last week. And there are some extension we're all called wrapper function around it to be able to do. If you were going to do it manually, it takes a long time.
+
+[Tin Hoang] 09:31:06
+And it'd take many lines of code, but that implies function can help you get this a lot quicker. So I'll save this for next week as well as to other function from the tidy r package Which is converting table from long to Y format and Y to long format.
+
+[Tin Hoang] 09:31:24
+Yeah, one to Y, yeah. And then we'll go into this. And this also lead into the part of next week when we work with visualization The packers that we're talking about next week is the ggplot2 package, right? So it can make very beautiful chart in R.
+
+[Tin Hoang] 09:31:46
+And one thing about the ggblock 2 package is it's expecting a it's expecting a a native frame that already in idr shape meaning Each role, it has to be like an authorization right and each columns is an attribute about that observation.
+
+[Tin Hoang] 09:32:07
+And kind of like a pre-requirement plan. The other thing is if you look into a table that looked like this.
+
+[Tin Hoang] 09:32:18
+This is something that we at warp if you walk in accounting, finance, you see table that people build in Excel like this all the time.
+
+[Tin Hoang] 09:32:28
+Easy for us to read because now I can go and say, yeah, labor costs for January was 1.1, February 1.1.
+
+[Tin Hoang] 09:32:34
+July was 1.2. It's easy for us to kind of drop down a little trend But in a database Data aren't being stored like this.
+
+[Tin Hoang] 09:32:45
+Right. Nato would the store in a normalized format. So I can have a cost category And I have another column called the date.
+
+[Tin Hoang] 09:32:55
+And then I have another column called values and that will just send it in Why? That way, if you have a new set of data, let's say you want to add in 2025 data, what are we going to do?
+
+[Tin Hoang] 09:33:07
+We want to append roll into your day your table you don't want, if you add in columns, then you break the structure of the table that you have already created.
+
+[Tin Hoang] 09:33:17
+And that would not be a good idea when it worked to when when it comes to working with databases, right? So in R, these two function down here allows us to be able to transform so that we can work with it easier.
+
+[Tin Hoang] 09:33:32
+One who are done, we can transform to make it easier for to see, to present in a report right so those are very useful function that we can use for us to work with.
+
+[Tin Hoang] 09:33:48
+Okay. And I'll save this for I'll save this for four for next week. But one thing I want to, we don't have time for a breakout today But let me send you the lab in case you want to work on it okay
+
+[Tin Hoang] 09:34:09
+I see.
+
+[Bobby Nitto] 09:34:10
+Professor, can you also share the file you were just sharing with us?
+
+[Tin Hoang] 09:34:13
+Yep. Yeah, I can't. Yeah, I will post the… the PDF for that so that you can have reference if you wanted to yeah
+
+[Bobby Nitto] 09:34:14
+A couple of us posted, yeah.
+
+[Tin Hoang] 09:34:27
+So, yeah. And I also made I also make PDF for the DPYR when I work with data frame as well. So if anyone disinterested. I'll post it on the announcement area so you can You can get it. But let me attach it
+
+[Tin Hoang] 09:34:44
+A lab here in case you want to work on it.
+
+[Tin Hoang] 09:34:48
+Open and sent. Should be… Wilson. There you go. So go to the chat area and you can download that.
+
+[Tin Hoang] 09:34:59
+And you want to work on your own on the lab?
+
+[Tin Hoang] 09:35:02
+Just, just… Okay. Let's see it over.
+
+[Tin Hoang] 09:35:09
+The chat, yeah?
+
+[Tin Hoang] 09:35:14
+Yep, yep. Okay. Sounds good. Feel free to stick around if you have question or want to chat about anything. But if not, I'll see you next week and then i will I'll post the code for that database, working with database on the announcement area.
+
+[David Eister] 09:35:16
+Yes.
+
+[Tin Hoang] 09:35:34
+After this.
+
+[Tristan Morlock] 09:35:37
+Thank you
+
+[Bobby Nitto] 09:35:39
+Thank you.
+
+[Cory Vanderpoel] 09:35:40
+Is you?
+
+[Tin Hoang] 09:35:40
+Thanks. See you next week.
+

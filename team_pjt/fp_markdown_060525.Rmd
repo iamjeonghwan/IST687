@@ -1,0 +1,762 @@
+---
+title: "Final Project Markdown"
+author: "Michael Suder, Jeong Hwan Son, Darrell Collison, Bobby Nitto"
+date: "2025-06-05"
+output: 
+  html_document: 
+    toc: true 
+    toc_depth: 5
+editor_options: 
+  markdown: 
+    wrap: 72
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+rm(list=ls())
+```
+
+## Final Project Compilation
+
+### Libraries
+
+```{r include=FALSE}
+if(!require(sqldf)){
+  install.packages("sqldf")
+  require(sqldf)
+}
+
+if(!require(lubridate)){
+  install.packages("lubridate")
+  require(lubridate)
+}
+
+if(!require(tidyverse)){
+  install.packages("tidyverse")
+  require(tidyverse)
+}
+
+if(!require(readxl)){
+  install.packages("readxl")
+  require(readxl)
+}
+
+if(!require(Amelia)){
+  install.packages("Amelia")
+  require(Amelia)
+}
+
+if(!require(tidymodels)){
+  install.packages("tidymodels")
+  require(tidymodels)
+}
+
+if(!require(caTools)){
+  install.packages("caTools")
+  require(caTools)
+}
+
+if(!require(pROC)){
+  install.packages("pROC")
+  require(pROC)
+}
+
+if(!require(brglm2)){
+  install.packages("brglm2")
+  require(brglm2)
+}
+
+if(!require(randomForest)){
+  install.packages("randomForest")
+  require(randomForest)
+}
+
+if(!require(caret)){
+  install.packages("caret")
+  require(caret)
+}
+
+if(!require(corrr)){
+  install.packages("corrr")
+  require(corrr)
+}
+
+if(!require(janitor)){
+  install.packages("janitor")
+  require(janitor)
+}
+
+if(!require(patchwork)){
+  install.packages("patchwork")
+  require(patchwork)
+}
+
+
+if(!require(imputeTS)){
+  install.packages("imputeTS")
+  require(imputeTS)
+}
+
+if(!require(rlang)) {
+  install.packages("rlang")
+  require(rlang)
+}
+
+#require(shorty)
+```
+
+### Custom Functions
+
+Function can be used to find NA values in a dataset and return the
+counts by column.  Expand this function with some basic stats on the missing values
+
+```{r}
+summarizeNAs <- function(df) {
+  col_type <- sapply(df,function(col) class(col))
+  na_count <- sapply(df, function(col)
+    sum(is.na(col)))
+  complete_records <- sapply(df,function(col)
+    sum(!is.na(col)))
+  total_records <- nrow(df)
+  percent_complete <- scales::percent(complete_records/total_records)
+  dfOut <- data.frame(col_type,na_count=na_count,complete_records,total_records,percent_complete)
+  dfOut <- dfOut %>% filter(na_count>1)
+  return(dfOut)
+}
+```
+
+This function creates a csv file from a data frame with a time stamp.  Helpful to compare training runs
+
+```{r}
+TstampCSV <- function(df) {
+  df_name <- deparse(substitute(df))
+  timeStamp <- format(Sys.time(), "%m%d%Y_%H%M%S")
+  outFileName <- paste0(df_name,"_",timeStamp,".csv")
+  outFile <- write_csv(df,outFileName)
+  return(outFile)
+}
+```
+
+The functions below can be used to create bar or histogram charts for
+variables
+
+Bar Chart function
+
+```{r}
+barVar <- function(df, column, hideLabels = TRUE) {
+  columnSymbol <- ensym(column)  # Grabbing the symbol so we can use it in the tidyverse pipeline
+  columnName <- as_string(columnSymbol)  # Changing the column name to a string for the histogram title
+  
+  chart <- df %>% # Using data variable passed into function to create histogram
+    count(!!columnSymbol) %>%
+    ggplot(aes(x = !!columnSymbol, y = n)) +
+    geom_bar(
+      stat = "identity",
+      color = "lightblue",
+      fill = "lightblue",
+      alpha = .8
+    ) +
+    theme_minimal() +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+    ggtitle(paste("Bar Chart of", columnName, "Variable")) +
+    xlab(paste0("Variable: ", columnName)) +
+    ylab("Observation Count")
+  if (hideLabels == FALSE) {
+    chart <- chart + geom_text(aes(label = n), vjust = 0, nudge_y = 10)
+  }
+  return(chart)
+}
+```
+
+Histogram Function
+
+Function to create histograms. NOTE: binSize is an argument and defaults
+to 10.
+
+```{r}
+histVar <- function(df, column, binSize = 10) {
+  columnSymbol <- ensym(column)  # Grabbing the symbol so we can use it in the tidyverse pipeline
+  columnName <- as_string(columnSymbol)  # Changing the column name to a string for the histogram title
+  
+  chart <- df %>% # Using data variable passed into function to create histogram
+    count(!!columnSymbol) %>%
+    ggplot(aes(x = !!columnSymbol)) +
+    geom_histogram(
+      binwidth = binSize,
+      color = "lightblue",
+      fill = "lightblue",
+      alpha = .8,
+    ) + 
+    theme_minimal() +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+    ggtitle(paste("Histogram of", columnName, "Variable"))
+  return(chart)
+}
+```
+
+## Data Ingestion & Transformation
+
+This section describes the transformations applied to each variable
+prior to merging into our analysis dataset.
+
+Setting the working directory.
+
+```{r}
+# path = '~/Documents/02 - Education/Syracuse/01 - Spring 2025/IST-687 | Intro to Data Science/04 - Final Project/Data/'
+path = 'G:/내 드라이브/온라인석사/2025 Spring/IST687/team_pjt'
+list.files(path)
+```
+
+### MIT County Census Data
+
+Reading in the MIT County Census data
+
+```{r}
+mit_county_data <- read_csv(file.path(path, "countypres_2000-2020.csv"))
+```
+We start by looking for missing values in the county_fips vector which we will need later on in the analysis.
+
+```{r}
+mit_county_data_na_cols <- mit_county_data %>%
+  filter(is.na(county_fips)) %>%
+  distinct(county_name)
+mit_county_data_na_cols
+```
+
+Using a function we wrote to provide details on the number of records with
+missing county_fips data in mit_county_data. These values are critical
+for our final dataset.
+
+```{r}
+summarizeNAs(mit_county_data)
+```
+
+We remove the records with missing county_fips codes as the portion is
+statistically insignificant. The missing counties also appear to be
+special cases and should not impact the outcome of our analysis.
+
+```{r}
+mit_county_data <- mit_county_data %>%
+  filter(!county_name %in% mit_county_data_na_cols$county_name)
+```
+
+We noticed that there are a few states with missing vote totals so we find the year-state combinations with missing TOTAL rows to identify where we need to make adjustments to the data.
+
+```{r}
+z_state_Total_exisits <- mit_county_data %>% 
+  select(year, state_po, mode) %>% 
+  distinct_all() %>% 
+  mutate(total_exists = if_else(mode == "TOTAL", 1,0)) %>% 
+  group_by(year, state_po, mode) %>% 
+  slice_max(order_by = total_exists, n = 1, with_ties = F) %>% 
+  ungroup() %>% 
+  # filter(year == 2020) %>% 
+  group_by(year, state_po) %>% 
+  summarise(total_exists = sum(total_exists)) %>% 
+  ungroup() %>% 
+  filter(total_exists <1) %>% 
+  select(year, state_po) %>% 
+  distinct_all()
+```
+Identifying the year(s) and state(s) and storing them as vectors.
+
+```{r}
+## get vector for missing year and state (if any)
+missing_total_years <- z_state_Total_exisits$year
+missing_total_state <- z_state_Total_exisits$state_po
+```
+
+We then filter the MIT County Census data to records missing total vote counts identified previously using the vectors above and aggregate the total vote using the totals from the detailed voting types.
+
+```{r}
+## Create append for the Total values for each year, state, county, party
+missing_total_sums_for_append <- mit_county_data %>% 
+  filter(year %in% missing_total_years
+         , state_po %in% missing_total_state
+  ) %>% 
+  group_by(
+    year
+    ,state
+    ,state_po
+    ,county_name
+    ,county_fips
+    ,office
+    ,candidate
+    ,party
+    ,totalvotes
+    ,version
+  ) %>% 
+  summarise(candidatevotes = sum(candidatevotes)) %>% 
+  ungroup() %>% 
+  mutate(mode = "TOTAL") %>% 
+  relocate("mode", .after = "version")
+```
+This code appends the aggregated missing totals back to the dataset and the MIT data is ready to be merged with the Electoral College dataset we read in next.
+
+```{r}
+mit_county_data_check <- union_all(mit_county_data, missing_total_sums_for_append) %>% 
+  filter(mode == "TOTAL")
+```
+
+Visualizing the number of voting records for each year.
+
+```{r}
+# Filter only TOTAL mode
+mit_county_data_check_total <- mit_county_data_check %>% 
+  filter(mode == "TOTAL")
+
+mit_county_vote_summary_total <- mit_county_data_check_total %>%
+  group_by(year) %>%
+  count(mode) %>% mutate(yearMode = paste(as.character(year), mode))
+
+mit_county_vote_summary_total %>% ggplot(
+  aes(x = fct_reorder(yearMode,-n),y=n)) +
+    geom_bar(stat = "identity") + theme_minimal() +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1)) + 
+    ggtitle(paste("Vote Frequency by Year")) + 
+    xlab("Year Total") + 
+    ylab("Frequency")
+```
+
+
+### Electoral College Dataset
+
+Reading in the Electoral College dataset from Kaggle.
+
+```{r}
+electoral_college_votes <- read_csv(file.path(path, "electoral_college.csv"))
+```
+
+We only want the data for the years 2000 to 2020 so we filter below.
+
+```{r}
+electoral_college_votes <- electoral_college_votes %>% filter(Year >=2000)
+```
+
+The columns need to be renamed before we are able to join with the MIT County Census data.
+
+```{r}
+colnames(electoral_college_votes) <- c("year", "state", "ec_votes")
+```
+
+### Merging MIT and Electoral College Data
+
+```{r}
+mit_county_ec_data_clean <- mit_county_data_check %>%
+  left_join(electoral_college_votes %>% mutate(state = toupper(state)),
+            by = c("year", "state")) %>%
+  group_by(year, state_po, county_fips) %>%
+  mutate(winner = party[which.max(candidatevotes)]) %>%
+  ungroup()
+```
+
+Taking a look at the structure of the merged MIT County and Electoral College Data
+
+```{r}
+glimpse(mit_county_ec_data_clean)
+head(mit_county_ec_data_clean)
+```
+Create a CSV of the merged MIT County Census and Electoral College data for safe keeping.
+
+```{r}
+#TstampCSV(mit_county_ec_data_clean)
+```
+
+### County Census API Data
+
+Reading in the County Census API data
+
+```{r}
+census_data_2012_2020 <- read_excel(file.path(path, "2012-2020 US Census ACS5 Curated Export.xlsx"))
+census_data_2009 <- read_excel(file.path(path, "2009 US Census ACS5 Curated Export.xlsx"))
+```
+
+Combining the 2 files we have to create a single dataset
+
+```{r}
+census_data_bind <- bind_rows(census_data_2012_2020, census_data_2009)
+colnames(census_data_bind) <- tolower(colnames(census_data_bind))
+```
+
+We found that Employed, Unemployed and Not in Labor Force vectors are missing a few values that are interpolated below.
+
+```{r}
+census_data_impute <- census_data_bind %>% 
+  select(-ged_or_alternative) %>% 
+  group_by(state, fips) %>% 
+  mutate(
+    employed = na_interpolation(employed, option = "linear") ## Impute Employed
+    ,unemployed = na_interpolation(unemployed, option = "linear") ## Impute Unemployed
+    ,not_in_labor_force = na_interpolation(not_in_labor_force, option = "linear") ## Impute Not in Labor force
+  ) %>% ungroup()
+```
+
+Since the census data we have only goes back to 2009, we join the additional 2008 data below.
+
+```{r}
+census_data <- census_data_impute %>% 
+  mutate(join_year = if_else(year == 2009, 2008, year))
+```
+
+### Creating the final datasets
+
+Merging the clean MIT County and Electoral College data with the API Census Data to create our final merged dataset.
+
+```{r}
+merged_df <-  mit_county_ec_data_clean %>% 
+  left_join(census_data %>%
+              select(-state, -year) %>% 
+              mutate(fips = as.numeric(fips)) ## presidential returns FIPS data does not have leading zeros and is numeric
+            , by = c("county_fips" = "fips", "year"= "join_year")) %>% 
+  filter(is.na(county_fips) == F) %>% 
+  na.omit()
+```
+
+Creating a subset of the merged dataset with only winners to use in our prediction.
+
+```{r}
+merged_df_winners <- merged_df %>% 
+  filter(party == winner) %>% 
+  select(5,9,10,14,16:46) %>% 
+  distinct_all()
+```
+
+## Summarizing our Data
+
+Confirming the columns and data types.
+
+```{r}
+glimpse(merged_df)
+```
+
+Verifying there are no missing records using the Amelia library and the missmap function.  
+The function we wrote to check for NAs also returns no missing records.
+
+```{r}
+missmap(merged_df)
+summarizeNAs(merged_df)
+```
+
+### Variable Distributions
+
+Observations by year
+Here we are looking at the total number of records we have for each election year leading up to 2020.
+
+```{r}
+barVar(merged_df, year, hideLabels = FALSE)
+```
+
+#### Bar Charts
+
+Median Household Income Distribution
+Taking a look at the distribution of the annual individual income of each of the individuals available in the data.
+
+```{r}
+histVar(merged_df, median_household_income,binSize=10000)
+```
+
+#### Histograms
+
+## Modeling
+### Training and Test Data Sets
+
+```{r}
+set.seed(123)
+split_ds <- sample.split(merged_df_winners$winner, .70)
+train_ds <- subset(merged_df_winners, split_ds == TRUE)
+test_ds <- subset(merged_df_winners, split_ds == FALSE)
+```
+
+We also want to scale our data to help improve the final accuracy of model.
+
+```{r}
+train_ds_scaled <- train_ds %>% mutate(across(where(is.numeric), scale))
+test_ds_scaled <- test_ds %>% mutate(across(where(is.numeric), scale))
+```
+
+### Building our Base Random Forest Model
+
+We use a random forest model below to predict the winner based on our training data set.
+
+```{r}
+set.seed(123)
+
+rf_base_model <- randomForest(as.factor(winner) ~ ., data = train_ds_scaled, ntree = 100, mtry = 3, importance = TRUE)
+```
+
+#### Predictions & Evalution
+
+Below are our predictions and the evaluation of our base model.
+
+```{r}
+predictions <- predict(rf_base_model, test_ds_scaled)
+conf_matrix <- confusionMatrix(as.factor(predictions), as.factor(test_ds_scaled$winner))
+print(conf_matrix)
+```
+
+Visualizing our confusion matrix in order to see our actual vs predicted results for Democrat and Republican winners.
+
+```{r}
+cmt <- as.data.frame(conf_matrix$table)
+
+og_plot <- ggplot(data = cmt, aes(x = Reference, y = Prediction, fill = Freq)) +
+  geom_tile() +
+  geom_text(aes(label = Freq), vjust = 1) +
+  scale_fill_gradient(low = "white", high = "red") +
+  labs(title = "All Data 2000-2020 Prediction Result", x = "Actual", y = "Predicted"
+       ,subtitle = "Base Model") +
+  theme_minimal()
+og_plot
+```
+
+#### Variable Importance
+
+A complete list of variables ordered by importance.
+
+```{r}
+importance(rf_base_model)
+```
+
+Visualized using varImpPlot
+
+```{r}
+varImpPlot(rf_base_model)
+```
+
+### Incorporating Cross-Validation
+
+In this version, we take our base model and add cross-validation in order to help ensure the model learns generally and does not memorize patterns.  This will avoid overfitting our data.
+
+```{r}
+set.seed(123)
+train_control <- trainControl(method = "cv", number = 5)  # 5-Fold Cross Validation
+rf_cv_model <- train(
+  as.factor(winner) ~ .,
+  data = train_ds_scaled,
+  method = "rf",
+  trControl = train_control,
+  importance = TRUE
+)
+```
+
+#### Predictions & Evaluation
+
+Below are our predictions and confusion matrix for our model with cross-validation.
+
+```{r}
+predictions_cv_model <- predict(rf_cv_model, test_ds_scaled)
+conf_matrix_cv_model <- confusionMatrix(as.factor(predictions_cv_model), as.factor(test_ds_scaled$winner))
+print(conf_matrix_cv_model)
+```
+
+Again visualizing our confusion matrix in order to see our actual vs predicted results for Democrat and Republican winners.
+
+```{r}
+mt <- as.data.frame(conf_matrix_cv_model$table)
+
+cv_plot <- ggplot(data = mt, aes(x = Reference, y = Prediction, fill = Freq)) +
+  geom_tile() +
+  geom_text(aes(label = Freq), vjust = 1) +
+  scale_fill_gradient(low = "white", high = "red") +
+  labs(title = "All Data 2000-2020 Prediction Result", x = "Actual", y = "Predicted"
+       ,subtitle = "Cross Validation Model") +
+  theme_minimal()
+cv_plot
+```
+
+#### Variable Importance
+
+```{r}
+importance(rf_cv_model$finalModel)
+```
+
+```{r}
+varImpPlot(rf_cv_model$finalModel)
+```
+
+### Assembling our Final Model
+
+#### Applying Recursive Feature Elimination
+
+We are going to first compute the correlation matrix for the training data and then remove highly correlated features before applying recursive feature elimination.
+
+```{r}
+cor_matrix <- cor(train_ds_scaled %>% select(where(is.numeric)))
+highly_correlated <- findCorrelation(cor_matrix, cutoff = 0.8)
+train_filtered <- train_ds_scaled %>% select(-all_of(highly_correlated), winner)
+test_filtered <- test_ds_scaled %>% select(-all_of(highly_correlated), winner)
+```
+
+Identifying the best variables to use in our model using this technique.
+
+```{r}
+rfe_ctrl <- rfeControl(functions = rfFuncs, method = "cv", number = 5)
+rfe_result <- rfe(x = train_filtered[, -which(names(train_filtered) == "winner")], 
+                  y = as.factor(train_filtered$winner), 
+                  sizes = seq(5, min(ncol(train_filtered) - 1, 15), by = 5), 
+                  rfeControl = rfe_ctrl)
+
+best_vars <- predictors(rfe_result)
+```
+
+From here we only keep the best variables to use in the final version of our model.
+
+```{r}
+train_rfe <- train_filtered[, c(best_vars, "winner")]
+test_rfe <- test_filtered[, c(best_vars, "winner")]
+```
+
+#### Tuning Hyperparameters
+
+```{r}
+set.seed(123)
+best_mtry <- tuneRF(train_rfe[, -which(names(train_rfe) == "winner")], as.factor(train_rfe$winner), stepFactor = 1.2, improve = 0.01)
+best_mtry <- as.data.frame(best_mtry)
+```
+
+#### Optimizing Number of Trees 
+
+(is this an accurate heading?)
+
+```{r}
+## best Tree total
+tree_results <- data.frame()
+
+set.seed(123)
+
+for (ntree_val in seq(50, 500, by = 50)) {
+  model <- randomForest(
+    as.factor(winner) ~ .,
+    data = train_rfe,
+    ntree = ntree_val,
+    mtry = 3,
+    importance = TRUE
+  )
+  
+  oob_error <- model$err.rate[nrow(model$err.rate), "OOB"] # Extract last row's OOB error
+  
+  tree_results <- rbind(tree_results,
+                        data.frame(ntree = ntree_val, OOB_Error = oob_error))
+}
+
+```
+
+Plotting OOB Error vs Number of Trees
+
+```{r}
+ggplot(tree_results, aes(x = ntree, y = OOB_Error)) +
+  geom_line(color = "blue") +
+  geom_point() +
+  labs(title = "Effect of ntree on OOB Error", x = "Number of Trees", y = "OOB Error") +
+  theme_minimal()
+```
+
+#### Optimizing Node Size
+
+(is this an accurate heading?)
+
+```{r}
+nodesize_results <- data.frame()
+
+set.seed(123)
+
+for (size in seq(1, 10, by = 1)) {
+  model <- randomForest(
+    as.factor(winner) ~ .,
+    data = train_rfe,
+    ntree = 100,
+    mtry = 3,
+    nodesize = size,
+    importance = TRUE
+  )
+  
+  oob_error <- model$err.rate[nrow(model$err.rate), "OOB"]
+  
+  nodesize_results <- rbind(nodesize_results,
+                            data.frame(nodesize = size, OOB_Error = oob_error))
+}
+```
+
+Plotting the effect of node size on OOB error
+
+```{r}
+ggplot(nodesize_results, aes(x = nodesize, y = OOB_Error)) +
+  geom_line(color = "red") +
+  geom_point() + 
+  labs(title = "Effect of nodesize on OOB Error", x = "Node Size", y = "OOB Error") + 
+  theme_minimal()
+```
+
+#### Setting Hyperparameters
+
+```{r}
+tuned_mtry <- best_mtry %>% filter(OOBError == min(OOBError))
+tuned_trees <- tree_results %>% filter(OOB_Error == min(OOB_Error))
+tuned_nodes <- nodesize_results %>% filter(OOB_Error == min(OOB_Error))
+```
+
+### Training Optimized Model
+
+```{r}
+rf_final <- randomForest(
+  as.factor(winner) ~ .,
+  data = train_rfe,
+  ntree = tuned_trees$ntree[1], ## get hypertuned parameter, if min has more than on value take the first
+  mtry = tuned_mtry$mtry[1], ## get hypertuned parameter, if min has more than on value take the first
+  nodesize = tuned_nodes$nodesize[1], ## get hypertuned parameter, if min has more than on value take the first
+  importance = TRUE
+)
+```
+
+#### Final Model Predictions & Evaluation
+
+Below we show the confusion matrix for our final model predictions
+
+```{r}
+predictions_final <- predict(rf_final, test_rfe)
+conf_matrix_final <- confusionMatrix(as.factor(predictions_final), as.factor(test_rfe$winner))
+print(conf_matrix_final)
+```
+
+```{r}
+# Print confusion matrix and accuracy
+accuracy <- sum(diag(conf_matrix_final$table)) / sum(conf_matrix_final$table)
+print(paste("Test Accuracy:", round(accuracy, 3)))
+
+## Check Out-of-Bag (OOB) Error
+print(head(rf_final$err.rate,10))
+```
+
+```{r}
+rfe_table <- as.data.frame(conf_matrix_final$table)
+
+rfe_plot <- ggplot(data = rfe_table, aes(x = Reference, y = Prediction, fill = Freq)) +
+  geom_tile() +
+  geom_text(aes(label = Freq), vjust = 1) +
+  scale_fill_gradient(low = "white", high = "red") +
+  labs(title = "All Data 2000-2020 Prediction Result", x = "Actual", y = "Predicted"
+       ,subtitle = "Recursive Feature Elimination and Hypertuning Plot") +
+  theme_minimal()
+rfe_plot
+```
+
+#### Variable Importance
+
+```{r}
+importance(rf_final)
+```
+
+Visualize variable importance
+
+```{r}
+varImpPlot(rf_final)
+```
+
+## Summarizing Results
+
+```{r}
+cm_plots <- (og_plot | cv_plot | rfe_plot)
+cm_plots
+```
+
+

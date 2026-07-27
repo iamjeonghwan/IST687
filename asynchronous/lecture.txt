@@ -1,0 +1,936 @@
+Welcome to the first week of Introduction to Data Science. We're going to start off by talking about the skills one needs to be a data scientist. There really is a kind of a wide variety of skills that one needs. In fact, we can kind of take a look from the textbook. There's kind of a very long sentence. I'll read it, but then we'll kind of go into it a little bit. So data science is an emerging area of work concerned with the collection, preparation, analysis, visualization, management, and preservation of large collections of information.
+
+Wow. That's a lot of stuff to do. So if you kind of think about what data science is, doing all those things from collection to preparation to analysis and visualization and analytics,
+
+clearly, there's a lot of skills that one needs to do all that. And I think one thing to understand is you don't have to be an expert in everything, but a data scientist certainly needs to understand that full spectrum of skills and knowledge one needs to really kind of turn data into insight. And we'll kind of obviously go through that as we go through the class. You can see on the lower part of the slide here, we have a couple of different graphical images. And the goal of this isn't really to have you understand and look at these,
+
+but the goal is really to take a look at these are the types of visualizations that we'll be able to use at the end of the class.
+
+So one question I often get asked is, is data science really like mathematics or statistics? Is data science applied statistics, for example, is often how people want to try to think about it. And I think from my perspective, the answer to that is no. It's actually a different domain. We need statistics to do data science, but you also need a lot of other skills.
+
+For example, you need to understand what problems to solve. It's not just about you have the data, and then you need to kind of do analytics on it or do statistics on it. You need to have great communication skills to sit down and talk with the people who want the data to be analyzed, the end users, if you will, from a data perspective.
+
+Before you solve a problem, one of the key challenges is to identify what problem you're trying to solve. Statisticians typically don't think about problems from that perspective, for example.
+
+So kind of understanding the data, understanding what problems you want to try to solve, understanding where they might be valuing the data, sometimes it's not as obvious as you really kind of think it might be. So we'll kind of talk about that and kind of get a better understanding as we kind of go through this class.
+
+The key here from a data science perspective and what data scientists try to do is really kind of turn data, if you will, kind of these zeros and ones in the computer, and take a step back maybe not on a blackboard per se, but kind of think through how you want to analyze the data. Do your analysis.
+
+In the end, you want to kind of get this insight. And then yourself and your clients or your team members go, ah, now I really understand what the data's trying to tell me. That's really the goal of data science.
+
+So let's take a look at the skills that one needs kind of through what I like to think of as almost like a life cycle of doing data science. So there's these different parts, and we kind of see. So the first one, what we have to understand is get a better understanding of the application domain in which the data is part of.
+
+So as I mentioned before, I spent a lot of time in financial services. That means that if I want to do data science in financial services, I need to understand the language that people in finance use. If I'm in marketing and doing analytics for sales, for example, I need to understand the language that somebody in marketing or somebody in retail sales will be using. So depending on the group that you're working with, you really need to kind of sit down and really understand their perspective of what they're trying to do.
+
+The next skill, which is kind of really important throughout this whole process, is communication. You need to be able to clearly communicate to people that understand the data, the people that use the data, the people that want to use the results of your analysis, and that's both communicating at the start of the process about what the problem is, but also at the end. If you've got this great analysis that you've done, but you can't explain it to somebody who's not a data scientist, oftentimes, that kind of really diminishes the value of your work.
+
+One of the things that's important is as you're going through this is to take a step back. See the big picture, and understand where your data science efforts fit into the entire picture of the project that you're working on or for the organization that you're working on. It's kind of really important to understand how that fits in, because that helps you understand, for example, what questions you might want try to solve in investigating the data.
+
+We're going to spend a fair amount of time probably this week talking about how data can be represented.
+
+So that's important, because sometimes you'll get data, and you need to understand how it was formatted and how it was stored, and sometimes you'll be responsible for doing that. But you kind of, obviously, need to understand data and how it's stored in order to be a data scientist.
+
+Obviously, after we get data, we need to be able to transform it and do analysis. A lot of people think this is the heart of data science, and it really is a key part of it, these analytics and taking the data and doing applied statistics on it for example, is important, but it's really only a part of the puzzle.
+
+Sometimes instead of or in addition to doing analytics, we want to do visualization. I kind of mentioned that before. We had some pictures. Oftentimes, pictures are a more intuitive way for you to kind of explain what the data is really trying to tell the end customer, if you will.
+
+And finally, again, throughout this entire process, we need to think about quality. We need to think about quality of the type of analytics we're doing. We need to think about quality of the data we're taking in. If the data we're doing analysis on is not high quality, then almost by definition, the analysis we're doing is going to have challenges that would kind of raise questions about the validity of our results. So we really need to kind of think of quality throughout this entire cycle.
+
+Here's another way to think about the skills one needs when you're doing data science. So let's take a look at the picture on the right. We can kind of see, as I said, kind of the data science is multi-disciplinary,
+
+and on the outer side, you can kind of understand that we kind of talk about domain knowledge, communication, basically a bunch of different skills that I talked about in the lifecycle before. But then we can see kind of closer to the middle there different types of skills that one might need that maybe you might think of as being a little more technical. So we have statistics or data mining, understanding databases, understanding visualization. All those are key ingredients that come together kind of to do data science.
+
+On the left side, we can think about types of data that there is. So we have structured data and unstructured data, different types of data that we might try to analyze either together or separately. And again, this is another way to think about the skills that one needs in order to do data science and data analysis.
+
+So now maybe is a good time to take a step back and think about a question in terms of what is the difference between structured and unstructured data. So think about what is unstructured data. What's an example of unstructured data? What's an example of structured data? How might these be used? And kind of try to think of some examples of what a structured data set might look like and what an unstructured data set might look like.
+
+So let's talk a little bit about structured and unstructured data. So what do you think some of the differences are between the two?
+
+So structured data, I would say, would be something we can analyze and do further work on. And unstructured data would be something like music, or-- It's tough, right? Yeah.
+
+So I would say it's a start. So structured data might be a little easier to do analysis on. But I actually think you can do analysis on both. What do you think? Would you have to-- I would say it's harder to structure and organize data.
+
+Harder to structure unstructured data? Yeah. Yeah. So like sort it out-- Right. --I mean. Right.
+
+So maybe what you meant is it's easier to work with once you have different-- Right, so let's go through an example what a structured-- so give me an example of a structured data set. So a CSV file that you can run
+
+statistics on. Right. So I can load that into Excel, for example, or some other kind of spreadsheet. I've got nice rows and columns, very structured, and then I can do any kind of statistics I want on that, right? Yeah,
+
+you can visualize it. Right. I can do visuals. I can do some statistics. I could do bar charts or whatever,
+
+right? How about unstructured data? Huh.
+
+What's an example of unstructured data? It's tough. How about, let's see, Yelp or something like that.
+
+So you go to a restaurant, you're kind of curious about which restaurant to go to. If
+
+I go to Yelp, I can look up the restaurant and I've got all these different reviews. Now, it might have stars, it's like three and a half, four stars. So that's kind of structured.
+
+But I might also have a 152 reviews of people that write things. That's more of the unstructured type of data,
+
+because it's just text. There's no structure to it. If I put it into a spreadsheet, I guess I can just get a row of the text. But I can't really process it in its native format. And so, we'll talk later in the course about how to work through that.
+
+So that kind of make sense about structured and unstructured? So what do you think? So if unstructured is so hard to work with, why do you think we try to work with unstructured data?
+
+Well, there's a lot of benefits because, as you said it is hard to work with. So using stuff like data mining would make it easier to our advantage to make it structured data.
+
+Right. If you think about the Yelp example, so is there information in those 152 different reviews of the restaurant?
+
+Do you think there's some information in there? Yes. It's just way -- I feel like it describes better the unorganized atmosphere we live in.
+
+Exactly. So it could actually have a lot more information in the unstructured data. But it's just like, I don't want to spend all this time reading through every single review, right?
+
+So how do you get at that information and understand that unstructured data in an efficient way? And that's kind of a little bit of what data science is trying to talk about.
+
+In this discussion, I'd like to go over an example of how data is created and flows through an organization.
+
+The example I want to talk about is chocolate chip cookies. So we're going to talk about how chocolate chip cookies are created and how the sale of a bag of chocolate chip cookies generates probably more data than you'd actually typically think about.
+
+So this data example is probably a little bit more complicated than you would expect to see in our first week. And even with that, this is really a toy example. So we'll go through this example. This picture here looks complicated, but we'll go through it step-by-step. And you'll get a feel for where data is created, where some analysis might be useful.
+
+And I think this will help you get a better understanding of how data science fits into the workflow of an organization. So the first step is that somebody, perhaps myself, decides I want to get some cookies. So maybe I enter that into my phone, kind of little shopping list, and off to the supermarket I go.
+
+So that one situation, if you will, you see that I'm at home and then I have an hour that went to the supermarket.
+
+So that one flow generates a fair amount of data. So I created data, perhaps in my app that's on my phone. But more importantly, I created data, as you can see in the supermarket. There's a cart, right?
+
+So the cart in the supermarket, when you purchase, generates a whole bunch of information. So we collect information about the different items that were actually purchased by myself. So maybe I bought more than just cookies. And for each item that I purchased, I get a whole bunch of different data that's captured. That's the bar code.
+
+So the bar code has a whole bunch of information that can be captured in the supermarket.
+
+That's the product that I bought, how many I bought, different types of products and how they're collected together. All that information is generated.
+
+The next step, if you will, from a flow of information perspective, is the supermarket sends information, perhaps automatically-- typically automatically now-- sends information into the warehouse.
+
+So that's important because the warehouse needs to keep track of inventory of what's in the supermarket. So there needs to be information flowing back and forth between the supermarket and the warehouse to keep the inventory of chocolate chip cookies at the appropriate level.
+
+Now that information flows to ways. So it's not just a matter of sending information about what's been purchased, but the warehouse also sends information back. For example, maybe when a delivery is going to occur of more chocolate chip cookies.
+
+The same type of flow happens between the warehouse and the distributor.
+
+So if you're not familiar about how supply chain works, it's kind of the same idea, which is there's a big building with a whole bunch of cookies. And that gets shipped to the warehouse, which then eventually gets shipped to the supermarket. So there needs to be inventory control both at the supermarket as well as the distributor. And so that information again flows both ways.
+
+We go all the way back to the manufacturer. This
+
+is where the actual chocolate chip cookies are made and put into bags, and then shipped to wherever they might need to be shipped to. So this whole flow, each one of these steps, each one of these arrows is generating data. And it gives you an idea of the lifecycle, if you will, of that bag of chocolate chip cookies.
+
+But there's more information that flows. So for example, there might be information that needs to be sent from the supermarket directly to the manufacturer.
+
+This might be, for example, if there's a coupon. So if the supermarket accepted a coupon, whether it's an electronic Groupon, or whether it's an old-fashioned something that gets clipped out of a newspaper, that information must flow to somebody, and it's typically not the warehouse. It's somebody who's actually funding that coupon. So it might be the actual manufacturer. In
+
+that case data, needs to flow back and forth between the supermarket and directly to the manufacturer, so the supermarket can get credit, if you will, for the coupon that it gave to the customer.
+
+So again, that flows back and forth in two different ways. In
+
+addition, there's data that's actually generated by the supermarket for running the supermarket store. This might be the one type of data that you might think about as being the more typical data that's being generated in this flow of analysis.
+
+So for example, what might be done is a simple bar chart, sales analysis of cookies. Have cookies been increasing? Chocolate chip cookies been increasing compared to sugar cookies? Compared to donuts? Or maybe we can get healthy and compare it to broccoli and cucumbers, for example. So we can do analysis at the supermarket level, which is really almost independent of one particular brand of cookies, but really looking at how the supermarket is doing, what the trends are doing and how data can be analyzed for running a supermarket.
+
+So this whole flow of information, as we can see here, really generates a fair amount of data. And understanding this data and where the data is collected is really important.
+
+So as we take a look at this, we can see that the analysis of data can actually be done across a range of different flows, if you will, as well.
+
+In addition to thinking about it from an analysis perspective, we might also want to think about this data from more of an architecture perspective. So where do we store the data? Is all this data stored in one location? Probably not, because this data is flowing across multiple different organizations.
+
+So we have to think about how data is shared, what needs to be shared, where things are stored, who need to access what type of information.
+
+We also need to obviously think about it from a data acquisition perspective. So as we think about all these different flows, each flow really was an opportunity to acquire data. At the heart of data science, we think about the analysis of the data. So not only each flow is an opportunity to think about analysis, but we need to think holistically about where there might be interesting analysis. So it's not just a flow between, for example, the supermarket and the warehouse, where we might analyze data. But it could be between any data, or maybe you want to integrate across different flows to do the data analysis.
+
+And clearly, as we think about data analysis, the data architecture that we've defined or that others define that we want to take advantage of, is important so we can understand how to access the data and how to use that data.
+
+Finally, what I like to think of is the fourth A of data science is archiving.
+
+So this is where we need to store data.
+
+Now, storing data might be thought of as part of the data architecture, but it's also important to think about storing the results of our analysis
+
+because sometimes storing the results of our analysis then gets used at a later point as input into additional analysis. So it's almost, again, another way to think about a lifecycle of data, where we get data in, do analysis, store it in an appropriate way, and then the results of the analysis also get stored. And that lifecycle becomes, again, where that resulting analysis is used for input into additional analysis.
+
+So what I'd like you to think about as we looked at that entire flow of the lifecycle of a cookie, maybe you want think about it that way, is where might there be data analysis in that process or in that flow? Think about some examples where, as a data scientist, you might be able to provide some value. And who would you be providing that value to? Would you be trying to provide value to the person who runs the warehouse? The person that runs the supermarket? Maybe the person, like myself, that's buying chocolate chip cookies? Or maybe the manufacturer? Think about where, in this lifecycle of the cookie, where when we need to do analysis, what type of analysis might be interesting?
+
+And in the end, how data scientists can provide value in this flow.
+
+In this session, we'll go a bit deeper into what is data science. Part
+
+of data science obviously is the focus on data. So we'll talk a little bit more about data. And we'll kind of keep drilling into that. And you can see here the nice little graphic of a spreadsheet. The spreadsheet is a key component of how we like to think about data-- rows and columns. And we'll talk about that more in a couple of weeks. But for now, let's talk about data into wisdom. So here is what I like to call a pyramid of value.
+
+You can kind of see at the bottom it's raw data. So raw data is what we were talking about actually in the example previously-- the supermarket example. Sales, for example, would be raw data. What's in the actual basket of what I purchased? I purchased chocolate chip cookies and milk. That was my basket. That's raw data. Raw data by itself oftentimes doesn't have a lot of insight-- doesn't give you a lot of value.
+
+But the next level up in this pyramid-- information starts to provide value because we can kind of think about it as what's changed. So we can take a look at some basic trend analysis of cookie sales month by month.
+
+That's much more informative than just looking at Jeff bought cookies.
+
+Three other people bought cookies. But you don't-- like that's not really information.
+
+The information is when you start to kind of compare and understand what's happening.
+
+Go up a level above that into knowledge, and going up our pyramid here. Then
+
+you can start to dice and slice things. So for example, you can say based on different brands of cookies, are cookie sales going up or going down? So you can do kind of, if you will, trend analysis, but more advanced than just with the straight information. You might also start asking questions, such as, do cookies sales happen more in July, or do they happen maybe more in the winter time? Or maybe the time of the year is not really a function of cookie sales. That's where we're starting to get kind of more insight and more knowledge about what's going on from a data perspective.
+
+Continuing to go up, we can think about the intelligence. Now we're getting really high up there-- something like, for example, lifetime value assessment, so how many cookies do I typically buy over a year, for example.
+
+You can think about that being important because as we think through, for example, customer acquisition-- you probably don't think about cookies and customer acquisition, but that's what a coupon is. A coupon is about trying to acquire a customer.
+
+So if I want to try to understand how large of a coupon I should give, I need to understand the potential value of the customer and maybe where I might identify that customer.
+
+And that's really kind of where I'm starting to turn data into value because then I know I should give a good and big coupon for some people because the value over the lifetime of that customer is going to be such that it's really worthwhile to kind of invest in getting that customer.
+
+Finally, if we go up to the top of the pyramid-- the wisdom, this is really where data science really kind of starts to shine. That's, for example, what type of analytics can we run that is maybe beyond what one would typically think about. So we can do basket analysis, which we'll talk about much more later in the course. So if I typically buy cookies but I also buy milk, or if I buy diapers, what else I might buy. For example, I might buy beer. So if I kind of understand relationship between products that I typically buy when I run a supermarket, I could take advantage of this fact.
+
+A key aspect of data science that I mentioned before but I want to spend a little bit more time on is really trying to sit down and focus on what's the problem that we're trying to solve. The problem isn't just getting data. The problem is really understanding how to turn that into insight. And more importantly, what questions do we want to answer with the data that we're given?
+
+So as we think about what problems to try to answer, as we think about how to define the problem, we really kind of want to think about in terms of scope and boundaries and focus area. And we can kind of maybe use the example we talked about last time as a way to think through how to define scope
+
+because what we want to avoid is what we often call boiling the ocean. We don't want to solve all the problems with all the data because that would be basically too hard. There's too much to do. So if somebody gave us this example and just said, I want to know everything, then you need to kind of use your communication skills to figure out, well, what does everything really mean. So let's kind of drill into that a little bit.
+
+So as we kind take a look through this, the first question is, which part of this cookie lifecycle do we want to focus on.
+
+So for example, maybe the interesting part is let's define the scope just to be-- as we can kind of see in this little picture here, just to be in the supermarket. So maybe we're working with a supermarket and we want to do the basket analysis I was talking about. So maybe our focus is on what do people buy typically together-- cookies and milk, or whatever the case might be. That scope is much more clearly defined than, let's take a look at cookies and figure out where there's interesting data because then it could be anywhere in this cycle. Right. It
+
+could be between, for example, the supermarket and the warehouse. What kind of data is defined there? Each of these different examples, or between the warehouse and the distributor-- each one has a scope. Right.
+
+You can think about scope as being what's included in the circle. So there's some data generated inside the circle and some data generated outside the circle. And what we want to do when we're kind of trying to define the problem that we want to focus on, is we want to kind of figure out where do we want to draw the circle.
+
+In this case, it's kind of a literal circle. But oftentimes it's more of a conceptual circle about where we're trying to focus.
+
+In any event, what we want to do is figure out the context that we're kind of trying to answer the question in, the focus area, or, if you will, where we're drawing the circle. And basically avoid or mitigate the whole problem about drawing a circle around everything, which is what often time people as kind of the end user want to do. They want to just give you all the data and say, give me interesting facts.
+
+Really, our role is to use our communication skills to really drive in and figure out where we want to focus.
+
+So we can kind of think about this as, again, understanding the domain and how do we kind of decompose it into steps. And that's what we did in our previous example. We kind of had different steps of the cookie flow lifecycle. And then, we kind of had a discussion to try to figure out where do we want to draw a circle.
+
+We often do that with somebody called a subject matter expert, or a maybe abbreviated SME for subject matter expert. These are the folks that kind of can help us gain insight into the domain and the industry that we're working with. We also sometimes do that with stories where you can think about trying to understand different use cases or risks that we want to try to mitigate. Let's talk a little bit about stories.
+
+Stories is one way that you can kind of get people to talk to you, whether they're subject matter experts or just somebody in the field, to kind of understand the domain. You can ask basic questions. So what do you do? How do you kind of work?
+
+What kind of questions do you typically work through? What kind of analysis are you kind of typically trying to decide and kind of make actions on? What kind of challenges are you often faced with?
+
+And these stories and these dialogues can be done with many different people. So subject matter expert can mean many different things to many different people. You wouldn't typically think of the cashier, for example, as being a subject matter expert. But in fact, they are. They're the people that really know basket analysis, how people kind of are feeling as they're kind of going through the supermarket and leaving the supermarket. So there's probably a fair amount of information that you can get from the cashier, which you might not think of as subject matter expert. But really, they kind of know they're part of the flow better than anybody else, most likely.
+
+Anomalies are kind of an interesting challenge with data science. Sometimes anomalies are kind of in error. And sometimes they identify an interesting situation.
+
+And we'll kind of talk about this throughout the entire semester, really, because as we look at data sets and we look at something called outliers, an outlier is something that's kind of-- doesn't happen very often. An outlier could be an issue.
+
+So here we kind of have an outlier where we went to do a barcode. And for some reason, the system messed up. And it couldn't find the item. If you've ever been in a supermarket, occasionally they kind of sit there, and they kind of stare at this thing because they haven't figured out how to price it. In that situation, that's more of an error.
+
+It's not really an interesting situation. But there are other times where something looks like it's an error. But in fact, we'll kind of see that those are the most interesting situations. So these outliers and anomalies need to be investigated. And sometimes you focus on them. And sometimes you want to say, let's just ignore the fact that we couldn't understand, for example, what this juice was talking about in terms of the barcode. We'll just kind of get rid of that because it was an error in the system.
+
+So as we kind of take a step back and think about this avoiding boiling the ocean, how to focus on the problem, right. So there is a domain identification. Where are we trying to focus? There's understanding what the challenges are we want to try to understand. There's trying to identify the SMEs. Again, SMEs is subject matter expert. And kind of get them to explain their concepts and explain their kind of knowledge, oftentimes through stories or whatever else they're comfortable with in terms of how to communicate back and forth.
+
+So let's start to take a look at R. As I mentioned before, R is kind of a key tool of choice for data scientists. And if you've never seen R before, don't worry about it. We'll kind of talk through things in depth so you'll get a lot of practice doing R.
+
+So we can kind of see this is kind of a lot of text on this screen, but the top part of it really is the console once you start up R. So one of the first things you should be doing this week is installing R on your laptop or machine, your computer. And when you start R, that's kind of the screen you'll see. But in terms of what R is, you know, R has a couple of key characteristics to it which make it really something-- a tool of choice for data scientists.
+
+So the first is that it's open source. So what does open source mean? Couple things. Most importantly, perhaps, is it's free.
+
+It means that it continually gets enhanced and developed by developers for free. They just kind of work on it, and then contribute it back to the community.
+
+Because R is being used by an increasing number of people, one of the nice things about it is that there's a lot of advice on how to do different things within R on the web. So if you ever get confused about how to do something, quite honestly one of the things you can always do is Google how to do, you know, read in from Excel using R. And you'll be surprised what you'll find on the web kind of understanding that. In addition, another advantage of R being kind of used a lot in open source is there's a lot of libraries-- we'll use them as we kind of go through the semester-- that let you kind of do enhanced functionality in this base R tool kit.
+
+Now, in R, there's kind of R and then R Studio. So Today I'll show you some slides using kind of the command line R. But going forward, we'll use R studio.
+
+So again, the basic R package is command line-oriented. So what does command line mean? It means kind of at a prompt you actually type things in and then give the command to R and then results get returned back to you. R Studio is a little bit more of an integrated development environment, and we'll see that. It makes it much easier to kind of do some work. But to start off with some basic commands, we'll just use the core R package.
+
+You'll also notice that sometimes if you mess things up, the error messages aren't as intuitive as you might want. And that's just one of the challenges of using R, I guess. There's really no way to do that. And you really do need to understand and know your data as you kind of use R, because it expects the data scientist to know that information and to kind of use it appropriately.
+
+So let's start off just by talking about some very basic introductory information.
+
+If you've done programming before, for example in something like Java, this'll seem very intuitive to you. If not, we'll kind of use this time to bring you up to speed. So first, we've got a string. What is a string?
+
+"This is a piece of text." Anything in quotes, right? So that's the string.
+
+And in R, as well as many other programming languages, we call that a character string.
+
+Inside the computer you can see all the zeros and ones that it's represented by. You don't have to worry about that. We never look at the zeroes and ones. We just know it's actually not stored as "this is a piece of text" within the computer.
+
+OK, our first line of R code.
+
+So in this first line of R code we've got a variable called myText. Again, I can define that variable as anything I want. So I can call it myText. It can be called myString, for example. And
+
+it can be called Fred. All those are fine. Any name you want is fine.
+
+And then you've got this little arrow. And that basically says, take what's on the right-hand side, the string called "this is a piece of text," and put it into the variable called myText. So that's our R code.
+
+So let's start drilling into different types of data.
+
+So one of them is, for example, a list of integers. So integers is probably the other kind of fundamental building block within R in addition to strings. We have kind of text and numbers, if you will. And then we have lists. So in this case, we have a list of integers rather than just an one integer. So one integer would have been 43. But because we have a list of integers, or an array of energies, if you want to kind of use that word, we have a number of them. So we have 43, 42, 12, 8, and 5.
+
+In this case, let's start thinking of kind of an example. So we'll kind of think about each one of these numbers being perhaps an age of a family member.
+
+So you might guess that there's two parents and then three children.
+
+An important thing about lists, whether it's an integer list or a string list or any other type of list, is each of the elements, or numbers, if you will, in the list here, needs to be of the same type.
+
+Type being, for example, an integer is a type or a string is a type. In R we call this type-- actually, we call that a mode.
+
+So specifically what we would say in R is the list needs to be of the same mode.
+
+And oftentimes in R we don't use the word "list." We use the term "vector." It's a little subtly different, but going forward I'll probably be using the word "vector." Just think of it as being kind of a list of numbers.
+
+So here's some more R code.
+
+So we've got this myFamilyAges, which, again, is another variable, right? Because you can kind of see that bracket arrow thing sending it over. And we're creating a data set, or a variable, called myFamilyAges,
+
+which is kind of a collection of numbers or a list of numbers being 43, 42, 12, 9, and 5.
+
+So, again, let's take a step back and see what we're doing here. So the first thing you want to do is make sure you find and download and install R. Again, it's an open software package, so you shouldn't be paying anything to do this. And it's slightly differently if you have a Mac or a PC, but it works on both. And then you can start playing around with R. Literally every time you see that arrow, you'll get to kind of do a prompt. And you can do whatever you kind of want from an R perspective.
+
+So you can type in, for example, myText and store it "this is a piece of text."
+
+You can create a list or a vector and store that inside something called myFamilyAges, or any other variable you want.
+
+And finally, when you're done playing around in R, you can quit with the Q command there. And if you want to save what you've done, you can kind of do that so next time you start it up, it'll remember everything that you've done within that R environment. And,
+
+again, once you start in R, this is the picture you look at. So a whole bunch of text. Quite honestly, you can kind of skip over that. It just says stuff, but it's not really that important. The key is what's in red down at the bottom.
+
+You can see the little angle bracket. That means R is ready for you to type something in at the command line. That's where we've kind of said R is command line-focused. That's what that is.
+
+R is now waiting for you to do something.
+
+You can clear the console if you want. Kind of Control-L does that. It's a little bit different if you're on a Mac or a PC, but you can kind of-- you can do that, if you want. You can do some basic things.
+
+So even before we start talking about variables, let's just do some simple math. So you can do 1 plus 1, for example.
+
+Then, not surprisingly, it gives you the answer of 2. What you can see here is kind of how you type something in at the command line. And then you can see the result that R is talking back to you almost, right? So you can see that 1 bracket 2? That was R that did that. So conceptually, I typed in 1 plus 1, the red stuff. R responded back to me that 2. And now it's waiting for me to do something else in the command line. I'll do this in an interactive demo as well, but I think we want to start to take a couple more steps through this just to get you comfortable with what it looks like to interact with R.
+
+So in the next step what we can do is we can kind of create this vector using the Command-C. And C means Concatenate. Some people think of it as combine, but it's really about combining and concatenating
+
+a list together into a variable. So we have C 43, 42, 12, 8, and 5. Again, these ages. And it just returns that list. We didn't store it anywhere, because we didn't kind of use that angle bracket to store a variable yet. We just kind of created a list, and R echoed it back to us.
+
+Here is where we're actually going to store it. So we'll create a variable called myFamilyAges.
+
+And, again, we'll kind of create this collection of numbers.
+
+And what we can do after we kind of store the variable into myFamilyAges, we can just type myFamilyAges on the command prompt. And now R will tell us what's in that variable. So kind of we did two lines here, and the second one shows that we've actually stored what we expected into the vector called myFamilyAges.
+
+Once we have a vector, we can start to do some simple mathematics on it, simple statistics on it. Here we're starting to get a little flavor of starting to do some data science. So the first thing we can do is we can add up all the numbers together. Actually, we call that a sum. We can do the mean, or average, of the different ages.
+
+We can do a range, which is basically defining the min and the max of the family. And we can see for every single command we've given here, you can see that, for example, the sum is 110. The mean was 22. And R is returning that, because you can see kind of how that's done in blue with kind of the brackets of 1 around them. And we can see, again, the range returns two numbers, 5 and 43.
+
+Now, we did a couple of functions built in there. Mean, for example. But what happens if you give kind of a function that doesn't exist? So fish, I like fish, but there's no mathematical function for fish. So when you say fish of myFamilyAges, R gives you back an error, because it doesn't know what "fish" is. So that's kind of a way to see some error statements at the command line where maybe if you have a typo you might see something like that for example.
+
+We can also store the results of these functions into variables. So just like we stored the actual vector into myFamilyAges, we can store the ranges into a variable called myRange. Or, again, it's a variable, so we could call myRange whenever we felt like. But this way we can use the range in additional operations.
+
+So as you can see, once we store it, we can then type it on the command line prompt and see what the numbers are. Not surprisingly, it's the same range of 5 and 43, but now it's stored in a variable as opposed to just showing us the end result.
+
+Now one of the things that I didn't really mention about variables is that case is important.
+
+In other words, "case" meaning capital and lower case.
+
+So myRange, the variable we've been using, had a capital R. I often use it that way, because this way it kind of makes it easy to read the two words together, right? So myRange. You could see the way I typed it here, it's a little hard to see that.
+
+But more importantly, myrange, with an all lower case, is a different variable than myRange with a capital R in the middle there at the start of "range." So if I ask R to say, you know, what's stored in myrange, with all lowercase, I get an error, because to R, myRange, with a capital R in the middle, and myrange, with all lowercase, are two different variables. It's important to remember because often times when you kind of get an error in R and it's like, I don't understand the variable, take a look at case, because everything is case-sensitive is what we would say.
+
+So let's think about some of the things that we've reviewed and discussed during this kind of introduction to R. So first we used the C function to create a vector.
+
+A vector is kind of a basic form of data storage for storing arrays or lists. We talked about two different modes of vectors. Numbers and text can be two different modes.
+
+We talked about storing information into variables using this arrow syntax.
+
+And then we also talked about retrieving the data by actually typing that variable in the R console.
+
+Some of the things we want to kind of remember from this short discussion was, first, didn't really mentioned it, but each vector has a length, right? That was the number of elements in the array. So myFamilyAges had five elements to it.
+
+Each vector has a mode. We talked about that. It's a type of data. So again, myFamilyAges, the mode was a number, right?
+
+Because it was an integer.
+
+Don't forget that capitalisation matters and that there is a bunch of legal functions, but if it's not defined in R, then those functions will give you an error. So "fish" is not legal, but "sum" was legal.
+
+And often times, almost all the time, we'll be working with many different variables and many different data sets. So it's not just myFamilyAges, but we'll have lots of different variables that we're flowing through.
+
+Hopefully, at the end of this first week, you're starting to think data science is fun.
+
+Welcome to week 2.
+
+In week 2, we want to try to understand data modeling. We won't go into in-depth, but enough to understand how to use data models and understand how data models maybe were created in information systems. Equally important, we're going to really drill down onto data frames. Data frames is a fundamental component of doing analysis in R. It consists of rows and columns, so kind of like a spreadsheet. But what's different is that data frames need to have a consistency in terms of mode.
+
+If you remember from last week, mode is like the type of the vector, so integers or strings and things like that.
+
+And finally, obviously, we're going to spend some time using data frames in R.
+
+In this session, we're going to focus on data modeling.
+
+Oftentimes as I mentioned previously, when you think of data science, people often want to jump to the analytics part of data science. How can we analyze the data? Before we can analyze data, we need to have data, and we need to understand data. So that's part of what data modeling is about, is really understanding the flow of information and how it can be stored and how we can understand relationships. Without understanding all that information, doing analysis on the data often becomes much more difficult. So
+
+in talking about data models, we're going to review just a couple of them. If you've had a database management course before, this is probably going to be review. If you haven't, it's going to be a crash course in how to represent data within a computer system. Either way, by the end of this, we'll have enough information as data scientists to use data models.
+
+Let's jump right into looking at data flow diagrams. This is the first data model we want to talk about. So this can be a fairly complicated picture, if you've never seen something like this before. But let's take a look at it. Even though it's complicated, again, like everything else, it's really a toy example.
+
+And in this example, what we have is really-- it's a hospital situation. We have can kind of see on the left side, we can see information about the patient. So what we can see is the patient comes in and goes to the reception.
+
+That generates data. And then that data flows into different aspects, so the administration data, which obviously has to do with billing, for example. We can see that in addition to the reception and the billing side of things, from the patient going down a little bit, we can see assessment.
+
+So what's happening there is that there's information that's being generated, in terms of the patient and tests that are being done.
+
+So the provider, for example, might be a doctor, orders some tests. Those tests get done on the patient. And then that information flows into a chart, and that chart flows into an entity health record, for example. So all of this information, you can think about as being a flow.
+
+So we talked about user stories previously. These user stories can be integrated with a data flow diagram pretty easily. You can talk to a patient. You can say, what happened when you went to the hospital, went to a doctor's office. What kind of steps did you do?
+
+You can say the same thing to a doctor or to somebody that does billing. And by looking at a DFD-- a data flow diagram-- you can get a sense for the flow of information, the steps and the order that things happen. It gives you an intuitive understanding of what's happening.
+
+So that's one type of data model.
+
+A very different type of data model is called an entity relationship diagram or ERD for short. So ERDs are very different. We can take a look at this picture. Again, it's a health example, but a little bit different.
+
+Here we have objects and how objects relate to each other is really the best way to think about this. So you can see on the upper part, we've got a doctor. And the doctor has an appointment, but the patient also has an appointment. So we can see these different objects.
+
+Doctor's an object, patient's an object, and in fact, an appointment's an object. And
+
+we can see how the different objects are related to each other.
+
+For example, a doctor, you can see if you zoom in here, is scheduled for an appointment.
+
+You can see that a patient also has scheduled an appointment. And you can also see the kind of relationship between a bill and a payment and the insurance company. So at the end of a day, what an ERD is very helpful for is understanding the different objects that exist within a data environment, and how they're related with each other.
+
+Star schema is yet a different way to model the information that we're working with.
+
+In here, we can take a look at the center of the star. The center of the star is really holistically all the different information that exists. So there might be things, for example, such as the number of patients that a hospital might see or the number of patients per doctor visited, for example. So we have a lot of different information, holistically, about the entire data set. And then what we have is almost a hierarchy of data.
+
+So you might have information about the patient that's underneath the center of the star, or for a hospital, or about a diagnosis. So when we take a look at the Star schema, we get a hierarchical view, which is very different than a flow of information, which we had in the DFD and actually also different from this object relational view that we had in an ERD. So the point of these three different schemas or models isn't that one's the best, and one's bad. It's that different data might be more easily represented with one data model than another. More
+
+importantly, as data scientists, we might need to, if you will, understand what an information system created and that information designer might have used a star schema or might have used an ERD.
+
+So independently what we think might be the best, sometimes we just have to understand what was actually created that we want to try to leverage.
+
+Let's take a look at this value triangle. So remember this pyramid from last week, let's take a little bit of application context on top of it. So if you remember from last week, we had data, data is pure transactions. For example, in the supermarket example.
+
+And the system that runs on top of that would typically be called transaction processing system.
+
+Above that, in the information layer, oftentimes we might want to think about that as an MIS system, a management information system. That's
+
+where somebody running the supermarket might, for example, look at trend analysis of the cookies, as we mentioned last time. The level above that, as we think about it from a knowledge perspective, systems that are often used at that level might be a DSS, decision support system. What makes that special is the a specialness there comes from the questions that one might ask. So for example, you could sit there and say as we talked about, does temperature make a difference on ice cream sales, or does time of year make a difference in cookies?
+
+So here, we're asking questions and we're getting supported through our analysis of the knowledge. Oftentimes that's where we dice and slice the data.
+
+Going up to the further level up there, executive information systems. That's like a management dashboard. So maybe we'll see cookie sales overall. And then we can see cookie sales by region. And then we can drill down to see cookie sales by store. So the executive dashboards are high level. And typically you want to drill down into the data. It's not so much for asking questions but more about understanding the data and how it relates to each other. And then at the top, that wisdom part, that most interesting part, the data science part, is where we're going to do analytics.
+
+Across all of these, we might use different data models. And we might have to leverage data models, as we go through the system. So that's what we see here is we see that data science is going to use multiple different data models, to try to do analytics. I
+
+put R in there again, because whenever we're going to do data science, we're going to be using R.
+
+So now I'd like to take a step back and have you think about data modeling. So why is data modeling useful? And more importantly, why is it useful from a data science perspective? So I don't want you to answer this, well, I took my data database class. And so I know all about data modeling and why it's useful. That's very helpful. But I want you to think about it from a data scientist. You're a data scientist, why do you care about data modeling? Why is it important for you to understand different types of data models? And what is the data science you want to get out of the different data modeling techniques?
+
+What do you think about that? Do you think you could use multiple different models for the same type of database? Yes,
+
+I think you can. It would just be important to know how to actually gather the data for it to suit the diagram. Right. So part of it's about what data need to be collected because the models actually might be different. Or it might actually be the similar type of data, but the process you go about collecting the data could
+
+be different.
+
+As a data scientist, oftentimes we aren't really given the opportunity to create the database, right? We're not database modelers per se oftentimes. We're more kind of coming into the fact after an IT system's been built. And it's operational, and we need to analyze it. So from that perspective, what's the advantage or disadvantage of kind of thinking about different types of data models? What do you think about that?
+
+When a database is already made, I would say use the ERD model, because that would be the best flow. But if it's brand-new data to you, you just start with the
+
+flow chart because you want to see where the data is starting and where it's going to end up. So that's an issue, and we got to think about it, right? So it sounds like you kind of like ERDs.
+
+It's kind of like they're a little bit more comfortable for you, which makes sense. They are kind of a logical way to think about it. But oftentimes, if you kind of don't know where to start, and we'll talk about this a little bit later in the course, one of the things you want to do is kind of think about it from a data flow perspective. And it's easier for somebody, kind of when you're talking to somebody else about how does the system work, oftentimes it's easier to kind of say, talk me through-- in the hospital example,
+
+talk me through what the patient does. Talk me through what's the next step, what's the next step after that. And you're going to be collecting data each of those steps.
+
+And so as you kind of think about it, no matter what the model is, sometimes it's good to talk about it from a data flow perspective. Do
+
+you think any of them are harder or easier, or is it more about just being different?
+
+I think it's more about being different.
+
+Well, maybe it's easier if you just follow the flow of the data, because then you can see how, like, the process of how the data was gathered-- Right. --from beginning to end, if it's a process like, for example, like the hospital.
+
+The patient comes in, and then there are so many steps that happen until he or she receives the medicine. Right. I mean, it's right. So at the end of the day, as a data scientist, it's more about really being able to understand different data models that are presented to us and then be able to learn from that data what the relationships are and kind of leverage that as we move forward.
+
+Thanks.
+
+In this session, we're going to talk about rows and columns of data. You can almost think about rows and columns of data as being kind of a very simple data model. So last time, we talked about different types of data modeling techniques-- ERDs, for example, or DRDs.
+
+So rows and columns of data, I want to kind of think about as being a very simple but very powerful way to model data that we're going to use in R.
+
+So before we get into that, let's take a step back. Remember, when we're thinking about data, we need to understand the context of how the data is being used. We obviously need to understand the content of the data-- what the data actually means.
+
+Remember the mode. Mode, in this case, means the type of data. Is it a string? Are they numbers? Things like that. So we want to understand that before we start modeling the data.
+
+In R, as I said, we really kind of want to think about rows and columns of data. And we need to be consistent across type. And I'll kind of talk about that as I kind of build up these rows and columns.
+
+So let's do this by an example. I think it'll be a little easier. So let's first understand the context of what we're talking about. We have a dataset here.
+
+Not surprisingly, we're going back to the family back. So we've got two parents. And that's actually not three children, but two children and a dog. So we've got five people in this family. We've got a name for each person we have their age. We have their gender. And we have the weight of each person or animal. And
+
+this really is kind of our data set that we're going to work through and try to model.
+
+So the first thing to think about is, what are the characteristics of the dataset? And we think of this dataset as being a two-dimensional dataset. We have rows and columns. We're going to need to drill down on how to think about it from a column perspective as well as a row perspective. And what are the characteristics of each column, and what are the characteristics of each row?
+
+So first, let's think about it from a row perspective. So each row is what's called an "observation" or a "case" or an "instance" or an "example."
+
+So each row in our example here is a member of the family, and that's kind of how we think about it. And each member of the family has different characteristics or attributes. And
+
+we can kind of think about that. Now, it's important to know is that the top row, which has "name," "age," "gender," and "weight"-- that's actually not data. You can think about that as being more metadata. It's data about the data, and there are labels for each column.
+
+That's what I'm talking about, right? So we can kind of think about the characteristics where each variable or attribute or kind of conceptual description has a name associated with it.
+
+And the attributes are going to be things like, is it a number or is it a text string? This is where we need to be consistent when we think about columns. So the column for age-- you can't have 42 for dad, for example, and dog be "young." They all need to be numbers.
+
+Or for gender, it all needs to be a string. And that's fine, but you can't have strings and numbers mixed together.
+
+As we think about each row, each row has an identifier-- a unique identifier-- and this is part of the data, but it's a way to kind of identify that row. If you're used to database systems, you can kind of almost think about this as a key to get to that data set.
+
+And so in this case, "Dad" uniquely identifies the observations for the first record, and "Dog" represents the unique key that talks about the last observation in that family.
+
+As I mentioned before-- and it's really important to think about this-- as we're creating this data set conceptually, we've got a grid. And some people like to think about this as being like a spreadsheet in Excel, and that's fine. Except in Excel spreadsheets, rows and columns don't have to be the same type. Here, the column, because it's an attribute, needs to be consistent across our observations.
+
+So again, as we're kind of collecting age, we need to be consistent about how we describe it, and we need to have kind of the same sets of entries for each. So what you're noticing here is we collected the same three attributes for every member of the family. We collected age, we collected gender and weight. We didn't collect height for anybody. And it's not like you can optionally include weight or not. The way we're thinking about rows and columns, it's completely filled out.
+
+So let's think about this in R. We'll look at R code in a little bit. But just conceptually, how do we build this up in R? One way to think about it is, we can create a vector for each column, right?
+
+That's what we did before. We had my family ages. Remember that, right? So we can have my family ages, my family gender, my family weight, and my family name.
+
+So we can create four different vectors, and then we can use a function in R to build a data frame from those individual vectors.
+
+So I'd just like to step back now and kind of give you a chance to practice.
+
+What I want you to do is think about the following information, and how would you represent that with rows and columns?
+
+So in this dataset-- you can kind of see here if we kind of drill in here. We can see in the dataset that for each student, we have an ID-- you know, N1, N2, N3, N4, N5-- and there's a GPA, for the grade point average. So we basically have-- you can think about it as either two or three attributes for each student.
+
+And we've got five instances or observations of students. So I want you to create a grid or a table
+
+that actually represents this, just like we did for my family ages before.
+
+When we get back, I'll give you my example of how I would have done that.
+
+OK, now let's look at rows and columns in R. We're going to use R. That's going to be creating some data frames.
+
+And what I want to talk about first is we're going to go through some R code here on slides, and then I'll go through similar but different examples in R using the actual tools. So you'll actually be able to see me play with R, if you will. And I'm doing this in both ways, both in slides as well as me interactively using the R console so that folks that don't have any experience in R can see it multiple times. So it's on purpose because it's really important to get these basics right as we're starting to become proficient in R. And over time, I'll show less slides using R and we'll use more of just the screen flows of actually using R and seeing me playing around in R, if you will.
+
+Oops, let's go back. Let's drill into this a little bit. So as we think about creating a data frame in R, we can see on the screen here that I've created a bunch of different variables,
+
+right. So I have myFamilyName, which has the variables that we created previously. We have myFamilyAges. We can see myFamilyGenders in the middle of the screen.
+
+And then as we go through, we can also create-- and we did create-- myFamilyWeights. So in the end, we created four different variables of vectors that contains the names, ages, genders and weights. And then as we can see at the bottom of the screen here, we created a data frame. And that's the basic construct.
+
+There's different ways to do it, but just one of the basic constructs to create a data frame in R is literally, as I previously mentioned, basically passing in different vectors so you combine it into one data frame.
+
+And here, we can see, as we look at this screen is the results of that R command. So the first line on this screen shows a reminder of what we just previously did. So we created a data frame by passing in as parameters the four different vectors. And then what we do is, you can see here, I just added in-- show me the results of that.
+
+So myFamily-- you can see the results. So what we have is we have five different rows, and we can see the variables there along the columns. And then we can see the instances. So the first one is Dad, 43-- just everything that we saw before,
+
+all the way down to the fifth one, which is the dog. So this is a little bit similar to what we had seen obviously in the conceptual example, but now we're actually in R. And once we're in R, we get to do, if you will, more advanced concepts because we drill into the data frame. So
+
+the first thing we can take a look at is the structure of the actual data frame. So there's a lot of information on this slide. Well, let's spend a couple minutes drilling into what we actually see. So the first thing we can see is we can see that the structure of myFamily, that second command there, we can see that it's a data frame, we can see that there's five observations of four variables. And then
+
+we see what the four variables are. We can see that there's $ myFamilyName, $ myFamilyAges, $ myFamilyGenders, and $ myFamilyWeights. That dollar sign is a way to note which part of the data frame we want to access. And we'll see that more and more as I start to show different examples of using data frames. What we can see here is we can see information about each column.
+
+So the names, we can see, is a factor. And the ages, myFamilyAges, we see is a number. So we get to see, if you will, the structure or how the data frame was created.
+
+Another way to take a look at the data frame is to use the summary command. So the summary command is somewhat similar to the structure command, but it's giving more information about the different columns and rows than about how it was created. So as we take a look here, what the summary command gives us is it gives us different information depending on the mode or type of column. So we take a look at myFamilyAges,
+
+we have a bunch of information there because it's a number. If you remember, the mode there was a number. So we can see the minimum was five. Going down, the maximum was 43. We could see other information, like the mean and median, different information about that column.
+
+For myFamilyGenders, that's a different type of variable. Maybe that was a string. In fact, since it was only a male and female type, what R does is basically treats that as a factor and says, there's really only two choices, there's males and females. And it And it counts that there was three females and two males. So again, it gives you a summary of the information for that column.
+
+We have summaries for across the board. For myFamilyNames, maybe the summary isn't as interesting because there's one of each. Remember those were keys into each observation.
+
+So there's one row, one dad, one dog, one mom, and one sis. So
+
+we get all this different information from the summary command.
+
+Let's take a look now at how to access information from the data frame using what I like to think of as a matrix way to access it. There are other ways to access this information. And we'll go through that as we progress a little bit further in the course. But for now, I want you to take a look at one way to think about a data frame. Again, because we think about rows and columns, you can think about an index into the row and column. So you can see the first line there, myFamily with the bracket 1, comma 1.
+
+That's, if you will, let's access the first row in the first column, and what's that information. So that's a way to return that information. If you want to take a look at the whole entire first row, you would do my family name with one comma, everything. Again, it's row and column, if you want to think about an index into the two-dimensional array. So this is a way to think about it. You can do the same thing from a column. You can get the entire first column by doing myFamily without listing the row. So you get all the rows and just the first column.
+
+Again, these are all different ways to think about how to access different parts of the data frame.
+
+The last two are a little bit interesting. You can almost think about it as a way to remove the first column, right. Minus 1 removes the first column. Minus 2 would remove the second column,
+
+or remove the first row. So you can see if it's myFamily, bracket, minus 1, that removes or deletes the first row and returns everything but the first row. And myFamily, bracket, nothing, comma, with the minus 1 the end, the very last line there-- that returns everything but the first column. So you can think about that as deleting the first column.
+
+So we just went through a fair amount of R coding to understand how to build up and use a simple data frame. So the first thing to remember is that we are building up with a list of vectors, with a whole number of different vectors. Each vector, remember, needs to be a list of the same type or mode.
+
+As we use the data frame, we need to remember that it's a rectangular format and it needs to be fully completed. So all the rows and all the columns need to have a number in them.
+
+And we use the data frame as the object in R to store this information. And the data.frame function actually creates the data frame for most of the vectors.
+
+We can use some basic commands to get some information about the data frame that we've created. The two I went over today were the STR, which stands for Structure, and the summary commands. These are functions. Just like we have a mean on a vector, we can do a summary on a data frame.
+
+We introduced the concept of factor. Factor is a little bit complicated, but you can think about it as what are the options that a string might take. So the example that we had previously in the family was male or female. So R takes a look at that and says, well, there are only two choices, so let me optimize things to know that there are only two choices for the gender column.
+
+We took a look at things like min and max and a first view of how spread out the numbers might be in a vector that's a set of numbers.
+
+And finally, we took a look at things like mean and median to get a view of what the average or central tendency of the vectors within the data frame that were numbers.
+
+These different commands are the building blocks that we'll use to explore more advanced data sets.
+
+Welcome to a ScreenFlow on rows and columns and using data frames.
+
+So in addition to working with the console down here, I'll actually start, also, to working with source code, R source code, which we can save it as any name we want. So I guess to get started, let's create some variables.
+
+Create a variable called Names, specifically a vector called Names,
+
+and let's define it with Jeff, Jen, and Joe.
+
+And when we run this as we execute the command. And now we have a variable called Names. It's a
+
+vector, it has three elements, three strings-- Jeff, Jen, and Joe.
+
+We can maybe create a GPA, another vector.
+
+And that would be 3.9, 3.8, 3.5.
+
+So if you hit Return up there and nothing happens. I have to actually hit the Run command. And it runs the current selection, or where the current [INAUDIBLE] cursor is. So it kind of runs that one line. If I select both of these lines and then hit Run,
+
+both of those lines run.
+
+So now I have source code, and again, this is my console.
+
+So I can go down here and still do other things I was doing previously. I can take a look at the vector called Names. And out comes Jeff, Jen, and Joe. So that's all kind of the same kind of thing. So we're going to have two vectors, Names and GPA, and I can use that to create a data frame.
+
+So let's do that. But I'll do the data frame up here, so we can kind of reuse it later if we need
+
+to. Data frame equals data.frame. This is the command to create a data frame. Then we're going to pass it in two vectors, Names and GPA. And
+
+I run that.
+
+And now I have a date frame. So
+
+we can look at the data frame a number of different ways. So I can just type df. Then have in two columns and three rows of three instances. Can also look at the structure of df.
+
+That tells me, again, there's three observations. Each observation's a row. Two variables.
+
+Each variable is a column. And here is a description of each of the variables, or attributes.
+
+So it has a GPA, and that's a number, and its got Names, which actually is a factor of three different levels. So rather than keeping it in strings, and so there's only three types of strings, so R is going to be smart
+
+and just store it as a factor. Now let's say I wanted to grow names, add a name to Names, if you will. Remember, we did this last time, last week, in terms of adding a vector.
+
+So we can add a new vector, a new attribute, if you will, or a new index into the name. You can run that.
+
+So now, Names has four elements, not three.
+
+So my question is, before we start going some more, did df change? So remember, df was Names and GPA, and we created that using this data frame based on names and GPA. So did the actual data frame known as df change? Because we changed the variable name of names.
+
+Well, if we take a look at DF, we can see it actually has not changed, just like when we created a vector from a variable, when we created a data frame from a series of variables that are vectors,
+
+it's copied over. So DF is in different locations-- the names or GPA.
+
+So no matter what we change in the variables individually or with vectors of GPA and names, the data frame variable is a different variable. So one does not affect the other.
+
+So let's try to actually then grow the data frame. So let's say we want to do data frame equals-- so we're going to add a new row. So that's called row bind. So
+
+we want to go with our current data frame. I made them one row. And a row would be, had a GPA of 3.3.
+
+What caused that error?
+
+Well, if you take a look, you can see it says, invalid factor levels. So if we take a look at DF, you can see that over here, it added an NA. Because remember, names was a factor, so it had only three choices. So we try to give it a fourth choice of Pat. And R said no, there's only three possible choices.
+
+So there's a way to do that, but we have to recreate DF. But, if you notice, I overwrote DF. But no need to worry, we can recreate our code.
+
+That's the advantage of storing our source code. So we get back our data frame as we want. But now we have to create the data frame actually not using this command, because if you take a look at this structure of this command-- structure of the data frame, sorry-- again, we have factors.
+
+So instead, we're going to create a data frame, and
+
+then we'll do-- key here is string is factors equals false. So we're telling R, don't create any factors, keep them as strings.
+
+If you look at structure of DF, you can see now names is not a factor, it's a set of strings.
+
+So now if we execute the code that we tried before-- let's go back where we can find it, here is that
+
+code-- we want to take and add an additional row named Pat and a GPA of 3.3.
+
+So now it worked. It worked because the column names is not a factor but is just a string.
+
+And then we have what we were expecting.
+
+Let's add a new column. How about create a new vector called age.
+
+We'll add it up here. Somewhere around here,
+
+I'll get rid of this.
+
+We'll add it up here. We're going to say age-- 30, 25,
+
+38, 22.
+
+We'll run that command.
+
+Now we have a vector called age, as you can see. So now we want to add a new column.
+
+So we get a new data frame called DFnew. And we do a column bind called Cbind. And we'll do
+
+DF and age. Let me
+
+take a look at DFnew. We see it added a new column.
+
+So you can add either rows or columns, data frames, similar to that you can add new elements to vectors by growing them.
+
+Now let's spend a little time accessing the data frame.
+
+So we can say DFnew sub 1,
+
+1.
+
+What does that generate?
+
+That's Jeff. How about DFnew 1,
+
+what doe that return?
+
+As you can see, it returns the first row.
+
+So that's a way to access information. And we can also return the second column, for example.
+
+So the row and column indices here give us the exact element we're looking for. And if it's blank, it gives us all of the rows or all of the columns.
+
+So we can think of the data frame as this rectangular grid and our indices are accessing the right element in that training matrix.
+
+So if we experiment a little bit more,
+
+how about-- let's see, we have age, remember,
+
+we have age, we have DFage. So let's say DFage, DF$age plus 2.
+
+Why did that give
+
+me an error? What do you think that does? What's the issue there?
+
+Now, take a look at structure DF. That gives us DF That gives us DF new.
+
+So we probably should do DF new.
+
+Right? Because we added age to the third column in DF new, but not DF. See,
+
+this worked. And we can take a look at DF new. We can see the age, that everybody's two years older.
+
+So just like we were able to vector math on simple vectors, we can do vector math within a dataframe.
+
+And maybe one more thing about dataframes.
+
+Let's do DF new minus 1.
+
+What do you think that does?
+
+Yes, it removes the first row. And similarly, minus 1 here removes the first column.
+
+And we could do-- sorry, it removes the first two columns. So there's only one column left.
+
+So the minus signs remove, and we can kind of take a look at it that way. We can also just take a look at-- so you can kind of access a range of numbers, not just one column, for example, or one row. So we're going to take a look at columns one and two, but not three. That's where we're going to see ages.
+
+Let's create a new column a different way.
+
+Let's say we want to calculate age per GPA. And we're going to say that is a function, or is defined by, the GPA divided by
+
+the age.
+
+Why do we get an error there?
+
+What do you think the issue is? Why doesn't this code work?
+
+In this screen flow, I want to cover how to sort data frames and how to create them. We know how to access them from previous screen flows and lectures, but what I want to do here is help you walk through the process of actually sorting a data frame.
+
+And to do that, I'm going to take a look at the mtCars dataset. So we have mtCars I can just display it all. And you can see it's a built-in dataset with a bunch of cars, and it has a bunch of attributes or columns. MPG, cylinders-- MPG's miles per gallon-- displacement, and a bunch of other ones. There's one, two, three, four, six, seven, eight, nine, 10, 11-- it looks like 11 attributes, and a whole bunch of different cars.
+
+Now, what I can do is modify this. But I don't want to modify the actual built-in dataset, so I'll create a variable called myCars, and I'll store mtCars into that.
+
+And again, if we look up here in the data environment, we can see myCars. We can see there's 32 observations, or 32 cars, and 11 variables. We can actually take a look in there.
+
+So let's now get back in there. So now we can change myCars, not worrying about messing up mtCars. And we can kind of re-run the code.
+
+I won't actually create the source code up here. I'm just going to play around on the console, because I don't need to save it. But typically, when you're building your programs, you're going to want to save it so you can submit it in for credit and things like that. So the first thing is, let's just explore some basic things--
+
+attributes, if you will. So we can have the length of myCars.
+
+Again, that's the number of columns. And
+
+we can take a look at head and taill-- the
+
+first and the last.
+
+Case-sensitive, right? So I need a capital C.
+
+Now, my goal is to actually have this sorted. So the highest, for example, would be listed here. Clearly, it's not. I can see the max MPG.
+
+So 33.9, I want to be the first one. It's not one of the last five or the first five in the dataset, the way it's currently structured. So we want to try to sort that.
+
+Well, we can kind of do it a number of different ways.
+
+But first, maybe, let's just try to experiment getting a subset of the dataset. So could I, for example, generate something which is like the high-MPG cars?
+
+Now, do you think this code will actually work? Do you think it will give me what I want it to do, which is give me all the cars with an MPG greater than 29? What do you think that'll do?
+
+
+Well, let's find out.
+
+Generated something and it stored the result in our MPG. So let's take a look at that.
+
+And indeed, it does. So we define this logical constraint, and then the different rows are only the ones with an MPG above that.
+
+So that's a hint towards how we might try to do this sorting. You can see we can do operations on the different rows and columns and have R do the work within the data frame.
+
+And we won't use the high one. We're going to go back to my cars and use the full data frame.
+
+And to show how we're going to work on that just a little bit, we can see how which.max works, which is which.max--
+
+I think we've seen this before--
+
+gives you the index, not the actual value.
+
+So we knew the value, if you remember before, if I scroll up here-- here
+
+we go-- the max was 39.
+
+The index of that was 20.
+
+So what this did is we found the index with the car with the highest MPG and then we took a look at that entire row.
+
+And I can do this programmatically rather than putting in 20. We
+
+can do index.
+
+And I can even do-- make it more complicated, but the exact same logic.
+
+Again, which.max returns the index of the maximum MPG. And I use that index to get that entire row from the data frame.
+
+Let's think of something else.
+
+How about
+
+let's go back to high MPG cars.
+
+Caps are important.
+
+So here we have some code going on inside the data frame of my cars.
+
+Question is, so much will be Fords. So do you think this is going to do what I hope it does, which is order it based on MPG? Think it's going to do something arbitrary?
+
+Think it's going to give me an error? What do you think it's going to do?Welcome. In this session, we're going to discuss how to use Tidyverse with dataframes. You might be wondering what Tidyverse is. So Tidyverse is a suite or a selection of packages that work well together and were written by the same group of people. And you can kind of see on this slide-- it kind of goes across the full spectrum, almost, of what happens within a data science project.
+
+So it's importing data. There's a lot of transformation work. There's visualization that we'll go into a lot of depth later. And so there's a full suite of different packages. And you can use these packages individually. But in general, when I'm talking about this, this suite of tools, I'll just talk about Tidyverse. Occasionally I'll talk about ggplot specifically and by itself.
+
+So let's take a look at how to use Tidyverse with dataframes. And the first thing, to start out, is actually Tidyverse has an extension to dataframes, and it's called tibbles. Tibbles are very, very similar to DataFrames. And in fact, I'll probably just use the phrase DataFrames for anything we're using, whether it's using Tidyverse or not using Tidyverse. But when it's a tibble, then we can use a function called glimpse instead of the str function. We can take a look at what the DataFrame looks like within a Tidyverse context. And you can see it's fairly similar to what the str command has. We'll take a look at the different attributes. But the format is a little prettier, quite honestly. That's the major difference.
+
+So let's explore how to use a dataframe within a Tidyverse context. And so I mentioned glimpse before. And you kind of see here. So in base R, you can use the str command on a dataframe like mtcars. And then in Tidyverse, we can use the glimpse command on the same type of thing with mtcars. You can see in mtcars with bare R, it says there's 32 observations and 11 variables.
+
+And in Tidyverse, it's a little bit more explicit, right? So there's 32 rows. And again, the row and observation are the same thing. And then the columns are the attributes
+
+or variables. And we can see that there's a little bit more information about the different MPG, and so there's different attributes in terms of the type of data we use. So it's very similar, just a little bit cleaner. Some people [INAUDIBLE].
+
+Now, let's take a look at dicing and slicing different dataframes. So if we want to select a column, if you remember, this is kind of a nice review of base R. In base R, we can say mtcars and leave the row empty, because we want all of the rows. And we'll hit a comma. And then mpg, the name of the column we want, or maybe just the index and a comma [INAUDIBLE] 1. Or we can do mtcars$mpg.
+
+And we can see on the Tidyverse way, if you will, there's a select function. And we can select from the mtcars MPG, and we can either put that in quotes or not. It doesn't matter. And we can see the output. You also see the output's a little bit easier to read, because the select actually returns a data frame rather than just a vector.
+
+So if you want to select more than one column, it's fairly similar in both, right? So we can review what it's like in base R. We can do mtcars, and we can take a look-- again, all the different rows. But now we're going to have a collection or a vector of different row indices or different row [INAUDIBLE].
+
+We can see here, because there's multiple columns, base R actually returns a dataframe rather than just a vector. And the Tidyverse way we use is very similar. We use the select command again, mtcars, and we can use the same syntax as we did in base R, or we can just list the columns we want to use. And again, that returns the dataframe as well.
+
+In terms of rows, if you remember in base R, we can just give the indices we want. So one column three is a reminder-- 1:3, sorry, is a reminder. It gives the first three rows. And since there's no columns listed, we get all the columns. And you can see that's kind of a subset shown there.
+
+And then for the Tidyverse way, we use a function called slice.
+
+Again, we say slice, and we say what dataframe we want to use and then the rows we want.
+
+Now, one of the key aspects of Tidyverse is the concept of pipes. So let me explain how pipes can use-- can be used with the slice command-- or even, let's take a step back and take a look at how it can be used with the min command that we've used before. So we can kind of see over here is a very simple, little example,
+
+where we start and we create something called x with a vector of 4, 1, 10, and 5. And then we pass x as the vector of these numbers to the function min. So rather than saying min parentheses x, we get-- to get a number, we pass the data from x and type it, if you will, to the function min, and that returns one. It's the same idea.
+
+Now, if we take a look at the slice command, rather than having the x parameter here slice-- if you remember before, we slice mtcars comma one colon three. We can take the dataframe and pass it to the slice command through the pipe. So we pipe in mtcars to slice, and then slice has the data, and it selects rows one to three. And there's the output. So this might seem a little confusing, but after using it for a little bit-- and we are going to use it pretty much for the rest of the term--
+
+you'll start to get a feel for how it makes functions more intuitive to use. So let's see it a little bit more.
+
+So here, if we wanted to create a subset of all the cars that had MPG greater than 28-- remember, in base R, we had this syntax where we list the mtcars dataframe, and then we say for the rows, we want this true or false based on mpg greater than 28. So we have the vector choosing false here. And then we, again, get all the different columns. So once you understand, it's kind of intuitive, but it takes a little bit of logic to understand what the true/false is [? doing out ?] here. The Tidyverse way starts to make sense, and it's a little bit simpler. So we pass the dataframe mtcars and pipe it into the filter command. And then we say, filtered MPG is greater than 28.
+
+So here is a-- one scenario where you can see the Tidyverse way starts to be a little bit more intuitive and easier to understand.
+
+So if we want to add a column, there's many different ways to do that in base R, as well as in Tidyverse, so let's just try to reduce one scenario for both ways. So here, we're going to have myCars be mtcars, so we're kind of-- again, as review, storing a new dataframe called myCars, where it used to be called mtcars. So now we have this extra copy, if you will, of the mtcars data set in myCars.
+
+And then we do the function rownames to get the row names of each of the different rows in the dataframe mtcars. If you remember, that's actually the name of the car. And we store that in a vector called carName. And you can add that to the myCars dataframe with myCars$carName and store that as the vector.
+
+And then we can, if you will, take a look at the first row and list the different attributes we want to see. And here is the dataframe that's returned. So you can see we still have the row name here being Mazda RX4, but we also now have an attributed column with that name.
+
+In Tidyverse, you can see it's a little bit simpler. So there's actually a function called rownames_to_column, because people need to do this every once in a while in a fairly frequently way. So we just say we want to take the row names. And we're not using pipes here, so I'm just passing in myCars, as if you've done this with pipes. And then what we're saying is we want the column name to be carName.
+
+And now we can use pipes here just to give you a feel for how things flow. So we pass the dataframe myCars and then we slice the first one-- so that means we have the first row-- and then we select MPG, cylinder, carName, and hp. And here is the output. And here is where you get to see where the piping starts to make things a little bit more intuitive, because you can chain different functions together
+
+to do what you want to do and not having to store intermediate variables [? for this ?]
+
+[INAUDIBLE].. Grouping is another thing that's fairly easy to do in Tidyverse and kind of a little bit of a struggle to do in base R. So if you want to take a look at the average MPG for cars with four cylinders, six cylinders, or eight cylinders, in base R, we basically do three different commands, basically saying give me all the cars that are four cylinder or give me all the cars that are six cylinders and then take the mean of the MPG column, which it is. So we're doing this three times. And three times is not a problem, but if there is eight or nine different types of cylinders, for example, the code becomes a little bit unwieldy. Tidyverse
+
+way is a little bit different, and again, I think probably a little bit more intuitive. And here, again, we're using pipes. So we send the myCars dataframe and pipe it to a group_by function. We say we want to group by cylinder. And then we pipe the output of that into a summarize command. And when we summarize, we say we want the MPG to be the main of the MPG, and we take the mean of the [? different models. ?] And then we say we don't want anymore groups. So you can kind of play around. We actually don't need this .groups = 'drop' getting rid of the groups, but it's a nice way to clean up the dataframe that's created.
+
+And here's the output. So
+
+again, this is a little bit more general. In fact, I don't think you know if there are five-cylinder cars, for example. Maybe there are. Maybe there aren't. I don't need to know that. I just know I want to take a look at it by cylinder, and Tidyverse does this with [INAUDIBLE]..
+
+Sorting a dataframe. So if you remember, we can sort of vector very easily just using the sort command. But for a dataframe, we have to think about sorting the indices.
+
+So as a review, we use the order function to get it look at mtcars based on the MPG, and this is giving us the indices of the sorted list. And then based on that, we can resort the mtcars, giving the indices of these sorted indices and getting all the columns into this sorted dataframe. And we take a look at the results. So this is a little bit complicated to understand. My guess is actually some of you are still struggling with how to sort a dataframe using base R. And the good news is while this is good to understand this, because it's nice to know how to use indices of different functions, Tidyverse way is much simpler.
+
+So here, we're storing into sorted dataframe mtcars, but mtcars is being piped to an arrange function.
+
+And the arrange function is saying, look at the column MPG. And that's all you have to do. So arrange is basically a sort on the dataframe, saying tell me which column to sort on. And this is very standard in terms of mtcars piped to arrange, and then we just store the results back in a different name dataframe called sortedDF. And then we just use glimpse command. We could have used a str on the sorted dataframe. That would have been fine.
+
+So I just ran through a whole bunch of different examples, if you will. So here's a couple of questions.
+
+So let's build up the questions first by building up a data frame.
+
+So we have two attributes.
+
+One attribute is called names. Another one is called height. Jeff, Pat, and Joe are the names, and the height is 100, 103, 120.
+
+And so we basically just have a very simple dataframe with these two attributes or two columns.
+
+Now, my question is-- let's review both base R in terms of accessing rows and columns in the data frame
+
+as well as using the Tidyverse methods.
+
+And what do these different-- these are four different functions.
+
+What do these do? So myFamily 1, 1. What does that return, taking a look at this dataframe up here? MyFamily 1 comma. What does that return?
+
+And how about select myFamily, height. And finally, myFamily piped to slice with one to three.
+
+OK. Well, hopefully you have taken a little bit of time, worked through the answers. Maybe you struggled a little bit. But let's take a look at some of the answers. So again, myFamily 1,1. So it's the first row, first column. Remember the data frame? That's Jeff. That's my name. If
+
+we take a look at myFamily 1 comma nothing-- or [INAUDIBLE],, if you will, [INAUDIBLE] think of it that way-- it's the first row all of the attributes. So here's Jeff. And the height is 100 [INAUDIBLE]
+
+Coming here to select myFamily and height, again, select-- it's giving you a column. So return to data frame of all the different heights. But it's dropped the names, so we can see [INAUDIBLE] there. And then finally, if we pipe my family to slice, you take a look at 1,3. So that's the first and the third rows.
+
+So that's kind of, if you will, a sampling of what I hope you'll be able to do after practicing through homeworks and just on your own. Being able to do these types of operations is really important. So when we get to more advanced capabilities, this will kind of be baseline and it will be kind of intuitive for you how to do this.
+
+Welcome. During this segment, we're going to be talking with an industry expert in data science. In fact, we'll have a couple of different conversations. And before we get into it, maybe, Steve, maybe you can provide a little bit of your background?
+
+Thanks, Jeff. Yeah. My name's Steve Wallace. I'm a new professor of practice here at the iSchool.
+
+Before this, I spent most of my formative career working in industry,
+
+more often than not, in the formal IT department. So for probably the 30 years, I was in industry, 15-plus years of that, I was the chief information officer. So in that capacity, had a lot of responsibilities from both technology and business management.
+
+The last five to seven years, I worked as an independent consultant. I had a small little consultancy, which I still maintain now as a professor of practice, working exclusively in health care. So have a lot of experience working with some of the newer-- the way in which health care is reinventing itself around population management, population health, things like that. So I've been blessed really to have a variety of different kinds of experiences across industries.
+
+This is truly fascinating. I'm glad you could take the time to talk. My pleasure. Maybe to start, maybe just give a little bit of context about maybe either some data science projects you've worked on, explored, either in various different aspects with respect to work, and
+
+maybe health care or not, but just in terms of the size of the projects, the types of projects, and how do you view data science in your consulting practice? Sure. Well, so I would say kind of before-- prehealth care days, we worked an awful lot on kind of customer acquisition and customer retention modeling.
+
+And this seems to be-- we did this across almost all the different industries that I worked in. It's really important because as you're, as an organization, trying to identify who-- target customers, rather than just kind of shooting blindly, we spent a lot of time really doing kind of more advanced data analysis techniques identifying the kind of customers that we'd be interested in because obviously companies don't have all the money in the world to spend. And so by using kind of data science techniques, we can identify the most likely candidates and spend our resource trying to attract them.
+
+And so I worked on a number of projects on that, and also a customer retention, as I think we all know that it's much less expensive to keep a customer than find a new one.
+
+So we worked on a number of different projects. Sometimes they were-- it would be just a small team of two or three people.
+
+And oftentimes, they were very large teams. As a matter of fact, at one point, one of the businesses I ran was an analytics service provider. So we had a whole staff and department, and then we'd have a number of different clients basically using the same techniques, but some teams were large and some teams were small.
+
+Both have their pluses and minuses. So you talk about large and small teams, are there roles in the projects that you had? So whether it's a first large team or small team, were there specific roles? Or is it more like just a group of data scientists working together and they'll figure it out? How did you kind of manage and think through that? We tended to try to do a little more organized fashion.
+
+I think that when we had-- when we worked with the large teams, obviously, we had to have clearly defined roles. And so oftentimes what we'd have is a kind of a project manager or project lead who would be kind of the air traffic controller.
+
+And then also just to make sure that everything was getting done. And as you know, within data science, there's really the data analysis portion of it, but also the data acquisition and management. So we tended to have another role on the team, kind of a Database Analyst, a DBA, or a data engineer, or something. And that person would be primarily responsible for identifying what data was needed. Well, not so much what was needed, but where it was, and acquiring it, and bringing it together in databases and data repositories that was somewhat organized. But also we also had to be careful to build it so that it would scale out. And so that was the role of the data engineer of the database architect in that capacity.
+
+We'd then have-- in some of the bigger ones, we'd have kind of a role of a business analyst, someone to interface either with a client, whether it was an internal client if we were working as part of our organization, or the external client when we ran the service business. And so that person would gather requirements and try to help shape what was required.
+
+And then finally the most important role was the data scientist in the capacity. And the data scientist was really responsible to-- once the data was kind of collected by the engineer, to begin to understand it, to do basic analysis on it so that we could unlock different insights that might come. And then over time as it got more sophisticated, into doing more predictive modeling, to see if we can really use it to try to predict what's going to happen in the future. Interesting.
+
+So you talked about predictive modeling. Maybe you could talk-- or just touch on a little bit, especially since you've had previous experience managing just traditional IT departments as well-- how you view traditional MIS reporting and how that compares and contrasts maybe to something that you would expect from a data scientist team? Sure.
+
+So within a kind of traditional reporting kind of-- people that do that, reports tend to look at what's happened in the past. And so in any given time frame, you have-- if you're running like a manufacturing business, you have orders that are coming in, you have shipments, you have inventory. And so what you can do is you going to report out-- you're going to run a report that might give you a snapshot of where you are right now. But more importantly, how have you been-- how have you done in the past? And historically, what's happened is people have gone and said, well, let's look at what our past trends are.
+
+And hopefully the past trends will kind of predict the future. But unfortunately, as we know, that's not true. So what the data scientists will tend to do is consider the past data, but then also we'll start making projections about what might happen using statistical tools and statistical analysis. So one of the classic use case would be forecasting.
+
+I mean, so basically, if your sales are going up at a certain rate, you would draw some sort of regression line or some sort of-- try to look going forward. But it might be that there's a seasonality component. And so they go up during Christmas time and down. So you have variation in this long-term trend. And so the data scientists would be able to kind of tease that out to say, we expect it to go up in Christmas time and then back down in the springtime. But here's the long-term trend.
+
+I think it's also the role of the data scientist to be saying, well, yes, that's reflective of the past. But what other kind of factors might come in? We have new entrants that may come in. We might have products that get kind of old, and as a result, kind of less desirable. And so the data scientist is really trying to model the future to create realistic pictures of a range of scenarios of what might happen. Great. Thank you very much.

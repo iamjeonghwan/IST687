@@ -1,0 +1,143 @@
+---
+title: "week5"
+output: html_document
+date: "2025-06-01"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+1. Import Data and Verify Yearly Records
+- Use the read_csv() function from the readr package to load the CSV file from this URL:
+https://intro-datascience.s3.us-east-2.amazonaws.com/who.csv
+- Save the result in a data frame called tb.
+- Then, using group_by() and summarise(), count the number of records per year to confirm that data exists for every year.
+
+```{r}
+library(readr)
+
+tb <- read_csv("https://intro-datascience.s3.us-east-2.amazonaws.com/who.csv")
+tb %>%
+  group_by(year) %>%
+  summarise(n = n())
+
+```
+
+2. Filter Out Missing Country Codes and Select Canadian Data
+- Remove rows from tb where the column iso2 is NA.
+- Next, filter tb so that only records with iso2 equal to "CA" (Canada) remain, and store this result in a new data frame called tbCan.
+
+```{r}
+tb <- tb[-is.na(tb$iso2), ]
+tbCan <- tb[tb$iso2 == "CA", ]
+```
+
+3. Interpolate Missing Values
+- Using the imputeTS package, perform interpolation on the following columns in tbCan to handle missing values:
+- new_sp_m04
+- new_sp_m014
+- new_sp_f014
+- new_sp_m65
+- new_sp_f65
+- Update each of these columns in tbCan with the interpolated values.
+
+```{r}
+library(imputeTS)
+tbCan$new_sp_m04 <- na_interpolation(tbCan$new_sp_m04)
+tbCan$new_sp_m014 <- na_interpolation(tbCan$new_sp_m014)
+tbCan$new_sp_f014 <- na_interpolation(tbCan$new_sp_f014)
+tbCan$new_sp_m65 <- na_interpolation(tbCan$new_sp_m65)
+tbCan$new_sp_f65 <- na_interpolation(tbCan$new_sp_f65)
+```
+
+4. Create a Histogram for New Smear-Positive TB Cases in Males (0-14)
+- With ggplot2, create a histogram for the new_sp_m014 column in tbCan.
+- Set the number of bins to 20 using the appropriate option.
+- Add a title with ggtitle(), an x-axis label using xlab(), and a y-axis label with ylab().
+
+```{r}
+library(ggplot2)
+ggplot(tbCan, aes(x=new_sp_m014)) + 
+  geom_histogram(bins = 20) + 
+  ggtitle("New Smear-Positive TB Cases in Males (0-14)") +
+  xlab("new_sp_m014") +
+  ylab("Frequency")
+```
+
+5. Plot a Time Series Line Plot for Males Aged 0-14
+- Using ggplot2, create a line plot with geom_line() that shows changes in new_sp_m014 over the years.
+- Map year to the x-axis and new_sp_m014 to the y-axis.
+```{r}
+ggplot(tbCan, aes(x = year, y= new_sp_m014)) +
+  geom_line()
+```
+6. Plot Time Series for Other Age Groups with Custom Colors
+- Create separate line plots using geom_line() for:
+- new_sp_f014 with the line colored green.
+- new_sp_m65 with the line colored red.
+- new_sp_f65 with the line colored blue.
+- You can either create these as individual plots or combine them if you’re comfortable layering multiple geometries.
+
+```{r}
+
+ggplot(tbCan, aes(x = year, y = new_sp_f014)) + 
+  geom_line(color = "green") +
+  ggtitle("new_sp_f014") +
+  xlab("Year") +
+  ylab("new_sp_f014")
+
+ggplot(tbCan, aes(x=year, y=new_sp_m65)) +
+  geom_line(color = "red") +
+  ggtitle("new_sp_m65") +
+  xlab("Year") +
+  ylab("new_sp_m65")
+
+ggplot(tbCan, aes(x=year, y=new_sp_f65)) +
+  geom_line(color="blue") +
+  ggtitle("new_sp_f65") +
+  xlab("Year") +
+  ylab("new_sp_f65")
+
+ggplot(tbCan, aes(x=year)) +
+  geom_line(aes(y = new_sp_f014, color = "green")) +
+  geom_line(aes(y = new_sp_m65, color = "red")) +
+  geom_line(aes(y = new_sp_f65, color = "blue")) +
+  labs(
+    title = "New Smear-Positive TB Cases Over Years",
+    x = "Year",
+    y = "Number of Cases",
+    color = "Group")
+```
+7. Create a Combined Variable for TB Cases in the 0-14 Age Group
+- In tbCan, create a new column named new_sp_combined014 that represents the total number of smear-positive TB cases for 0-14 years by adding the values from new_sp_m014 and new_sp_f014.
+```{r}
+tbCan$new_sp_combined014 <- tbCan$new_sp_m014 + tbCan$new_sp_f014
+```
+8. Create a Combined Variable for TB Cases in the 65+ Age Group
+- Likewise, create another new column named new_sp_combined65 that combines the values of new_sp_m65 and new_sp_f65.
+
+```{r}
+tbCan$new_sp_combined65 <- tbCan$new_sp_m65 + tbCan$new_sp_f65
+```
+9. Generate a Scatter Plot Using Combined Variables
+- Produce a scatter plot using ggplot2 where:
+- The x-axis is new_sp_combined014 and the y-axis is new_sp_combined65.
+- Map the variable year to both the color and size aesthetics.
+- Use geom_point() to display the points.
+
+```{r}
+ggplot(tbCan, aes(x = new_sp_combined014, y = new_sp_combined65, color = year, size = year)) +
+  geom_point()
+```
+10. Explain the Key Components of ggplot2
+- In your own words, describe the three main components of ggplot2 (following the Grammar of Graphics) and provide an example (or pseudo-code) for each of the following aspects:
+- Data: What data you supply to ggplot.
+- Aesthetics: How you map variables to visual properties like x, y, color, size, or shape.
+- Geometry: What type of geometric object (e.g., point, line, histogram, boxplot) you use to represent the data.
+
+```{r}
+
+```
+
+

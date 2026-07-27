@@ -1,0 +1,108 @@
+---
+title: "lab 3"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+### provided code that must be commented
+
+```{r}
+#
+set.seed(2)
+
+#
+sampleSize <- 30
+
+# 
+studentPop <- rnorm(20000,mean=20,sd=3)
+
+#
+undergrads <- sample(studentPop,size=sampleSize,replace=TRUE)
+
+#
+grads <- rnorm(sampleSize,mean=25,sd=3)
+
+#
+if (runif(1)>0.5) { 
+  testSample <- grads 
+  } else { 
+  testSample <- undergrads 
+  }
+
+# 
+mean(testSample)
+```
+
+
+### 2.	Generate 10 samples from the “undergrads” dataset.
+```{r}
+sample(undergrads, size = 10)
+```
+
+### 3.	Generate 10 new samples and take the mean of that sample
+
+```{r}
+mean(sample(undergrads, size = 10))
+```
+
+### 4.	Repeat this process 3 times (i.e., generate a sample and take the mean 3 times, using the replicate function).
+ 
+```{r}
+
+replicate(3, mean(sample(undergrads, size = 10)))
+
+```
+
+### 5.	Generate a list of sample means from the population called “undergrads” 
+
+```{r}
+replicate(100, mean(sample(undergrads, size = 10)))
+```
+
+### 6. generate a function, that given a vector, number of samples and number of replications generates a vector of sample means from the population in the vector
+
+```{r}
+generate_sample_means <- function(data_vector, sample_size, num_replications){
+  replicate(num_replications, mean(sample(data_vector, size = sample_size)))
+  }
+```
+
+### 7. test the function, storing the result, so you can use those means in the next step do 10 samples and 100 replications
+
+```{r}
+result <- generate_sample_means(undergrads, 10, 100)
+```
+
+ 
+### 8.	Once you have your list of sample means generated from undergrads, the trick is to compare mean(testSample) to that list of sample means and see where it falls. 
+ 
+```{r}
+result
+
+test_mean <- mean(testSample)
+
+percentile <- mean(test_mean > result) * 100
+
+# test_mean is biggest in result.
+```
+
+### 9.	Your code should have a print() statement that should say either, “Sample mean is extreme,” or, “Sample mean is not extreme.”
+ 
+```{r}
+if (percentile < 5 || percentile > 95){
+  print('Sample mean is extreme')
+} else {
+  print('Sample mean is not extreme')
+}
+  
+```
+### 10.	Add a comment stating if you think the testSample are undergrad students. Explain why or why not.
+#undergrads
+
+# # I do NOT think the testSample is from undergrads.
+# The sample mean is extreme (above the 95th percentile), which suggests it likely came from a population with a higher mean (such as grads).
+
+

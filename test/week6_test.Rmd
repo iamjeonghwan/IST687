@@ -1,0 +1,211 @@
+---
+title: "week6"
+output: html_document
+date: "2025-06-02"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+1. Geographic Coordinate Systems
+- Explain the difference between latitude and longitude. How do they affect geographic mapping?
+
+-> logitude는 지도상에서 x 좌표를 의미하고, latitude는 지도상에서 y좌표를 의미한다.
+-> Longitude means the x axis and latitude represents the y axis in the map
+
+While longitude often aligns with the x-axis and latitude with the y-axis in a Cartesian coordinate system, it's important to note their geographic definitions:
+- Latitude: Measures distance north or south of the equator (ranges from -90° to +90°).
+- Longitude: Measures distance east or west from the prime meridian (ranges from -180° to +180°).
+In a small-scale map (like a simple coordinate grid), longitude can resemble the x-axis and latitude the y-axis. However, at large scales (such as global mapping), the Earth's curvature introduces distortions, so latitude and longitude function differently than a pure Cartesian system.
+
+
+2. Map Projections
+- Why do map projections cause distortions? Describe one commonly used projection and its advantages and disadvantages.
+
+Map projections cause distortions because they attempt to represent the curved, three-dimensional surface of the Earth on a flat, two-dimensional plane. Since the Earth is a sphere, flattening it into a map inevitably leads to distortions in shape, area, distance, or direction.
+
+Example: Mercator Projection
+✔ Advantages:
+- Preserves direction and shape, making it useful for navigation.
+- Straight lines on the map correspond to constant compass bearings.
+✔ Disadvantages:
+- Size distortion—areas near the poles (e.g., Greenland and Antarctica) appear much larger than they actually are.
+- Less accurate for displaying global area comparisons (e.g., Africa appears smaller than it should).
+
+3. Spatial Data Types
+- Identify the four major types of spatial data (Point, Line, Polygon, Raster). Provide an example for each type.
+
+  1) Point – Represents individual locations using x, y coordinates.
+  - Example: Locations of ATMs or cities on a map.
+  
+  2) Line – Represents an ordered collection of points that form a path or connection.
+  - Example: Roads, rivers, or subway routes.
+  
+  3) Polygon – Defines enclosed areas made up of connected lines.
+  - Example: Country borders or regions on a map.
+  
+  4) Raster – A grid of data points organized in a rectangular lattice (usually images).
+  - Example: Satellite imagery or temperature maps.
+
+4. Vector vs. Raster Graphics
+- What are the key differences between vector and raster graphics? In what situations would you use each type?
+
+  Vector graphics and raster graphics are two major ways of representing spatial data, and they each serve different purposes. Here's a breakdown:
+  
+  1) Vector Graphics
+  ✔ How it works: Uses points, lines, and polygons to represent spatial features.
+  ✔ Storage format: Commonly found in shapefile (.shp) maps.
+  ✔ Best for: Boundaries (e.g., country borders, city outlines, roads).
+  ✔ Example: A map of state boundaries where each state is a polygon.
+  
+  2) Raster Graphics
+  ✔ How it works: Represents spatial data as a grid of pixels (like an image).
+  ✔ Storage format: Used in tile maps (like satellite imagery).
+  ✔ Best for: Continuous data (e.g., elevation maps, weather heatmaps).
+  ✔ Example: A temperature map displaying heat variations over an area.
+  
+  📌 Key difference:
+  Vector graphics are scalable and precise, great for outlines and geographic boundaries, while raster graphics are better for detailed images, like satellite views or climate maps.
+
+5. Essential Mapping Data Fields
+- What are the three minimum fields required to create a data-based map? Why are they necessary?
+
+- X location (Longitude) → Specifies the horizontal position.
+- Y location (Latitude) → Specifies the vertical position.
+- An attribute → Represents additional information mapped visually (e.g., population, income, elevation).
+
+✔ Why are these required?
+- Longitude and latitude define the spatial position of each data point.
+- The attribute field provides context for visualization, allowing us to differentiate between locations based on meaningful data.
+If a point itself conveys information (like an ATM location), only longitude and latitude are needed.
+
+6. Using ggplot2 to Plot Maps
+- In R, what function allows you to retrieve polygon data for mapping U.S. states? Provide an example of how to plot these polygons using ggplot2.
+
+✔ map_data("state") → Retrieves the spatial boundary data for all U.S. states.
+✔ aes(x = long, y = lat, group = group) → Specifies longitude (long) and latitude (lat) for mapping, while group ensures state boundaries are correctly connected.
+✔ geom_polygon(color = "black", fill = "white") → Draws state polygons with black borders and a white fill.
+✔ coord_map() → Adjusts aspect ratio for a more accurate geographic projection.
+✔ labs(title = "US State Boundaries") → Adds a title to the map.
+
+```{r}
+library(ggplot2)
+library(maps)
+# Retrieve polygon data for U.S. states
+state_geomDF <- map_data("state")
+
+# Plot the state boundaries
+ggplot(state_geomDF, aes(x=long, y=lat, group=group)) +
+  geom_polygon(color = "black", fill = "white") +
+  coord_map() +
+  labs(title = "US State Boundaries")
+```
+
+7. Coordinate Mapping in ggplot2
+- How does the function coord_map() improve geographic accuracy when plotting maps in ggplot2? What issue does it solve?
+
+The coord_map() function in ggplot2 improves geographic accuracy by adjusting the aspect ratio of longitude and latitude coordinates to reflect their true proportions on a flat map.
+
+1) Distortion in aspect ratio:
+In default ggplot2 plots, latitude and longitude are treated like Cartesian coordinates, leading to stretched or squished maps because longitude values vary in actual distance depending on latitude.
+
+2) Preserving geographic proportions:
+coord_map() applies a projection that ensures the correct scaling of longitude and latitude values, making geographic maps appear more natural.
+```{r}
+library(ggplot2)
+library(maps)
+
+# Load U.S state map data
+state_geomDF <- map_data("state")
+
+# Without 'coord_map()' (Distorted Aspect Ratio)
+ggplot(state_geomDF, aes(x=long, y=lat, group=group)) +
+  geom_polygon(color="black", fill="white")
+
+# With 'coord_map()' (Corrected Aspect Ratio)
+ggplot(state_geomDF, aes(x=long, y=lat, group=group)) +
+  geom_polygon(color="black", fill = "white") +
+  coord_map()
+```
+8. Spatial and Attribute Data Merge
+- Why is it important to merge spatial geometry data with attribute information when creating maps? Provide an example.
+
+Merging spatial geometry data with attribute information is crucial because it allows maps to convey meaningful insights rather than just displaying locations.
+Without attributes, maps would simply show shapes, but merging additional data help visualize pattern, trends, and relationships within spatial areas.
+
+Why is merging spatial and attribute data important?
+1) Contextual Information
+: A geographic shape (polygon) itself doesn't provide useful data. By linking attributes, such as population or income levels, the map becomes informative.
+2) Data-Driven Decision Making
+: Helps policymakers and researchers analyze spatial trends, such as which regions have higher unemplyment or better healthcare access.
+3) Advanced Visualization
+: Enables choropleth maps, which use color shading to display variations in an attribute(e.g., population density)
+
+```{r}
+# Load US state boundaries
+state_geomDF <- map_data("state")
+
+# Load attribute data (state population)
+usData <- data.frame(stateName =state.name, population = state.x77[, "Population"])
+
+# Convert state names to lowercase for merging
+usData$stateName <- tolower(usData$stateName)
+
+# Merge spatial and attribute data
+usDataWithGeom <- merge(usData, state_geomDF, by.x="stateName", by.y="region")
+
+# Plot map with population shading
+ggplot(usDataWithGeom, aes(x=long, y=lat, group=group, fill=population)) +
+  geom_polygon(color="black") +
+  coord_map() +
+  labs(title = "U.S. State Population Map", fill = "Population")
+```
+9. Raster-Based Mapping (ggmap Package)
+- How does ggmap differ from ggplot2 when visualizing geographic data? What types of maps does ggmap specialize in?
+
+The ggmap package differs from ggplot2 because it specializes in raster-based mapping, whereas ggplot2 is primarily used for vector-based maps.
+
+1) ggmap (Raster-Based Mapping)
+ - Retrieves and overlays real-world map images (tiles) from sources like Google maps.
+ - Best suited for satellite maps, terrain views, street maps, and high-resolution geographic backgrounds
+2) ggplot2 (Vector-Based Mapping)
+ - Uses polygon, point, and line geometries to visualize regions, boundaries, or abstract spatial data.
+ - Best for statistical mapping where precise shapes are needed
+
+```{r}
+
+library(ggmap)
+# Define bounding box for the map
+bb <- c(left = -125, bottom = 25, right = -66, top = 50)
+
+# Retrieve map titles
+map <- get_stamenmap(bbox = bb, zoom = 5)
+
+# Display the raster-based map
+ggmpa(map)
+```
+10. Adding Layers to a Map
+- Describe how you can overlay points and polygons onto a map in ggplot2. What aesthetic mappings might be useful for visualizing population data?
+
+```{r}
+library(ggplot2)
+library(maps)
+
+# Load U.S. state boundary data
+state_geomDF <- map_data("state")
+
+# Example attribute data (state population centers)
+usData <- data.frame(stateName = state.name, centerX = state.center$x, centerY = state.center$y, population = state.x77[, "Population"])
+usData$stateName <- tolower(usData$stateName)
+
+# Merge spatial and attribute data
+usDataWithGeom <- merge(usData, state_geomDF, by.x = "stateName", by.y = "region")
+
+# Base map (state polygons)
+ggplot(usDataWithGeom, aes(x = long, y = lat, group = group)) +
+  geom_polygon(color = "black", fill = "white") +  # State boundaries
+  geom_point(aes(x = centerX, y = centerY, color = population, size = population)) +  # Overlay population centers
+  coord_map() +
+  labs(title = "U.S. Population Centers Map", color = "Population", size = "Population")
+```

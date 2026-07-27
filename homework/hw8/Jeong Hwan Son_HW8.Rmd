@@ -1,0 +1,206 @@
+# Intro to Data Science HW 8
+##### Copyright Jeffrey Stanton, Jeffrey Saltz, and Jasmina Tacheva
+
+
+```{r}
+# Enter your name here: Jeong Hwan Son
+```
+
+### Attribution statement: (choose only one and delete the rest)
+
+
+```{r}
+# 2. I did this homework with help from the book and the professor and these Internet sources
+```
+
+Supervised learning means that there is a **criterion one is trying to predict**. The typical strategy is to **divide data** into a **training set** and a **test set** (for example, **two-thirds training** and **one-third test**), train the model on the training set, and then see how well the model does on the test set. <br>
+
+**Support vector machines (SVM)** are a highly flexible and powerful method of doing **supervised machine learning**.
+
+Another approach is to use **partition trees (rpart)** 
+
+In this homework, we will use another banking dataset to train an SVM model, as well as an rpart model, to **classify potential borrowers into 2 groups of credit risk** – **reliable borrowers** and **borrowers posing a risk**. You can learn more about the variables in the dataset here:<br> https://archive.ics.uci.edu/ml/datasets/Statlog+%28German+Credit+Data%29 <br>
+
+This kind of classification algorithms is used in many aspects of our lives – from credit card approvals to stock market predictions, and even some medical diagnoses. <br>
+
+## Part 1: Load and condition the data  
+
+A.	Read the contents of the following .csv file into a dataframe called **credit**: <br>
+
+https://intro-datascience.s3.us-east-2.amazonaws.com/GermanCredit.csv <br>
+
+You will also need to install( ) and library( ) several other libraries, such as **kernlab** and **caret**.
+
+```{r}
+library(readr)
+library(kernlab)
+library(caret)
+credit <- read.csv("https://intro-datascience.s3.us-east-2.amazonaws.com/GermanCredit.csv")
+
+```
+
+B.	Which variable contains the outcome we are trying to predict, **credit risk**? For the purposes of this analysis, we will focus only on the numeric variables and save them in a new dataframe called **cred**:
+
+
+```{r}
+cred <- data.frame(duration=credit$duration, 
+                   amount=credit$amount, 
+                   installment_rate=credit$installment_rate, 
+                   present_residence=credit$present_residence, 
+                   age=credit$age, 
+                   credit_history=credit$number_credits, 
+                   people_liable=credit$people_liable, 
+                   credit_risk=as.factor(credit$credit_risk))
+```
+
+
+C.	Although all variables in **cred** except **credit_risk** are coded as numeric, the values of one of them are also **ordered factors** rather than actual numbers. In consultation with the **data description link** from the intro, write a comment identifying the **factor variable** and briefly **describe** each variable in the dataframe. 
+
+
+```{r}
+str(cred)
+
+# At first, I thought that installment_rate or credit_history variable is ordered factor.
+# But, from the description in the website, "Several attributes that are ordered categorical (such as attribute 17) have been coded as integer.", I decided that installment_rate is ordered categorical variable.
+
+# duration variable means how long the person borrow money with month unit.
+# amount variable means how much the person borrow money.
+# installment_rate represents that the portion of the borrowed amount that is being paid in installments.
+# present_residence represents that how long the person lives in the residence
+# age shows that how old is the person.
+# credit_history shows different levels of financial reliability and payment history
+# people_liable represents the count of dependents financially supported by the applicant.
+# credit_risk indicates the risk level of a borrower, categorized as a factor variable with values "1" or "2"
+```
+
+## Part 2: Create training and test data sets
+
+A.	Using techniques discussed in class, create **two datasets** – one for **training** and one for **testing**.
+
+
+```{r}
+trainList = createDataPartition(y = cred$credit_risk, p=.70, list = FALSE)
+trainSet = cred[trainList, ]
+testSet = cred[-trainList, ]
+```
+
+B.	Use the dim( ) function to demonstrate that the resulting training data set and test data set contain the appropriate number of cases.
+
+
+```{r}
+dim(trainSet)
+dim(testSet)
+```
+
+## Part 3: Build a Model using SVM
+
+A.	Using the caret package, build a support vector model using all of the variables to predict **credit_risk**
+
+
+```{r}
+fit = train(credit_risk ~., data=trainSet, method="svmRadial", preProc=c("center", "scale"))
+```
+
+B. output the model
+
+Hint: explore finalModel in the model
+
+
+```{r}
+fit$finalModel
+```
+
+## Part 4: Predict Values in the Test Data and Create a Confusion Matrix
+
+A.	Use the predict( ) function to validate the model against test data. Store the predictions in a variable named **svmPred**.
+
+
+```{r}
+svmPred <- predict(fit, newdata=testSet)
+```
+
+B.	The **svmPred** object contains a list of classifications for reliable (=0) or risky (=1) borrowers. Review the contents of **svmPred** using head().
+
+
+```{r}
+head(svmPred)
+```
+
+C.	Calculate a confusion matrix using the table function.
+
+
+```{r}
+confMatrix <- table(svmPred, testSet$credit_risk)
+```
+
+D.	What is the **accuracy** based on what you see in the confusion matrix?
+
+The diag( ) command can be applied to the results of the table command you ran in the previous step. 
+You can also use sum( ) to get the total of all four cells. Error rate: sum of diagonal vs total table
+
+```{r}
+accuracy <- sum(diag(confMatrix))/ sum(confMatrix)
+errorRate <- (sum(confMatrix) - sum(diag(confMatrix))) / (sum(confMatrix))
+```
+
+E.	Compare your calculations with the **confusionMatrix()** function from the **caret** package.
+
+
+```{r}
+confusionMatrix(svmPred, testSet$credit_risk)$overall["Accuracy"]
+```
+
+F.	Explain, in a block comment:<br> 1) why it is valuable to have a “test” dataset that is separate from a “training” dataset, and <br>2) what potential ethical challenges this type of automated classification may pose. 
+
+
+```{r}
+# The test dataset is necessary to prevent overfitting, which occurs when a model performs well on training data but fails to generalize to new data. 
+# By separating a portion of the overall dataset as a test set, we can evaluate the model’s true predictive performance.  
+
+# Additionally, in credit risk classification, if the model predicts all cases as the majority class, accuracy might appear high, 
+# but this can create problems in automated classification systems. Such biases could lead to unfair decision-making, impacting financial opportunities for individuals.  
+```
+
+## Part 5: Now build a tree model (with rpart)
+
+A. Build a model with rpart
+<br>
+Note: you might need to install the e1071 package
+
+
+```{r}
+fit_tree <- train(credit_risk ~., data = trainSet, method = "rpart")
+```
+
+B. Visualize the results using  rpart.plot()
+
+
+```{r}
+library(rpart)
+library(rpart.plot)
+prp(fit_tree$finalModel, faclen = 0, cex =0.8, extra = 1)
+```
+
+C. Use the **predict()** function to predict the testData, and then generate a confusion matrix to explore the results
+
+
+```{r}
+predData <- predict(fit_tree, newdata=testSet, type = "raw")
+confusion <- confusionMatrix(predData, testSet$credit_risk)
+```
+
+D. Review the attributes being used for this credit decision. Are there any that might not be appropriate, with respect to fairness? If so, which attribute, and how would you address this fairness situation. Answer in a comment block below
+
+
+```{r}
+library(tidyverse)
+
+cred$credit_risk %>%
+  summary(n = n())
+
+# Some attributes, like age or present_residence, may introduce bias in credit decisions, unfairly penalizing certain groups. To ensure fairness, models should be regularly audited for bias, adjust weightings of sensitive variables, and provide transparency in decision-making.
+
+# Also, in the cred dataset, the number of records for the credit_risk variable is unbalanced, with 300 instances of class 0 and 700 instances of class 1.
+# Dut to the imbalance in the dataset, the model naturally suffers from a class imbalance issue, which affects its learning process. 
+# As observed in the confusion matrix, the model predominantly preidcts class 1, demonstrating the impact of the class imbalance problem.
+```

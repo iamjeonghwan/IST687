@@ -1,0 +1,83 @@
+---
+date: "4/8/2024"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+1.	Use the command line in R-Studio to add together all of the numbers between 1 and 10 (inclusive). 
+Take note of the result. Remember, every student should type and run the code on their own copy of R-studio.
+```{r}
+1+2+3+4+5+6+7+8+9+10 # sum of numbers between 1 and 10
+```
+2.	Now create a vector of data that contains the numbers between 1 and 10 (inclusive). Here is a line of code to do that:
+```{r}
+myNumbers <- c(1, 2, 3, 4, 5, 6, 7, 8, 9, 10) # myNumbers stores a vector of numbers between 1 and 10
+```
+
+3.	Now add together all of the numbers that are in the vector myNumbers. 
+  There is a built-in function within R that can do this for you in one step: 
+  Take a guess as to the name of that function and run it on myNumbers. 
+  Check your result against the results of question 1.
+```{r}
+sum(myNumbers) # sum of myNumbers element
+```
+4.	R can do a powerful operation called “vector math” in which a calculation runs on 
+   every element of a vector. Try vector math on myNumbers by adding 10 to each element of 
+   myNumbers, and storing the result in myNewNumbers. Print out myNewNumbers.
+```{r}
+myNewNumbers <- myNumbers + 10 # myNewNumbers store the numbers by adding 10 to each element of myNumbers
+```
+
+5.	Efficiently calculate a sum of the numbers between 11 and 20 (inclusive), using techniques from the problems above. Hint: use c(11:20)
+
+```{r}
+sum(c(11:20)) # sum between 11 and 20
+```
+
+6.	Calculate a sum of all of the numbers between 1 and 100 (inclusive), using techniques from the problems above.
+```{r}
+sum(c(1:100)) # sum between 1 and 100
+```
+
+7.	Make sure you have a variable myNumbers, that is a vector of 10 numbers (1,2,3,4,5,6,7,8,9,10)
+```{r}
+myNumbers <- c(1:10) # myNumbers store a vector between 1 and 10
+```
+
+8.	Add the following commands to the end of your code file and run each one:
+```{r}
+mean(myNumbers) # average of myNumbers elements
+median(myNumbers) # median of myNumbers elements
+max(myNumbers) # max of myNumbers elements
+min(myNumbers) # minimum of myNumbers elements
+length(myNumbers) # count of myNumbers elements
+```
+
+9.	Add a comment to each of the lines of code in your file explaining what it does. The comment character is “#”. 
+
+
+10.	Explain the  output of the following command:
+
+```{r}
+trueFalse <- myNumbers > 5 # add 5 to elements of myNumbers and store the vector to trueFalse
+```
+
+11.	Explain the output of the following command:
+```{r}
+bigNum <- myNumbers[myNumbers > 5] # filter that bigger than 5 in elements of myNumbers and store it to bigNum
+myNumbers[trueFalse] # filter that bigger than 5 in elements of myNumbers
+bigNum
+```
+
+12.	Whenever you need R to explain what a command does and how it works, use the ? command or the help() command. Add and run these commands:
+```{r}
+?mean
+help("mean")
+
+mtcars
+mtcars$mpg
+
+```

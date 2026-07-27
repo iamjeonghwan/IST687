@@ -1,0 +1,204 @@
+---
+title: "week2_test"
+output: html_document
+date: "2025-06-01"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+1. Data Loading and Exploration
+- Load the built-in dataset quakes into a new variable called myQuakes. Then, display both the summary statistics and the structure of the myQuakes dataset.
+```{r}
+myQuakes <- quakes
+summary(myQuakes)
+str(myQuakes)
+```
+2. Magnitude Analysis
+- Using the myQuakes dataset, calculate the average earthquake magnitude. Also, determine and store the maximum magnitude in a variable called maxQuake and the minimum magnitude in a variable called minQuake.
+```{r}
+mean(myQuakes$mag)
+maxQuake <- max(myQuakes$mag)
+minQuake <- min(myQuakes$mag)
+```
+3. Row Extraction
+- Write a command to print the third row of the myQuakes dataset.
+```{r}
+myQuakes[3, ]
+```
+4. Subsetting Rows
+- Create a new data frame called strongQuakes that contains only the rows from myQuakes where the earthquake magnitude (mag) is greater than 4. Then, determine and print the number of rows in strongQuakes.
+```{r}
+stringQuakes <- myQuakes[myQuakes$mag > 4, ]
+nrow(stringQuakes)
+```
+
+5. Sorting Data with Two Methods
+- Sort the myQuakes dataset in ascending order by the magnitude (mag) using:
+- (a) The arrange() function from dplyr (store the result in quakeSorted1).
+- (b) The base R order() function (store the result in quakeSorted1_alt).
+
+```{r}
+library(tidyverse)
+# (a)
+quakeSorted1 <- arrange(myQuakes, mag)
+# (b)
+quakeSorted1_alt <- myQuakes[order(myQuakes$mag), ]
+
+```
+6. Finding Specific Observations
+- For the myQuakes dataset, identify the earthquake that was recorded by the largest number of stations:
+- Use which.max() on the stations column to obtain its row, and report its latitude (lat) and longitude (long).
+- Also, do the same for the earthquake recorded by the fewest number of stations using which.min().
+```{r}
+maxStation <- myQuakes[which.max(myQuakes$stations), ]
+maxStation$lat
+maxStation$long
+
+minStation <- myQuakes[which.min(myQuakes$station), ]
+minStation$lat
+minStation$long
+```
+7. Conditional Statement for Maximum Magnitude
+- Write an if statement that checks whether maxQuake is greater than 7. The statement should output "yes" if it is, or "no" if it is not.
+```{r}
+if (maxQuake > 7) {
+  "yes"
+} else {
+  "no"
+}
+```
+8. Conditional Statement for Minimum Magnitude
+- Write another if statement that checks whether minQuake is less than 3. Again, output "yes" if true, or "no" otherwise.
+```{r}
+if (minQuake < 3) {
+  "yesr"
+} else{
+  "no"
+}
+```
+9. Data Transformation with Pipes
+- Using the built-in mtcars dataset, create a pipeline (using %>%) that filters the cars with mpg > 28 and then arranges the filtered cars in ascending order by horsepower (hp).
+```{r}
+mtcars %>%
+  filter(mpg > 28) %>%
+  arrange(hp)
+```
+10.  Grouping and Summarization
+- Using the mtcars dataset, group the data by the number of cylinders (cyl) and then compute the average miles per gallon (mpg) for each group. Use the functions group_by() and summarize()
+```{r}
+mtcars %>%
+  group_by(cyl) %>%
+  summarize(average = mean(mpg))
+```
+11. Advanced Sorting with mtcars (Descending Order & Filtering)
+- Using the built-in mtcars dataset, first filter the cars that have exactly 6 cylinders. Then sort this subset in descending order by horsepower (hp).
+- Write two solutions: one using the dplyr function arrange() (with desc()) and one using base R with the order() function.
+```{r}
+mtcars %>%
+  filter(cyl == 6) %>%
+  arrange(desc(hp))
+
+six_cyl_base <- mtcars[mtcars$cyl == 6, ]
+six_cyl_sorted <- six_cyl_base[order(-six_cyl_base$hp), ]
+six_cyl_sorted
+```
+12. Highest MPG Among High-Efficiency Cars
+- From the mtcars dataset, identify the car (row) with the highest miles per gallon (mpg) among those with an mpg greater than 20. Use an appropriate combination of filtering and the which.max() function. Return both the car's name (rownames) and its mpg value.
+```{r}
+
+mpg20 <- mtcars[mtcars$mpg > 20, ]
+mpg20_max <- mpg20[which.max(mpg20$mpg), ]
+
+rownames(mpg20_max)
+mpg20_max$mpg
+
+```
+
+13. Classifying Cars by MPG Levels
+- Create a function that takes an mpg value from the mtcars dataset and returns "High" if mpg > 25, "Medium" if 20 <= mpg <= 25, and "Low" if mpg < 20.
+- Then, apply this function to add a new column in mtcars called mpg_level and display the count of cars in each category.
+```{r}
+
+classify_mpgs <- function(mpg_value) {
+  if (mpg_value >25) {
+    return("High")
+  } else if (mpg_value >= 20) {
+    return("Medium")
+  }
+    else if (mpg_value <20) {
+    return("Low")
+  }
+}
+
+mpg_level <- sapply(mtcars$mpg, classify_mpgs)
+
+```
+14. Subset and Extract Specific Data
+- In the mtcars dataset, filter the cars that have exactly 4 carburetors (carb == 4). From this subset, find the car with the maximum displacement (disp) and then extract the entire row (or car information) of that observation.
+
+```{r}
+mtcars_carb4 <- mtcars[mtcars$carb == 4, ]
+mtcars_carb4[which.max(mtcars_carb4$disp), ]
+```
+
+15. Multi-Level Sorting with iris Using Base R
+- Using the built-in iris dataset, sort the data first in ascending order by Sepal.Length and then in descending order by Petal.Length. Use the base R order() function to achieve this. Finally, display the first 5 rows of the sorted dataset.
+```{r}
+iris_sorted <- iris[order(iris$Sepal.Length, -iris$Petal.Length), ]
+head(iris_sorted, 5)
+```
+16. Average MPG for High-Horsepower Cars
+- In mtcars, calculate the 75th percentile of horsepower (hp). Then, filter out the cars with horsepower above that percentile and compute the average miles per gallon (mpg) for this group using dplyr. (Hint: use filter() and summarize())
+
+```{r}
+hp_75 <- quantile(mtcars$hp, 0.75)
+avg_mpg_high_up <- mtcars %>%
+  filter(hp > hp_75) %>%
+  summarize(avg_mpg = mean(mpg))
+```
+
+17. Extracting Data for the Lightest Car
+- Identify which car (using row names) in mtcars has the minimum weight (wt). Then, extract and display its horsepower (hp) and miles per gallon (mpg).
+```{r}
+lightestCar <- mtcars[which.min(mtcars$wt), ]
+rownames(lightestCar)
+lightestCar$hp
+lightestCar$mpg
+```
+
+18. Deepest Earthquakes Analysis with quakes
+- Using the quakes dataset, sort the data in descending order based on depth using dplyr’s arrange(). Then, extract the top 10 rows with the highest depths and calculate the average magnitude (mag) of these 10 deepest earthquakes.
+```{r}
+quakes_arrange <- arrange(quakes, desc(depth))
+quakes_topten <- slice(quakes_arrange, 1:10)
+mean(quakes_topten$mag)
+```
+19. Categorizing Earthquake Magnitudes
+- Create a new column in the quakes dataset named mag_level that categorizes each earthquake’s magnitude into three levels:
+- "Low" if mag < 4
+- "Medium" if 4 <= mag < 6
+- "High" if mag >= 6
+- Then, count how many earthquakes fall into each category.
+```{r}
+aaa <- ifelse(quakes$mag < 4, "Low", ifelse(quakes$mag <6, "Medium", "High"))
+table(aaa)
+```
+20. Pipes and New Performance Metric in mtcars
+- Using the mtcars dataset and the pipe operator %>%, do the following in one workflow:
+- Filter out cars with mpg < 20.
+- Arrange the remaining cars in ascending order by horsepower (hp).
+- Create a new column named performance defined as the ratio hp / wt.
+- Display the top 5 rows with the highest performance scores.
+
+```{r}
+mtcars %>%
+  filter(mpg >=20) %>%
+  arrange(hp) %>%
+  mutate(performance = hp / wt) %>%
+  arrange(desc(performance)) %>%
+  head(5)
+```
+
+

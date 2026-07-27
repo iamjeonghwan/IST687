@@ -1,0 +1,150 @@
+---
+title: "week3"
+output: html_document
+date: "2025-06-01"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+1. Loading CSV Data
+- Load the dataset from "https://intro-datascience.s3.us-east-2.amazonaws.com/companies1.csv" into a variable named dfComps using read_csv().
+- Display the first 6 rows of the dataset.
+
+```{r}
+library(readr)
+dfComps <- read_csv("https://intro-datascience.s3.us-east-2.amazonaws.com/companies1.csv")
+head(dfComps, 6)
+```
+
+2. Filtering Companies with a Homepage URL
+- Filter out rows where homepage_url is missing (NA) or an empty string (""), and store the result in a new variable urlComps.
+- Calculate and print how many companies do not have a homepage URL.
+
+```{r}
+urlComps <- dfComps[!is.na(dfComps$homepage_url) & dfComps$homepage_url != "", ]
+nrow(dfComps) - nrow(urlComps)
+```
+
+
+3. Analyzing Numeric Variables
+- Using the str() function, inspect the structure of urlComps to identify numeric variables.
+- Compute and print:
+- The average number of funding rounds (funding_rounds).
+- The earliest founded year (founded_year), ignoring NA values.
+
+```{r}
+str(urlComps)
+mean(urlComps$funding_rounds)
+min(urlComps$founded_year, na.rm = TRUE)
+```
+
+4. String Transformation - Removing Parts of a URL
+- Modify the permalink column in urlComps by removing the prefix "/organization/".
+- Use str_replace() from the stringr package to achieve this transformation.
+
+```{r}
+library(stringr)
+urlComps$permalink <- str_replace(urlComps$permalink, "/organization/", "")
+```
+
+5. Converting a Numeric Column Properly
+- The column funding_total_usd contains funding amounts stored as strings.
+- Convert it into numeric format by removing white spaces using stri_replace_all_charclass(), then apply as.numeric().
+- Calculate the mean funding total after conversion.
+
+```{r}
+library(stringi)
+urlComps$funding_new <- stri_replace_all_charclass(urlComps$funding_total_usd, "\\p{WHITE_SPACE}", "")
+urlComps$funding_new <- as.numeric(urlComps$funding_new)
+mean(urlComps$funding_new, na.rm=TRUE)
+```
+6. Sampling Data for Analysis
+- Select 3 random values from the unique entries in the funding_rounds column and calculate their average.
+- Write this as a one-liner using sample() and mean().
+
+```{r}
+mean(sample(urlComps$funding_rounds, 3))
+```
+
+7. Repeating Sampling for Stability
+- Perform sampling 20 times, each time selecting 3 values from funding_rounds, and store the results in values.
+- Create a histogram of values using hist().
+
+```{r}
+
+values <- replicate(20, mean(sample(urlComps$funding_rounds, 3)))
+hist(values)
+```
+
+8. Increasing Sample Size & Observing Results
+- Repeat the previous sampling operation 1000 times instead of 20 and generate a histogram.
+- Then, perform the same operation with a sample size of 22, plot the histogram, and compare.
+
+```{r}
+sample_new1 <- replicate(1000, mean(sample(urlComps$funding_rounds, 3)))
+hist(sample_new1)
+
+sample_new2 <- replicate(1000, mean(sample(urlComps$funding_rounds, 22)))
+hist(sample_new2)
+```
+
+9. Combining Multiple Sampling Steps
+- Write a function named sample_mean_funding(n, reps) that takes two arguments:
+- n: Number of values to sample per iteration.
+- reps: Number of repetitions.
+- The function should return the mean of repeated samples of funding_rounds.
+- Test it by computing sample_mean_funding(3, 100).
+
+```{r}
+sample_mean_funding <- function(n, reps){
+  replicate(reps, mean(sample(urlComps$funding_rounds, n)))
+}
+sample_mean_funding(3, 100)
+```
+1.  Conditional Filtering and Creating a New Column
+- Using urlComps, create a new column named has_funding that contains "Funded" if funding_total_usd is greater than 10 million, and "Not Funded" otherwise.
+- Count how many companies fall into each category.
+
+```{r}
+
+urlComps$funding_total_usd <- stri_replace_all_charclass(urlComps$funding_total_usd, "\\p{WHITE_SPACE}", "")
+urlComps$funding_total_usd <- as.numeric(urlComps$funding_total_usd)
+
+urlComps %>%
+  mutate(has_funding = if_else(funding_total_usd > 10000000, "Funded", "Not Funded")) %>%
+  filter(has_funding == "Funded") %>%
+  summarize(n = n())
+```
+
+4. Finding the Top Funded Companies
+- Identify the top 10 companies based on their total funding (funding_total_usd).
+- Display only their name and funding_total_usd columns.
+```{r}
+arrange(urlComps, desc(funding_total_usd))[1:10, c("name", "funding_total_usd")]
+```
+5. Analyzing the Relationship Between Funding and Founding Year
+- Use a scatter plot (ggplot2) to visualize the relationship between founded_year and funding_total_usd.
+- Add a linear regression line (geom_smooth(method = "lm")) to observe trends.
+
+```{r}
+library(ggplot2)
+ggplot(urlComps, aes(x = founded_year, y=funding_total_usd)) +
+  geom_point() +
+  geom_smooth(method ="lm", color = "red") + 
+  labs(title = "Funding vs Founding Year", x = "Founded Year", y = "Total Funding ($)")
+```
+
+6. Creating a Sampling Function for Funding Analysis
+- Write a function sample_funding(n, reps) that:
+- Selects n random values from the funding_total_usd column.
+- Repeats the sampling reps times.
+- Returns the mean of the sampled values.
+
+```{r}
+sample_funding <- function(n, reps){
+  replicate(reps, mean(sample(urlComps$funding_total_usd, n, replace = TRUE), na.rm =TRUE))
+}
+sample_funding(3, 100)
+```

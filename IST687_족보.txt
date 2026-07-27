@@ -1,0 +1,6 @@
+| 자료 유형             | 링크 및 설명                                                                                                                               |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **Quizlet 플래시카드** | [IST687 중간고사 개념 정리](https://quizlet.com/600279441/ist-687-midterm-flash-cards/)                                                       |
+| **Studocu**       | [Studocu IST 687 자료 모음](https://www.studocu.com/en-us/course/syracuse-university/introduction-to-data-science/2425647) – 강의노트, 과제 등   |
+| **CourseHero**    | [CourseHero IST687](https://www.coursehero.com/sitemap/schools/1651-Syracuse-University/courses/6211111-IST687/) – 이전 과제, 퀴즈 문제 포함    |
+| **GitHub 코드 자료**  | [GitHub: syr\_mads\_ist687\_intro\_data\_science](https://github.com/victoryamaykin/syr_mads_ist687_intro_data_science) – 과목 실습 코드 정리 |
